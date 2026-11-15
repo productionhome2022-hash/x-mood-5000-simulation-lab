@@ -11,8 +11,8 @@ node "$LAB_ROOT/scripts/generate-persona-load-fixtures.cjs" \
 cd "$PLATFORM_ROOT/functions"
 export NODE_PATH="$PLATFORM_ROOT/functions/node_modules${NODE_PATH:+:$NODE_PATH}"
 export MAWDA_PLATFORM_ROOT="$PLATFORM_ROOT"
-export MAWDA_LOAD_FIXTURE="$LAB_ROOT/artifacts/personas.json"
-export MAWDA_LOAD_REPORT="$LAB_ROOT/artifacts/report.json"
+export MAWDDA_LOAD_FIXTURE="$LAB_ROOT/artifacts/personas.json"
+export MAWDDA_LOAD_REPORT="$LAB_ROOT/artifacts/report.json"
 
 npx firebase emulators:exec \
   --config ../firebase.json \
