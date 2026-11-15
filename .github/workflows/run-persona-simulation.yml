@@ -25,10 +25,20 @@ jobs:
       - name: Check out simulation lab
         uses: actions/checkout@v5
 
+      - name: Require read-only access to the private primary repository
+        env:
+          MAWDDA_PLATFORM_READ_TOKEN: ${{ secrets.MAWDDA_PLATFORM_READ_TOKEN }}
+        run: |
+          test -n "$MAWDDA_PLATFORM_READ_TOKEN" || {
+            echo "Add a fine-grained read-only token as the MAWDDA_PLATFORM_READ_TOKEN Actions secret in this private lab repository."
+            exit 1
+          }
+
       - name: Check out the exact Mawdda Platform revision
         uses: actions/checkout@v5
         with:
           repository: productionhome2022-hash/mawda-platform
+          token: ${{ secrets.MAWDDA_PLATFORM_READ_TOKEN }}
           ref: ${{ inputs.platform_ref }}
           path: platform
 
