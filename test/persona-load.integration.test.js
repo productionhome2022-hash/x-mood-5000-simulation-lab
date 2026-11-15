@@ -512,13 +512,18 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
       coverage.get(group.owner.personaId).roomJoined = true;
     });
 
-    const nonOwnerAssignments = roomGroups.flatMap((group) =>
-      group.members.slice(1).map((persona) => ({ group, persona })));
-    await inBatches(nonOwnerAssignments, 25, async ({ group, persona }) => {
-      await joinRoom.run({
-        data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
-      });
-      coverage.get(persona.personaId).roomJoined = true;
+    // Room membership updates the shared room document's memberCount inside a
+    // transaction. Keep joins for each room sequential while exercising several
+    // independent rooms concurrently; a flat 25-way fan-out previously sent
+    // 25 transactions against the same room document and caused emulator lock
+    // timeouts before the 5,000-persona lifecycle could reach event coverage.
+    await inBatches(roomGroups, 5, async (group) => {
+      for (const persona of group.members.slice(1)) {
+        await joinRoom.run({
+          data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
+        });
+        coverage.get(persona.personaId).roomJoined = true;
+      }
     });
     recordLifecycleProgress("all-personas-joined-rooms");
 
