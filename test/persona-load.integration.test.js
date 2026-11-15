@@ -553,23 +553,34 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("room-events-created");
 
-    await inBatches(personas, 25, async (persona) => {
-      const group = roomGroupByPersona.get(persona.uid);
-      const listed = await listRoomEvents.run({
-        data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
-      });
-      assert.ok(listed.events.some((event) => event.eventId === group.eventId));
-      coverage.get(persona.personaId).eventListed = true;
-      await rsvpRoomEvent.run({
-        data: { eventId: group.eventId }, auth: callableAuth(persona.uid),
-      });
-      const verified = await listRoomEvents.run({
-        data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
-      });
-      const ownEvent = verified.events.find((event) => event.eventId === group.eventId);
-      assert.ok(ownEvent);
-      assert.equal(ownEvent.isAttending, true);
-      coverage.get(persona.personaId).eventRsvpConfirmed = true;
+    // Every RSVP transaction updates the same roomEvents/{eventId} attendeeCount
+    // document. Serialize members within each room event to avoid hot-document
+    // transaction contention, while allowing only two independent events at once.
+    let eventRsvpsCompleted = 0;
+    await inBatches(roomGroups, 2, async (group) => {
+      for (const persona of group.members) {
+        const listed = await listRoomEvents.run({
+          data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
+        });
+        assert.ok(listed.events.some((event) => event.eventId === group.eventId));
+        coverage.get(persona.personaId).eventListed = true;
+        await withFirestoreTransientRetry(() => rsvpRoomEvent.run({
+          data: { eventId: group.eventId }, auth: callableAuth(persona.uid),
+        }), { maxAttempts: 8, baseDelayMs: 250, maxDelayMs: 5000 });
+        const verified = await listRoomEvents.run({
+          data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
+        });
+        const ownEvent = verified.events.find((event) => event.eventId === group.eventId);
+        assert.ok(ownEvent);
+        assert.equal(ownEvent.isAttending, true);
+        coverage.get(persona.personaId).eventRsvpConfirmed = true;
+        eventRsvpsCompleted += 1;
+        if (eventRsvpsCompleted % 250 === 0) {
+          console.log("[persona-lifecycle:event-rsvp-progress] " + JSON.stringify({
+            completed: eventRsvpsCompleted, target: personas.length,
+          }));
+        }
+      }
     });
     recordLifecycleProgress("all-event-rsvps-confirmed");
 
