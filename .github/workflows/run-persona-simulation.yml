@@ -70,7 +70,7 @@ jobs:
 
       - name: Upload synthetic simulation report
         if: ${{ always() && hashFiles('artifacts/report.json') != '' }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mawdda-5000-simulation-${{ github.run_id }}
           path: artifacts/report.json
