@@ -20,7 +20,16 @@ Against a pinned commit of the primary repository and Firebase Auth/Firestore Em
 
 ## One-time private-repository access
 
-Because both repositories are private, GitHub Actions in this lab needs a fine-grained personal access token that has **Contents: read only** access to `productionhome2022-hash/mawda-platform`. Add it in this repository under **Settings → Secrets and variables → Actions** with the exact secret name `MAWDDA_PLATFORM_READ_TOKEN`. Do not put the token in a file, workflow variable, commit, or chat. The simulation workflow checks for this secret before attempting the cross-repository checkout.
+Both repositories are private, so the lab needs a narrowly scoped read-only token to check out the real platform source.
+
+1. In GitHub, open **Settings → Developer settings → Fine-grained personal access tokens → Generate new token**.
+2. Set the resource owner to `productionhome2022-hash`.
+3. Choose **Only select repositories** and select only `mawda-platform`.
+4. Grant **Contents: Read-only**. Do not grant write, administration, Actions, or other permissions.
+5. Create the token, then open this lab repository's **Settings → Secrets and variables → Actions → New repository secret**.
+6. Set the exact secret name to `MAWDDA_PLATFORM_READ_TOKEN` and paste the token as its value. Never commit it, put it in a workflow file, or paste it into chat.
+
+After the secret exists and the primary repository's CI is green, open **Actions → Run 5,000-persona simulation**, and enter the exact immutable primary-repository commit SHA in `platform_ref`. The workflow checks out that revision, builds its backend, and runs against Firebase Auth/Firestore emulators only.
 
 ## Run
 
