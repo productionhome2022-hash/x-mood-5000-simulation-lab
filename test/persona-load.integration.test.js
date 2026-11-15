@@ -15,6 +15,7 @@ const {
   setMemberBlock, registerPushToken, unregisterPushToken,
 } = require(path.join(process.env.MAWDA_PLATFORM_ROOT, "functions", "lib", "index.js"));
 const { getAuth } = require("firebase-admin/auth");
+const { withFirestoreTransientRetry } = require("../scripts/firestore-transient-retry.cjs");
 
 const db = getFirestore();
 const auth = getAuth();
@@ -517,12 +518,22 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     // independent rooms concurrently; a flat 25-way fan-out previously sent
     // 25 transactions against the same room document and caused emulator lock
     // timeouts before the 5,000-persona lifecycle could reach event coverage.
-    await inBatches(roomGroups, 5, async (group) => {
+    let roomJoinsCompleted = roomGroups.length;
+    // Keep only two independent room transactions active at once. The emulator
+    // is a single local Firestore process; even different room documents can
+    // contend for its transaction lock under sustained 5,000-member writes.
+    await inBatches(roomGroups, 2, async (group) => {
       for (const persona of group.members.slice(1)) {
-        await joinRoom.run({
+        await withFirestoreTransientRetry(() => joinRoom.run({
           data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
-        });
+        }), { maxAttempts: 8, baseDelayMs: 250, maxDelayMs: 5000 });
         coverage.get(persona.personaId).roomJoined = true;
+        roomJoinsCompleted += 1;
+        if (roomJoinsCompleted % 250 === 0) {
+          console.log("[persona-lifecycle:room-progress] " + JSON.stringify({
+            completed: roomJoinsCompleted, target: personas.length,
+          }));
+        }
       }
     });
     recordLifecycleProgress("all-personas-joined-rooms");
