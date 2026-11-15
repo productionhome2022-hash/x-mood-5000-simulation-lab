@@ -18,6 +18,10 @@ Against a pinned commit of the primary repository and Firebase Auth/Firestore Em
 - Generated fixtures and reports are ignored by Git and retained only as short-lived workflow artifacts.
 - The harness imports the compiled Functions from the checked-out primary repository. It does not carry a second copy of Mawdda business logic.
 
+## One-time private-repository access
+
+Because both repositories are private, GitHub Actions in this lab needs a fine-grained personal access token that has **Contents: read only** access to `productionhome2022-hash/mawda-platform`. Add it in this repository under **Settings → Secrets and variables → Actions** with the exact secret name `MAWDA_PLATFORM_READ_TOKEN`. Do not put the token in a file, workflow variable, commit, or chat. The simulation workflow checks for this secret before attempting the cross-repository checkout.
+
 ## Run
 
 Open **Actions → Run 5,000-persona simulation**, choose the exact primary-repository branch, tag or commit to test, and run the workflow. The workflow builds that revision, starts local Auth/Firestore emulators, executes the full lifecycle, and uploads a short-retention JSON report.
