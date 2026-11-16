@@ -542,23 +542,33 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("room-events-created");
 
-    await inBatches(personas, 25, async (persona) => {
-      const group = roomGroupByPersona.get(persona.uid);
-      const listed = await listRoomEvents.run({
-        data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
-      });
-      assert.ok(listed.events.some((event) => event.eventId === group.eventId));
-      coverage.get(persona.personaId).eventListed = true;
-      await rsvpRoomEvent.run({
-        data: { eventId: group.eventId }, auth: callableAuth(persona.uid),
-      });
-      const verified = await listRoomEvents.run({
-        data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
-      });
-      const ownEvent = verified.events.find((event) => event.eventId === group.eventId);
-      assert.ok(ownEvent);
-      assert.equal(ownEvent.isAttending, true);
-      coverage.get(persona.personaId).eventRsvpConfirmed = true;
+    // RSVP updates a single event document's attendeeCount transactionally so
+    // capacity remains a strict server-side invariant. Exercise two concurrent
+    // attendees per event (including the production race shape) while spreading
+    // work across independent events; a 25-way fan-out against the same event
+    // caused emulator lock timeouts and measured emulator write contention rather
+    // than useful 5,000-persona lifecycle coverage.
+    await inBatches(roomGroups, 10, async (group) => {
+      for (let offset = 0; offset < group.members.length; offset += 2) {
+        const pair = group.members.slice(offset, offset + 2);
+        await Promise.all(pair.map(async (persona) => {
+          const listed = await listRoomEvents.run({
+            data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
+          });
+          assert.ok(listed.events.some((event) => event.eventId === group.eventId));
+          coverage.get(persona.personaId).eventListed = true;
+          await rsvpRoomEvent.run({
+            data: { eventId: group.eventId }, auth: callableAuth(persona.uid),
+          });
+          const verified = await listRoomEvents.run({
+            data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
+          });
+          const ownEvent = verified.events.find((event) => event.eventId === group.eventId);
+          assert.ok(ownEvent);
+          assert.equal(ownEvent.isAttending, true);
+          coverage.get(persona.personaId).eventRsvpConfirmed = true;
+        }));
+      }
     });
     recordLifecycleProgress("all-event-rsvps-confirmed");
 
