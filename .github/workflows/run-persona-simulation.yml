@@ -1,6 +1,9 @@
 name: Run 5,000-persona simulation
 
 on:
+  push:
+    branches:
+      - codex/mawdda-5000-rsvp-retry-validation-2026-11-19
   workflow_dispatch:
     inputs:
       platform_ref:
@@ -39,7 +42,7 @@ jobs:
         with:
           repository: productionhome2022-hash/mawda-platform
           token: ${{ secrets.MAWDDA_PLATFORM_READ_TOKEN }}
-          ref: ${{ inputs.platform_ref }}
+          ref: ${{ inputs.platform_ref || '4cf8c090bd4aef72ff0e87891b645f914d02c46b' }}
           path: platform
 
       - name: Set up Node.js
