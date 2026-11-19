@@ -22,7 +22,7 @@ const fixturePath = process.env.MAWDDA_LOAD_FIXTURE || path.join(__dirname, ".."
 const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
 const personas = fixture.personas;
 const BATCH_SIZE = 125;
-const metrics = { createdUsers: 0, scenarios: [], personaCoverage: [], lifecycleCoverage: [] };
+const metrics = { createdUsers: 0, scenarios: [], personaCoverage: [], lifecycleCoverage: [], transactionRetries: 0 };
 const LIFECYCLE_REQUIRED_FIELDS = [
   "premiumEntitlementsProvisioned", "storePurchaseCompleted", "storeReceiptAndLedgerVerified",
   "greetingAndPinnedSectionUpdated", "peerProfileViewed", "profileAnalyticsVerified",
@@ -35,6 +35,25 @@ function percentile(values, p) {
   const sorted = [...values].sort((a, b) => a - b);
   return Number(sorted[Math.min(sorted.length - 1, Math.ceil(p * sorted.length) - 1)].toFixed(2));
 }
+async function retryAbortedTransaction(operation, maxAttempts = 7) {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      const code = String(error?.code ?? "").toLowerCase();
+      const message = String(error?.message ?? "");
+      const retryable = code === "10" || code === "aborted" ||
+        /\bABORTED\b|Transaction lock timeout|too much contention/i.test(message);
+      if (!retryable || attempt === maxAttempts - 1) throw error;
+      metrics.transactionRetries += 1;
+      const ceilingMs = Math.min(1000, 40 * (2 ** attempt));
+      const delayMs = Math.floor(ceilingMs * (0.5 + Math.random()));
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+  throw new Error("RSVP_TRANSACTION_RETRY_EXHAUSTED");
+}
+
 async function inBatches(items, size, worker) {
   const results = [];
   for (let i = 0; i < items.length; i += size) {
@@ -557,9 +576,9 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
           });
           assert.ok(listed.events.some((event) => event.eventId === group.eventId));
           coverage.get(persona.personaId).eventListed = true;
-          await rsvpRoomEvent.run({
+          await retryAbortedTransaction(() => rsvpRoomEvent.run({
             data: { eventId: group.eventId }, auth: callableAuth(persona.uid),
-          });
+          }));
           const verified = await listRoomEvents.run({
             data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
           });
