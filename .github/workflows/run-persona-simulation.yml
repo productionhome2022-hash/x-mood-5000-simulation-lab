@@ -42,7 +42,7 @@ jobs:
         with:
           repository: productionhome2022-hash/mawda-platform
           token: ${{ secrets.MAWDDA_PLATFORM_READ_TOKEN }}
-          ref: ${{ inputs.platform_ref || '63916ade25d9c6d5db640204637053042415fa06' }}
+          ref: ${{ inputs.platform_ref || '825e9489b5dcb351998229fc062d71ce0489044b' }}
           path: platform
 
       - name: Set up Node.js
