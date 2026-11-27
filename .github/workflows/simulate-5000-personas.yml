@@ -22,12 +22,19 @@ jobs:
     name: 5000 synthetic guest onboarding and session lifecycle
     runs-on: ubuntu-latest
     timeout-minutes: 360
-    env:
-      MAWDA_PLATFORM_SHA: "57097da5bacd25bb4c089e397744204de03564a4"
     steps:
-      - uses: actions/checkout@v5
+      - name: Check out simulation lab harness
+        uses: actions/checkout@v5
         with:
-          ref: codex/mawda-full-platform-implementation
+          path: lab
+          persist-credentials: false
+      - name: Check out exact Full Platform source revision
+        uses: actions/checkout@v5
+        with:
+          repository: productionhome2022-hash/mawda-platform
+          ref: 4f6a74c72058563dcfb9673c9226059cd16e4f34
+          path: platform
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: "22.23.4"
@@ -40,13 +47,18 @@ jobs:
       - name: Install Firebase CLI without cloud credentials
         run: npm install --global firebase-tools@14.0.0
       - name: Install locked backend dependencies
-        working-directory: functions
+        working-directory: platform/functions
         run: npm ci --no-audit --no-fund
       - name: Compile platform backend
-        working-directory: functions
+        working-directory: platform/functions
         run: npm run build
+      - name: Install lab-only simulation harness into the checked-out platform workspace
+        run: |
+          mkdir -p platform/functions/scripts platform/functions/test/integration
+          cp lab/functions/scripts/generate-persona-load-fixtures.cjs platform/functions/scripts/
+          cp lab/functions/test/integration/persona-load.integration.test.js platform/functions/test/integration/
       - name: Generate exactly 5000 synthetic personas
-        working-directory: functions
+        working-directory: platform/functions
         run: node scripts/generate-persona-load-fixtures.cjs --count=5000 --output=mawdda-load-artifacts/personas.json
       - name: Execute persona lifecycle against local Firebase Auth and Firestore Emulators
         working-directory: functions
@@ -59,6 +71,6 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: mawdda-5000-persona-report-${{ github.sha }}
-          path: functions/mawdda-load-artifacts/
+          path: platform/functions/mawdda-load-artifacts/
           if-no-files-found: warn
           retention-days: 14
