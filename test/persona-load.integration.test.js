@@ -77,7 +77,7 @@ test("load-test fixture is emulator-only and contains 5000 unique synthetic pers
 });
 
 test("provision all 5000 emulator-only identities and synthetic member profiles", async () => {
-  await inBatches(personas, 25, async (persona) => {
+  await inBatches(personas, 100, async (persona) => {
     const user = await auth.createUser({
       email: persona.email,
       password: `Load!-${persona.personaId}-Only-Emulator-2026`,
@@ -391,7 +391,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
       "owner catalog publication must return a positive server-managed version");
 
     // Sandbox entitlement fixtures for profile capabilities not purchased here.
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const userRef = db.collection("users").doc(persona.uid);
       const entitlementIds = [
         ["title_custom", "title"],
@@ -414,7 +414,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
 
     // Every persona makes a real callable purchase in the emulator, replays
     // the same request, and reconciles the immutable receipt and wallet ledger.
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const userRef = db.collection("users").doc(persona.uid);
       const before = (await userRef.get()).data().coins;
       const requestId = "persona_vip_" + persona.personaId;
@@ -441,7 +441,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("store-purchase-and-ledger-verified");
 
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const greeting = "مرحباً من " + persona.personaId;
       await setMemberProfileVisitorGreeting.run({ data: { greeting }, auth: callableAuth(persona.uid) });
       await setMemberPinnedProfileSection.run({ data: { section: "interests" }, auth: callableAuth(persona.uid) });
@@ -453,7 +453,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
 
     // Run peer views only after every profile update has committed; this avoids
     // nondeterministic reads of a partner profile still being provisioned.
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const peer = peerByUid.get(persona.uid);
       const viewed = await getMemberProfile.run({
         data: { userId: peer.uid }, auth: callableAuth(persona.uid),
@@ -465,7 +465,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("peer-profile-views");
 
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const ownProfile = await getMemberProfile.run({
         data: { userId: persona.uid }, auth: callableAuth(persona.uid),
       });
@@ -476,7 +476,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("profile-analytics-verified");
 
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const result = await discoverMembers.run({ data: {}, auth: callableAuth(persona.uid) });
       assert.ok(Array.isArray(result.members), "discovery must return a members array");
       assert.ok(result.members.length > 0, "discovery must return eligible peers");
@@ -489,7 +489,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
 
     // Exercise each member's block/unblock privacy control against their
     // deterministic peer, then register and deactivate one synthetic FCM token.
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const peer = peerByUid.get(persona.uid);
       await setMemberBlock.run({
         data: { targetUid: peer.uid, blocked: true }, auth: callableAuth(persona.uid),
@@ -505,7 +505,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("block-unblock-verified");
 
-    await inBatches(personas, 25, async (persona) => {
+    await inBatches(personas, 100, async (persona) => {
       const token = "mawdda_test_fcm_token_" + persona.personaId + "_" + "x".repeat(180);
       const registered = await registerPushToken.run({
         data: { token, platform: "android" }, auth: callableAuth(persona.uid),
@@ -522,7 +522,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("push-token-lifecycle-verified");
 
-    await inBatches(roomGroups, 10, async (group) => {
+    await inBatches(roomGroups, 40, async (group) => {
       const roomRef = db.collection("rooms").doc(group.roomId);
       await roomRef.set({
         roomId: group.roomId, name: "Mawdda Persona Lifecycle " + group.roomId,
@@ -541,7 +541,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     // independent rooms concurrently; a flat 25-way fan-out previously sent
     // 25 transactions against the same room document and caused emulator lock
     // timeouts before the 5,000-persona lifecycle could reach event coverage.
-    await inBatches(roomGroups, 5, async (group) => {
+    await inBatches(roomGroups, 20, async (group) => {
       for (const persona of group.members.slice(1)) {
         await joinRoom.run({
           data: { roomId: group.roomId }, auth: callableAuth(persona.uid),
@@ -551,7 +551,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("all-personas-joined-rooms");
 
-    await inBatches(roomGroups, 10, async (group) => {
+    await inBatches(roomGroups, 40, async (group) => {
       const created = await createRoomEvent.run({
         data: {
           roomId: group.roomId, title: "لقاء مجتمع مودة التجريبي",
@@ -572,7 +572,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     // work across independent events; a 25-way fan-out against the same event
     // caused emulator lock timeouts and measured emulator write contention rather
     // than useful 5,000-persona lifecycle coverage.
-    await inBatches(roomGroups, 10, async (group) => {
+    await inBatches(roomGroups, 40, async (group) => {
       for (let offset = 0; offset < group.members.length; offset += 2) {
         const pair = group.members.slice(offset, offset + 2);
         await Promise.all(pair.map(async (persona) => {
@@ -596,7 +596,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
     });
     recordLifecycleProgress("all-event-rsvps-confirmed");
 
-    await inBatches(roomGroups, 10, async (group) => {
+    await inBatches(roomGroups, 40, async (group) => {
       await setRoomEventStatus.run({
         data: { eventId: group.eventId, status: "live" }, auth: callableAuth(group.owner.uid),
       });
