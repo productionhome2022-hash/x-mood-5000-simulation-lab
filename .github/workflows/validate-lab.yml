@@ -1,0 +1,47 @@
+name: Validate simulation lab harness
+
+on:
+  push:
+    branches: [codex/mawda-full-platform-implementation]
+    paths:
+      - "scripts/**"
+      - "test/**"
+      - ".github/workflows/**"
+      - "docs/simulation-lab/**"
+  pull_request:
+    branches: [codex/mawda-full-platform-implementation]
+    paths:
+      - "scripts/**"
+      - "test/**"
+      - ".github/workflows/**"
+      - "docs/simulation-lab/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.23.4"
+      - name: Check JavaScript and shell syntax
+        run: |
+          node --check scripts/generate-persona-load-fixtures.cjs
+          node --check test/persona-load.integration.test.js
+          bash -n scripts/run-load-test.sh
+      - name: Validate workflow YAML syntax
+        run: ruby -e 'require "yaml"; ARGV.each { |file| YAML.parse_file(file); puts file }' .github/workflows/*.yml
+      - name: Verify generated simulation artifacts are ignored
+        run: |
+          grep -Fxq "/artifacts/personas.json" .gitignore
+          grep -Fxq "/artifacts/report.json" .gitignore
+      - name: Confirm simulation workflow has no deployment or live-project commands
+        run: |
+          if grep -n -E 'firebase deploy|gcloud (run deploy|services enable|functions deploy)|wrangler deploy|docker push' .github/workflows/run-persona-simulation.yml; then
+            echo "Unexpected live deployment command in the simulation workflow."
+            exit 1
+          fi
