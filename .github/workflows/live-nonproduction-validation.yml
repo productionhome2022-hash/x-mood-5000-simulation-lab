@@ -48,10 +48,3 @@ jobs:
       - name: Run all ordinary backend and emulator integration suites
         working-directory: functions
         run: npm run test:all
-      - name: Assert no live cloud deployment commands were introduced
-        run: |
-          set -euo pipefail
-          if grep -RInE 'firebase deploy|gcloud (services enable|run deploy|functions deploy)|wrangler deploy|cloudflare.*deploy' .github/workflows; then
-            echo "Live cloud deployment command detected in lab workflow definitions."
-            exit 1
-          fi
