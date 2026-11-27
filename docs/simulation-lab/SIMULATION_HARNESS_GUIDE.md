@@ -6,7 +6,7 @@ This directory documents the isolated simulator integrated into the Simulation L
 - The harness creates synthetic identities only and runs against Firebase Auth and Firestore emulators.
 - The workflow is manually dispatched; pushes and pull requests do not launch a full 5,000-persona run.
 - No Firebase, Google Cloud, Cloudflare, hosting, production credentials, live member data, billing, or payment provider is used.
-- The default tested platform revision is `fbb98aa79f143e4ce404e92ad010c2404b86b089`; operators must select an exact immutable SHA for every accepted run.
+- At dispatch, the workflow resolves the current `codex/mawda-full-platform-implementation` HEAD from the primary repository and checks out that immutable SHA. An optional `platform_ref` input may pin a different exact 40-character commit SHA for historical reproduction.
 - Generated `artifacts/personas.json` and `artifacts/report.json` are ignored by Git and uploaded only as short-retention workflow artifacts.
 
 ## Harness files
