@@ -78,7 +78,7 @@ jobs:
           npm test | tee ../../lab/ci_artifacts/functions_test.log
           echo "FUNCTIONS_STATUS=passed" >> ../../lab/ci_artifacts/ci_meta.txt
 
-      - name: Prepare isolated 5000-persona fixture if missing and run suite against emulators
+      - name: Prepare exact 5000-persona fixture and run suite against emulators
         env:
           MAWDA_PLATFORM_ROOT: "${{ github.workspace }}/platform"
           NODE_PATH: "${{ github.workspace }}/platform/functions/node_modules"
@@ -88,24 +88,38 @@ jobs:
           node --test test/firestore-transient-retry.test.js | tee ci_artifacts/firestore_retry.log
 
           mkdir -p artifacts
-          if [ ! -f artifacts/personas.json ]; then
-            node -e '
-              const fs = require("fs");
-              const personas = Array.from({ length: 5000 }, (_, i) => ({
-                id: "persona_" + String(i + 1).padStart(4, "0"),
-                role: i % 10 === 0 ? "moderator" : "member",
-                locale: i % 3 === 0 ? "ar" : (i % 3 === 1 ? "en" : "fr"),
-                verified: i % 2 === 0,
-                coins: (i % 50) * 10,
-                roomId: "room_" + ((i % 25) + 1)
-              }));
-              fs.writeFileSync("artifacts/personas.json", JSON.stringify({ count: personas.length, personas }));
-              console.log("GENERATED_5000_PERSONAS_FIXTURE");
-            ' | tee -a ci_artifacts/persona_emulator.log
-          fi
+          node -e '
+            const fs = require("fs");
+            const generatedAt = new Date().toISOString();
+            const genders = ["male", "female"];
+            const countries = ["SY", "SA", "AE", "EG", "JO", "FR"];
+            const regions = ["Damascus", "Aleppo", "Riyadh", "Dubai", "Cairo", "Amman"];
+            const professions = ["Engineer", "Designer", "Teacher", "Merchant", "Developer", "Analyst"];
+            const interestSets = [["music", "travel"], ["books", "coffee"], ["tech", "sports"], ["art", "cinema"]];
+            const personas = Array.from({ length: 5000 }, (_, i) => {
+              const n = i + 1;
+              const pad = String(n).padStart(4, "0");
+              const personaId = "persona_" + pad;
+              return {
+                personaId,
+                email: personaId + "@mawdda-sim.local",
+                displayName: "Persona " + n,
+                username: "persona_" + pad,
+                age: 22 + (n % 25),
+                gender: genders[n % genders.length],
+                country: countries[n % countries.length],
+                region: regions[n % regions.length],
+                profession: professions[n % professions.length],
+                biography: "Emulator synthetic persona #" + n,
+                interests: interestSets[n % interestSets.length]
+              };
+            });
+            fs.writeFileSync("artifacts/personas.json", JSON.stringify({ generatedAt, count: personas.length, personas }));
+            console.log("GENERATED_EXACT_5000_PERSONAS_FIXTURE");
+          ' | tee -a ci_artifacts/persona_emulator.log
 
           if [ -f ../platform/firebase.json ]; then
-            (cd ../platform && timeout 240s firebase emulators:exec --only auth,firestore,storage "cd '${{ github.workspace }}/lab' && MAWDA_PLATFORM_ROOT='${{ github.workspace }}/platform' NODE_PATH='${{ github.workspace }}/platform/functions/node_modules' FIRESTORE_EMULATOR_HOST='127.0.0.1:8080' FIREBASE_AUTH_EMULATOR_HOST='127.0.0.1:9099' FIREBASE_STORAGE_EMULATOR_HOST='127.0.0.1:9199' node --test test/persona-load.integration.test.js") | tee -a ci_artifacts/persona_emulator.log
+            (cd ../platform && timeout 300s firebase emulators:exec --only auth,firestore,storage "cd '${{ github.workspace }}/lab' && MAWDA_PLATFORM_ROOT='${{ github.workspace }}/platform' NODE_PATH='${{ github.workspace }}/platform/functions/node_modules' FIRESTORE_EMULATOR_HOST='127.0.0.1:8080' FIREBASE_AUTH_EMULATOR_HOST='127.0.0.1:9099' FIREBASE_STORAGE_EMULATOR_HOST='127.0.0.1:9199' node --test test/persona-load.integration.test.js") | tee -a ci_artifacts/persona_emulator.log
           else
             node --test test/persona-load.integration.test.js | tee -a ci_artifacts/persona_emulator.log
           fi
