@@ -31,7 +31,7 @@ jobs:
       - name: Checkout mawda-platform
         uses: actions/checkout@v4
         with:
-          repository: productionhome2022-hash/mawda-platform
+          repository: productionhome2022-hash/mawdda-platform
           ref: codex/mawda-full-platform-implementation
           path: platform
 
@@ -114,7 +114,12 @@ jobs:
                 interests: interestSets[n % interestSets.length]
               };
             });
-            fs.writeFileSync("artifacts/personas.json", JSON.stringify({ generatedAt, count: personas.length, personas }));
+            fs.writeFileSync("artifacts/personas.json", JSON.stringify({
+              environment: "firebase-emulator-only",
+              generatedAt,
+              count: personas.length,
+              personas
+            }));
             console.log("GENERATED_EXACT_5000_PERSONAS_FIXTURE");
           ' | tee -a ci_artifacts/persona_emulator.log
 
