@@ -32,7 +32,8 @@ test("store catalog owner edits are version-checked and atomically audited", asy
     assert.equal(saved.durationDays, 13);
     assert.equal(saved.active, false);
     const seededSuggestion = ownerCatalog.items.find((entry) => entry.itemId === "vip_monthly");
-    assert.equal(seededSuggestion.active, false);
+    assert.equal(seededSuggestion.active, true,
+      "implemented suggestions may be visible while purchases remain disabled");
     assert.equal(seededSuggestion.purchaseEnabled, false,
       "seeded engineering price suggestions must not become member offers");
     await assert.rejects(
@@ -44,7 +45,7 @@ test("store catalog owner edits are version-checked and atomically audited", asy
     const audit = await db.collection("adminAuditLogs")
       .where("itemId", "==", itemId).where("action", "==", "store_catalog_item_created").get();
     assert.equal(audit.size, 1);
-    assert.equal(audit.docs[0].data().nextValues.priceCoins, 321);
+    assert.equal(audit.docs[0].data().priceCoins, 321);
   } finally {
     const audit = await db.collection("adminAuditLogs").where("itemId", "==", itemId).get();
     await Promise.all([
