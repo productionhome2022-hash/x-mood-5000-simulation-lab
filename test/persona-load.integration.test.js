@@ -375,6 +375,7 @@ test("all 5000 personas complete a connected member, premium-profile, discovery,
         description: "Emulator-only VIP purchase used by the 5000-persona lifecycle test.",
         category: "vip", priceCoins: 100, durationDays: 30, sortOrder: 1,
         purchaseEnabled: true, fulfillmentReady: true,
+          expectedVersion: 0,
       },
       auth: {
         uid: storeOwnerUid,
