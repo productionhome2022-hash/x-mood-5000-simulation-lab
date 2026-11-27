@@ -3,7 +3,7 @@
 - **Updated (UTC):** `2026-11-27 10:58:58 UTC`
 - **Simulation Lab Repository:** `productionhome2022-hash/mawdda-5000-simulation-lab`
 - **Lab Default & Active Branch:** `codex/mawda-full-platform-implementation`
-- **Upstream Full Platform Reference:** `productionhome2022-hash/mawda-platform` (`codex/mawda-full-platform-implementation` @ `fbb98aa79f143e4ce404e92ad010c2404b86b089`)
+- **Upstream Full Platform Reference:** `productionhome2022-hash/mawda-platform` (`codex/mawda-full-platform-implementation` @ `4fdcac0a451f9b848709ea72285b7209a5d8bf7c`)
 - **Protected iOS Bundle ID:** `com.mawdda.platform.app`
 
 ## Mandatory Lab Rules
@@ -22,5 +22,5 @@ The owner explicitly authorized internal GitHub validation and 5,000-persona sim
 - Every run must record exact platform SHA, lab SHA, scenario identifier, cohort size, duration, result, workflow run URL and artifact/report.
 - Use synthetic accounts/data and Firebase Auth/Firestore/Storage emulators only. No production project, production credentials, live push, payment provider, production storage, GCP/Cloudflare resource, deployment or billing.
 - Never back-sync lab-only fixtures, reports or harness changes into the platform repository.
-- The lab's ordinary CI and simulation workflow must be enabled through GitHub Actions; the large-scale run is separate from normal PR checks and must be explicitly identified as a 5,000-persona simulation.
+- The lab's ordinary CI validates only harness syntax, workflow YAML and isolation. The large-scale 5,000-persona run is a separate manually dispatchable workflow, with a push-triggered run when the harness itself changes. Every accepted result must identify the exact platform and lab SHAs.
 - A successful YAML or harness-validation workflow is not a successful 5,000-persona simulation.
