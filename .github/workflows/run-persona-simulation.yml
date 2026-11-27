@@ -1,0 +1,68 @@
+name: Run 5,000-persona simulation
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform_ref:
+        description: Exact immutable commit SHA in productionhome2022-hash/mawda-platform to test
+        required: true
+        default: fbb98aa79f143e4ce404e92ad010c2404b86b089
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mawdda-persona-simulation
+  cancel-in-progress: false
+
+jobs:
+  simulate:
+    name: Build pinned Mawdda source and simulate 5,000 personas
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out simulation lab
+        uses: actions/checkout@v5
+
+      - name: Check out the exact Mawdda Platform revision
+        uses: actions/checkout@v5
+        with:
+          repository: productionhome2022-hash/mawda-platform
+          ref: ${{ inputs.platform_ref }}
+          path: platform
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "20.20.2"
+          cache: npm
+          cache-dependency-path: platform/functions/package-lock.json
+
+      - name: Set up Java for Firebase emulators
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install the platform's locked backend dependencies
+        working-directory: platform/functions
+        run: npm ci --no-audit --no-fund
+
+      - name: Compile the exact platform backend revision
+        working-directory: platform/functions
+        run: npm run build
+
+      - name: Run the isolated 5,000-persona emulator lifecycle
+        env:
+          MAWDA_PLATFORM_ROOT: ${{ github.workspace }}/platform
+        run: bash scripts/run-load-test.sh
+
+      - name: Upload synthetic simulation report
+        if: ${{ always() && hashFiles('artifacts/report.json') != '' }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: mawdda-5000-simulation-${{ github.run_id }}
+          path: artifacts/report.json
+          if-no-files-found: error
+          retention-days: 3
