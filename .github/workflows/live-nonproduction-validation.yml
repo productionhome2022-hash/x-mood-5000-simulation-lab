@@ -1,6 +1,22 @@
 name: Lab internal Firebase Emulator integration suite
 
 on:
+  push:
+    branches:
+      - codex/mawda-full-platform-implementation
+    paths:
+      - "lib/**"
+      - "functions/**"
+      - "test/**"
+      - "integration_test/**"
+      - "scanner/**"
+      - "firestore.rules"
+      - "storage.rules"
+      - "firebase.json"
+      - ".github/workflows/**"
+  pull_request:
+    branches:
+      - codex/mawda-full-platform-implementation
   workflow_dispatch:
 
 permissions:
