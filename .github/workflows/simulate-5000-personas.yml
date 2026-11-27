@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: productionhome2022-hash/mawda-platform
-          ref: 4f6a74c72058563dcfb9673c9226059cd16e4f34
+          ref: 1d2fd0d919ce9e09678b75345b817fb795f737f7
           path: platform
           persist-credentials: false
       - uses: actions/setup-node@v5
@@ -65,7 +65,7 @@ jobs:
         env:
           MAWDDA_LOAD_FIXTURE: mawdda-load-artifacts/personas.json
           MAWDDA_LOAD_REPORT: mawdda-load-artifacts/report.json
-        run: npm run test:persona-load
+        run: firebase emulators:exec --config ../firebase.json --only auth,firestore --project demo-mawda-persona-load 'node --test test/integration/persona-load.integration.test.js'
       - name: Upload simulation evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
