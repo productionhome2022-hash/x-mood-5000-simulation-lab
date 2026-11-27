@@ -1,0 +1,32 @@
+name: Validate simulation lab harness
+
+on:
+  push:
+    branches: [codex/mawda-full-platform-implementation]
+  pull_request:
+    branches: [codex/mawda-full-platform-implementation]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20.20.2"
+      - name: Check JavaScript and shell syntax
+        run: |
+          node --check scripts/generate-persona-load-fixtures.cjs
+          node --check test/persona-load.integration.test.js
+          bash -n scripts/run-load-test.sh
+      - name: Validate workflow YAML
+        run: ruby -e 'require "yaml"; YAML.parse_file(".github/workflows/run-persona-simulation.yml"); puts "Simulation workflow YAML parsed."'
+      - name: Confirm no production deployment commands exist
+        run: |
+          if grep -n -E 'firebase deploy|gcloud run deploy|firebase functions:delete' .github/workflows/run-persona-simulation.yml; then
+            echo "Unexpected deployment command in simulation lab."
+            exit 1
+          fi
