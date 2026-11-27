@@ -33,3 +33,7 @@ firestore-debug.log
 functions/.mawdda-test-credentials.local.json
 .mawdda-test-credentials.local.json
 functions/.emulator-data/
+
+# Generated synthetic simulation data and reports
+/artifacts/personas.json
+/artifacts/report.json
