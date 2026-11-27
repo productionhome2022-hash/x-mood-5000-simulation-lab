@@ -5,7 +5,7 @@ on:
     inputs:
       platform_ref:
         description: Exact immutable commit SHA in productionhome2022-hash/mawda-platform to test
-        required: true
+        required: false
         default: ""
         type: string
 
