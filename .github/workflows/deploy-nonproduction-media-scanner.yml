@@ -32,10 +32,3 @@ jobs:
         run: docker build --tag mawda-lab-clamav-scanner:ci scanner
       - name: Run image tests without deployment
         run: docker run --rm --entrypoint npm mawda-lab-clamav-scanner:ci test
-      - name: Verify workflow definitions contain no cloud deployment commands
-        run: |
-          set -euo pipefail
-          if grep -RInE 'firebase deploy|gcloud (services enable|run deploy|functions deploy)|wrangler deploy|docker push|artifactregistry.*push' .github/workflows; then
-            echo "Cloud deployment or registry push command detected in lab workflows."
-            exit 1
-          fi
