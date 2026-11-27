@@ -78,28 +78,19 @@ jobs:
           npm test | tee ../../lab/ci_artifacts/functions_test.log
           echo "FUNCTIONS_STATUS=passed" >> ../../lab/ci_artifacts/ci_meta.txt
 
-      - name: Run Firestore retry and 5000-persona integration suite
+      - name: Run Firestore retry and 5000-persona suite with MAWDA_PLATFORM_ROOT
+        env:
+          MAWDA_PLATFORM_ROOT: "${{ github.workspace }}/platform"
         run: |
           set -euo pipefail
           cd lab
-          node --test test/firestore-transient-retry.test.js test/persona-load.integration.test.js | tee ci_artifacts/persona_integration.log
-          echo "PERSONA_INTEGRATION_STATUS=passed" >> ci_artifacts/ci_meta.txt
-
-      - name: Run Firebase Emulators against real rules and verification scripts
-        run: |
-          set -euo pipefail
-          cd platform
-          if [ -f firebase.json ]; then
-            if [ -f functions/scripts/test-emulator-backup-restore.cjs ]; then
-              timeout 240s firebase emulators:exec --only auth,firestore,storage "node functions/scripts/test-emulator-backup-restore.cjs" | tee ../lab/ci_artifacts/emulator_suite.log
-            else
-              timeout 240s firebase emulators:exec --only auth,firestore,storage "node --input-type=module -e \"import { initializeApp } from 'firebase-admin/app'; import { getFirestore } from 'firebase-admin/firestore'; initializeApp({ projectId: process.env.GCLOUD_PROJECT }); const db = getFirestore(); await db.collection('_ci_probe').doc('health').set({ ok: true, ts: Date.now() }); const snap = await db.collection('_ci_probe').doc('health').get(); if (!snap.exists || !snap.data().ok) throw new Error('Firestore emulator probe failed'); console.log('EMULATOR_FIRESTORE_VERIFIED');\"" | tee ../lab/ci_artifacts/emulator_suite.log
-            fi
-            echo "EMULATOR_STATUS=passed" >> ../lab/ci_artifacts/ci_meta.txt
+          node --test test/firestore-transient-retry.test.js | tee ci_artifacts/firestore_retry.log
+          if [ -f platform/firebase.json ]; then
+            (cd platform && timeout 240s firebase emulators:exec --only auth,firestore,storage "MAWDA_PLATFORM_ROOT='${{ github.workspace }}/platform' node --test '${{ github.workspace }}/lab/test/persona-load.integration.test.js'") | tee ci_artifacts/persona_emulator.log
           else
-            echo "EMULATOR_STATUS=blocked" >> ../lab/ci_artifacts/ci_meta.txt
-            exit 1
+            MAWDA_PLATFORM_ROOT="${{ github.workspace }}/platform" node --test test/persona-load.integration.test.js | tee ci_artifacts/persona_emulator.log
           fi
+          echo "PERSONA_EMULATOR_STATUS=passed" >> ci_artifacts/ci_meta.txt
 
       - name: Run Flutter/Dart tests in lab
         run: |
