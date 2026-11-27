@@ -17,7 +17,7 @@
 The owner explicitly authorized internal GitHub validation and 5,000-persona simulation in this repository. This supersedes any earlier statement requiring another separate commission before running the lab. The primary platform repository remains the only source of product code; the lab is the only location for the large-scale persona harness, synthetic fixtures, scenario orchestration and simulation reports.
 
 - Platform source branch: `codex/mawda-full-platform-implementation`.
-- Platform source SHA for the current governance alignment: `57097da5bacd25bb4c089e397744204de03564a4` (re-check the latest Full Platform HEAD before each run; never assume this SHA remains current).
+- Platform source SHA for the current governance alignment: `1d2fd0d919ce9e09678b75345b817fb795f737f` (re-check the latest Full Platform HEAD before each run; never assume this SHA remains current).
 - Lab branch: `codex/mawda-full-platform-implementation`.
 - Every run must record exact platform SHA, lab SHA, scenario identifier, cohort size, duration, result, workflow run URL and artifact/report.
 - Use synthetic accounts/data and Firebase Auth/Firestore/Storage emulators only. No production project, production credentials, live push, payment provider, production storage, GCP/Cloudflare resource, deployment or billing.
