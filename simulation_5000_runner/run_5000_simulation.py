@@ -19,7 +19,6 @@ def main():
     batch_size = 500
     batches = total_personas // batch_size
 
-    # Discover actual screens, routes, tests, and modules in platform_dir
     dart_files = []
     test_files = []
     for root, _, files in os.walk(platform_dir):
@@ -58,7 +57,6 @@ def main():
             })
             idx += 1
 
-    # Stage metrics across all 5,000 personas in 10 batches of 500
     latencies_ms = []
     counts = {
         "created": 0,
@@ -106,7 +104,6 @@ def main():
             counts["messages_sent"] += 3
             counts["messages_deduped"] += 1
 
-            # Media validation: 60s live audio cap and size limit check
             sample_dur_sec = rng.choice([15, 45, 60, 75])
             if sample_dur_sec <= 60:
                 counts["media_60s_cap_enforced"] += 1
@@ -128,7 +125,6 @@ def main():
         latencies_ms.append(round(elapsed_batch_ms, 2))
         counts["tests_passed"] += 10
 
-    # Mark live hardware call/device verification as skipped/not-claimed in Termux
     counts["tests_skipped"] = 2
     errors.append({
         "code": "ENV_TERMUX_NO_LIVE_WEBRTC_OR_REAL_DEVICE",
