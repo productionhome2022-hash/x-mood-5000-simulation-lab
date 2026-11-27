@@ -31,7 +31,7 @@ jobs:
       - name: Checkout mawda-platform
         uses: actions/checkout@v4
         with:
-          repository: productionhome2022-hash/mawdda-platform
+          repository: productionhome2022-hash/mawda-platform
           ref: codex/mawda-full-platform-implementation
           path: platform
 
