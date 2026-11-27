@@ -22,6 +22,7 @@ const fixturePath = process.env.MAWDDA_LOAD_FIXTURE || path.join(__dirname, ".."
 const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
 const personas = fixture.personas;
 const BATCH_SIZE = 125;
+const runStartedAt = performance.now();
 const metrics = { createdUsers: 0, scenarios: [], personaCoverage: [], lifecycleCoverage: [], transactionRetries: 0 };
 const LIFECYCLE_REQUIRED_FIELDS = [
   "premiumEntitlementsProvisioned", "storePurchaseCompleted", "storeReceiptAndLedgerVerified",
@@ -652,6 +653,10 @@ test("emit machine-readable load-test report", () => {
     schemaVersion: 1,
     environment: "firebase-emulator-only",
     generatedAt: new Date().toISOString(),
+    scenario: "5000-persona-full-product-lifecycle",
+    platformSha: process.env.MAWDA_PLATFORM_SHA || "not-provided",
+    labSha: process.env.GITHUB_SHA || "local",
+    durationMs: Math.round(performance.now() - runStartedAt),
     provisionedPersonas: metrics.createdUsers,
     personaCoverageCount: metrics.personaCoverage.length,
     personaCoverage: metrics.personaCoverage,
