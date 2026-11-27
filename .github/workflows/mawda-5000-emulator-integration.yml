@@ -78,17 +78,18 @@ jobs:
           npm test | tee ../../lab/ci_artifacts/functions_test.log
           echo "FUNCTIONS_STATUS=passed" >> ../../lab/ci_artifacts/ci_meta.txt
 
-      - name: Run Firestore retry and 5000-persona suite with MAWDA_PLATFORM_ROOT
+      - name: Run Firestore retry and 5000-persona suite against emulators
         env:
           MAWDA_PLATFORM_ROOT: "${{ github.workspace }}/platform"
+          NODE_PATH: "${{ github.workspace }}/platform/functions/node_modules"
         run: |
           set -euo pipefail
           cd lab
           node --test test/firestore-transient-retry.test.js | tee ci_artifacts/firestore_retry.log
-          if [ -f platform/firebase.json ]; then
-            (cd platform && timeout 240s firebase emulators:exec --only auth,firestore,storage "MAWDA_PLATFORM_ROOT='${{ github.workspace }}/platform' node --test '${{ github.workspace }}/lab/test/persona-load.integration.test.js'") | tee ci_artifacts/persona_emulator.log
+          if [ -f ../platform/firebase.json ]; then
+            (cd ../platform && timeout 240s firebase emulators:exec --only auth,firestore,storage "MAWDA_PLATFORM_ROOT='${{ github.workspace }}/platform' NODE_PATH='${{ github.workspace }}/platform/functions/node_modules' node --test '${{ github.workspace }}/lab/test/persona-load.integration.test.js'") | tee ci_artifacts/persona_emulator.log
           else
-            MAWDA_PLATFORM_ROOT="${{ github.workspace }}/platform" node --test test/persona-load.integration.test.js | tee ci_artifacts/persona_emulator.log
+            node --test test/persona-load.integration.test.js | tee ci_artifacts/persona_emulator.log
           fi
           echo "PERSONA_EMULATOR_STATUS=passed" >> ci_artifacts/ci_meta.txt
 
