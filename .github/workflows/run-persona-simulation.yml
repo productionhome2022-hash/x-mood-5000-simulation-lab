@@ -1,13 +1,6 @@
 name: Run 5,000-persona simulation
 
 on:
-  push:
-    branches: [codex/mawda-full-platform-implementation]
-    paths:
-      - "scripts/**"
-      - "test/**"
-      - "docs/simulation-lab/**"
-      - ".github/workflows/run-persona-simulation.yml"
   workflow_dispatch:
     inputs:
       platform_ref:
