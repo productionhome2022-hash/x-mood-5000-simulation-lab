@@ -104,15 +104,18 @@ const ACTIVE_MEDIA_STATES = [
 ];
 const MEDIA_DERIVATIVE_RECHECK_MS = 5 * 60 * 1000;
 
-export const CHAT_MEDIA_RETENTION_PURPOSES = ["chat", "room", "profile_album", "story", "avatar_cover"] as const;
+export const CHAT_MEDIA_RETENTION_PURPOSES = ["chat", "room"] as const;
+export const INDEPENDENT_MEDIA_RETENTION_PURPOSES = ["profile_album", "story", "avatar_cover"] as const;
 export const STICKER_MEDIA_RETENTION_PURPOSES = ["sticker"] as const;
-type MediaRetentionPurpose = typeof CHAT_MEDIA_RETENTION_PURPOSES[number] | typeof STICKER_MEDIA_RETENTION_PURPOSES[number];
+type MediaRetentionPurpose =
+  | typeof CHAT_MEDIA_RETENTION_PURPOSES[number]
+  | typeof INDEPENDENT_MEDIA_RETENTION_PURPOSES[number]
+  | typeof STICKER_MEDIA_RETENTION_PURPOSES[number];
 
 export async function runChatMediaRetentionSweep(
   purposes: readonly MediaRetentionPurpose[] = CHAT_MEDIA_RETENTION_PURPOSES,
 ): Promise<{ assets: number; objects: number; failures: number }> {
   const db = getFirestore();
-  const now = Timestamp.fromMillis(Date.now());
   let assets = 0;
   let objects = 0;
   let failures = 0;
@@ -133,14 +136,19 @@ export async function runChatMediaRetentionSweep(
     // Revisit content-free tombstones on a separate clock. This catches a
     // derivative written by a scanner that was already running at expiry,
     // without allowing tombstones to occupy the active-expiry query forever.
-    const tombstones = await db.collection("mediaAssets")
-      .where("mediaPurpose", "==", purpose)
-      .where("status", "in", ["self_destructed", "manually_deleted"])
-      .where("retentionReconcileAt", "<=", now)
-      .orderBy("retentionReconcileAt", "asc")
-      .limit(RETENTION_BATCH_SIZE)
-      .get();
-    for (const tombstoneDoc of tombstones.docs) {
+    let tombstoneCursor: FirebaseFirestore.QueryDocumentSnapshot | undefined;
+    while (true) {
+      let tombstoneQuery = db.collection("mediaAssets")
+        .where("mediaPurpose", "==", purpose)
+        .where("status", "in", ["self_destructed", "manually_deleted"])
+        .where("retentionReconcileAt", "<=", Timestamp.fromMillis(Date.now()))
+        .orderBy("retentionReconcileAt", "asc")
+        .limit(RETENTION_BATCH_SIZE);
+      if (tombstoneCursor) tombstoneQuery = tombstoneQuery.startAfter(tombstoneCursor);
+      const tombstones = await tombstoneQuery.get();
+      if (tombstones.empty) break;
+      tombstoneCursor = tombstones.docs[tombstones.docs.length - 1];
+      for (const tombstoneDoc of tombstones.docs) {
       const ownerUid = tombstoneDoc.data().ownerUid;
       const mediaId = tombstoneDoc.id;
       if (typeof ownerUid !== "string" || !/^[0-9a-f-]{36}$/i.test(mediaId)) continue;
@@ -164,30 +172,35 @@ export async function runChatMediaRetentionSweep(
       }
     }
 
-    for (let page = 0; page < RETENTION_PAGES_PER_RUN; page += 1) {
+    let dueCursor: FirebaseFirestore.QueryDocumentSnapshot | undefined;
+    let legacyCursor: FirebaseFirestore.QueryDocumentSnapshot | undefined;
+    while (true) {
       const dueAt = Timestamp.fromMillis(Date.now());
-      const due = await db.collection("mediaAssets")
+      let dueQuery = db.collection("mediaAssets")
         .where("mediaPurpose", "==", purpose)
         .where("status", "in", ACTIVE_MEDIA_STATES)
         .where("retentionExpiresAt", "<=", dueAt)
         .orderBy("retentionExpiresAt", "asc")
-        .limit(RETENTION_BATCH_SIZE)
-        .get();
-      const legacyDocs = lifetimeMs === null || cutoff === null
-        ? []
-        : (await db.collection("mediaAssets")
-          .where("mediaPurpose", "==", purpose)
-          .where("status", "in", ACTIVE_MEDIA_STATES)
-          .where("retentionExpiresAt", "==", null)
-          .where("createdAt", "<=", cutoff)
-          .orderBy("createdAt", "asc")
-          .limit(RETENTION_BATCH_SIZE)
-          .get()).docs;
+        .limit(RETENTION_BATCH_SIZE);
+      if (dueCursor) dueQuery = dueQuery.startAfter(dueCursor);
+      const due = await dueQuery.get();
+      if (!due.empty) dueCursor = due.docs[due.docs.length - 1];
+
+      let legacyQuery = db.collection("mediaAssets")
+        .where("mediaPurpose", "==", purpose)
+        .where("status", "in", ACTIVE_MEDIA_STATES)
+        .where("retentionExpiresAt", "==", null)
+        .where("createdAt", "<=", cutoff ?? Timestamp.fromMillis(0))
+        .orderBy("createdAt", "asc")
+        .limit(RETENTION_BATCH_SIZE);
+      if (legacyCursor) legacyQuery = legacyQuery.startAfter(legacyCursor);
+      const legacy = lifetimeMs === null || cutoff === null ? null : await legacyQuery.get();
+      if (legacy && !legacy.empty) legacyCursor = legacy.docs[legacy.docs.length - 1];
+      const legacyDocs = legacy?.docs ?? [];
       const candidates = new Map<string, (typeof due.docs)[number]>();
       for (const doc of [...due.docs, ...legacyDocs]) candidates.set(doc.id, doc);
       if (candidates.size === 0) break;
 
-      let succeededThisPage = 0;
       for (const assetDoc of candidates.values()) {
         const asset = assetDoc.data();
         // A documented owner legal hold suspends deletion only for this exact asset.
@@ -415,7 +428,6 @@ export async function runChatMediaRetentionSweep(
             expiresAt: Timestamp.fromMillis(Date.now() + 90 * 24 * 60 * 60 * 1000),
           });
           assets += 1;
-          succeededThisPage += 1;
         } catch (error) {
           failures += 1;
           await db.collection("mediaAccessAudit").add({
@@ -430,7 +442,6 @@ export async function runChatMediaRetentionSweep(
           });
         }
       }
-      if (succeededThisPage === 0) break;
     }
   }
   // Expired story documents are part of the general media sweep only.
@@ -449,6 +460,10 @@ export async function runChatMediaRetentionSweep(
   }
 
   return { assets, objects, failures };
+}
+
+export async function runIndependentMediaRetentionSweep(): Promise<{ assets: number; objects: number; failures: number }> {
+  return runChatMediaRetentionSweep(INDEPENDENT_MEDIA_RETENTION_PURPOSES);
 }
 
 /** Runs only the owner sticker asset lifecycle; never part of the general five-minute sweep. */
@@ -519,8 +534,8 @@ export async function runChatTextRetentionSweep(): Promise<{ messages: number; f
       }
 
       // Temporary private conversations require a separate full-conversation
-      // inactivity sweep and a confirmed participant-consent rule. Never
-      // delete individual messages under that mode in this seven/thirty-day job.
+      // inactivity sweep. No bilateral participant consent gate applies to
+      // the retention policy; never delete individual messages in this 7/30-day job.
       if (mode === "temporary") continue;
       const lifetimeMs = chatTextRetentionMs(mode);
       if (lifetimeMs === null ||
@@ -663,13 +678,22 @@ async function handleLateExpiredChatMediaDerivative(event: Parameters<typeof onO
       !isKnownDeletedMediaObjectPath(asset, objectPath, ownerUid, mediaId)) return;
 
   const manualDeletionState = ["manual_deletion_pending", "manually_deleted", "rejected"].includes(String(asset.status));
+  const purpose = String(asset.mediaPurpose);
   const expiry = asset.retentionExpiresAt instanceof Timestamp
     ? asset.retentionExpiresAt
-    : asset.mediaPurpose === "sticker" && asset.finalizedAt instanceof Timestamp
+    : purpose === "sticker" && asset.finalizedAt instanceof Timestamp
       ? Timestamp.fromMillis(asset.finalizedAt.toMillis() + STICKER_MEDIA_RETENTION_MS)
-      : asset.createdAt instanceof Timestamp
-        ? Timestamp.fromMillis(asset.createdAt.toMillis() + CHAT_MEDIA_RETENTION_MS)
-        : null;
+      : purpose === "chat" || purpose === "room"
+        ? asset.createdAt instanceof Timestamp
+          ? Timestamp.fromMillis(asset.createdAt.toMillis() + CHAT_MEDIA_RETENTION_MS)
+          : null
+        : purpose === "profile_album"
+          ? asset.createdAt instanceof Timestamp
+            ? Timestamp.fromMillis(asset.createdAt.toMillis() + 7 * 24 * 60 * 60 * 1000)
+            : null
+          : purpose === "story" && asset.storyExpiresAt instanceof Timestamp
+            ? asset.storyExpiresAt
+            : null;
   if (!manualDeletionState && asset.status !== "self_destructed" &&
       (!expiry || expiry.toMillis() > Date.now())) return;
 
@@ -699,13 +723,23 @@ export const removeLateExpiredChatMediaDerivative = configuredBucket
   ? onObjectFinalized({ bucket: configuredBucket }, handleLateExpiredChatMediaDerivative)
   : undefined;
 
-/** Reconciles chat, gallery and story media every five minutes; disabled by default and project-allowlisted. */
+/** Deletes only user-shared direct-chat and room media; independent media purposes are excluded. */
 export const enforceChatMediaRetention = onSchedule(
+  { schedule: "every 1 hours", timeZone: "UTC", timeoutSeconds: 540, memory: "512MiB" },
+  async () => {
+    if (!jobsMayRun()) return;
+    const result = await runChatMediaRetentionSweep(["chat", "room"]);
+    logger.info("Chat and room media retention sweep completed.", result);
+  },
+);
+
+/** Preserves the separately governed gallery, story, avatar and cover retention lifecycle. */
+export const enforceIndependentMediaRetention = onSchedule(
   { schedule: "every 5 minutes", timeZone: "UTC", timeoutSeconds: 540, memory: "512MiB" },
   async () => {
     if (!jobsMayRun()) return;
-    const result = await runChatMediaRetentionSweep();
-    logger.info("Chat media retention sweep completed.", result);
+    const result = await runChatMediaRetentionSweep(["profile_album", "story", "avatar_cover"]);
+    logger.info("Independent media retention sweep completed.", result);
   },
 );
 
@@ -719,7 +753,7 @@ export const enforceStickerMediaRetention = onSchedule(
   },
 );
 
-/** Applies normal seven-day and important thirty-day text retention; temporary chats are excluded pending the separate consent-gated full-conversation sweep. */
+/** Applies normal seven-day and important thirty-day text retention; temporary chats await their separate full-conversation technical lifecycle. Bilateral participant consent is not required. */
 export const enforceChatTextRetention = onSchedule(
   { schedule: "every 24 hours", timeZone: "UTC", timeoutSeconds: 540, memory: "512MiB" },
   async () => {
