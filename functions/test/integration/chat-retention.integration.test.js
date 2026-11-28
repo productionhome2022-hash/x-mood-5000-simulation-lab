@@ -12,7 +12,7 @@ const app = initializeApp({
   storageBucket: `${projectId}.appspot.com`,
 });
 const db = getFirestore();
-const { runChatTextRetentionSweep, runChatMediaRetentionSweep, runStickerMediaRetentionSweep } = require("../../lib/retention");
+const { runChatTextRetentionSweep, runChatMediaRetentionSweep, runIndependentMediaRetentionSweep, runStickerMediaRetentionSweep } = require("../../lib/retention");
 
 test("mode-aware sweep deletes normal text at seven days, important text at thirty days, and preserves temporary messages pending full-chat expiry", async () => {
   assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator is required");
@@ -108,6 +108,43 @@ test("mode-aware sweep deletes normal text at seven days, important text at thir
   }
 });
 
+
+test("hourly chat-room media scope never touches independent media purposes", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator is required");
+  const suffix = Date.now().toString();
+  const ownerUid = "retention-scope-owner-" + suffix;
+  const ids = {
+    chat: "10000000-0000-4000-8000-" + suffix.padStart(12, "0").slice(-12),
+    room: "20000000-0000-4000-8000-" + suffix.padStart(12, "0").slice(-12),
+    profile_album: "30000000-0000-4000-8000-" + suffix.padStart(12, "0").slice(-12),
+    story: "40000000-0000-4000-8000-" + suffix.padStart(12, "0").slice(-12),
+    avatar_cover: "50000000-0000-4000-8000-" + suffix.padStart(12, "0").slice(-12),
+    sticker: "60000000-0000-4000-8000-" + suffix.padStart(12, "0").slice(-12),
+  };
+  const refs = Object.entries(ids).map(([purpose, mediaId]) => ({
+    purpose, mediaId, ref: db.collection("mediaAssets").doc(mediaId),
+  }));
+  const expired = Timestamp.fromMillis(Date.now() - 60 * 60 * 1000);
+  await Promise.all(refs.map(({ purpose, mediaId, ref }) => ref.set({
+    mediaId, ownerUid, uploaderType: "member", mediaPurpose: purpose,
+    status: "security_approved", retentionExpiresAt: expired, createdAt: expired,
+  })));
+  try {
+    const result = await runChatMediaRetentionSweep(["chat", "room"]);
+    assert.equal(result.failures, 0);
+    for (const entry of refs) {
+      const snapshot = await entry.ref.get();
+      if (entry.purpose === "chat" || entry.purpose === "room") {
+        assert.equal(snapshot.data().status, "self_destructed", entry.purpose);
+      } else {
+        assert.equal(snapshot.data().status, "security_approved", entry.purpose);
+      }
+    }
+  } finally {
+    await Promise.all(refs.map(({ ref }) => ref.delete().catch(() => undefined)));
+  }
+});
+
 test.after(async () => {
   await deleteApp(app);
 });
@@ -171,7 +208,7 @@ test("seven-day profile gallery retention removes original and preview objects b
   ]);
 
   try {
-    const result = await runChatMediaRetentionSweep();
+    const result = await runIndependentMediaRetentionSweep();
     assert.equal(result.failures, 0);
     const deletedAsset = (await assetRef.get()).data();
     assert.equal(deletedAsset.status, "self_destructed");
@@ -195,7 +232,7 @@ test("seven-day profile gallery retention removes original and preview objects b
       preview.save(Buffer.from("late preview replay"), { resumable: false }),
     ]);
     await assetRef.update({ retentionReconcileAt: Timestamp.fromMillis(Date.now() - 1000) });
-    const reconciled = await runChatMediaRetentionSweep();
+    const reconciled = await runIndependentMediaRetentionSweep();
     assert.equal(reconciled.failures, 0);
     assert.equal((await original.exists())[0], false);
     assert.equal((await preview.exists())[0], false);
@@ -229,7 +266,7 @@ test("expired story documents are removed from the feed while active stories rem
     }),
   ]);
   try {
-    await runChatMediaRetentionSweep();
+    await runIndependentMediaRetentionSweep();
     assert.equal((await expiredRef.get()).exists, false);
     assert.equal((await activeRef.get()).exists, true);
   } finally {
