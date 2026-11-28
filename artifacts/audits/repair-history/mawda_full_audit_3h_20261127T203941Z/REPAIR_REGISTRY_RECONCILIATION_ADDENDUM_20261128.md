@@ -74,3 +74,6 @@ This addendum is documentation-only and is intended for the development branch. 
 ## 6. Acceptance
 
 The historical CSV is structurally valid. The new normalized registry provides an auditable mapping from each historical ID to its consolidated workstream and disposition. The original archive remains preserved, and the latest CI evidence above was rechecked directly from GitHub Actions.
+
+
+Superseding reference: `docs/governance/MAWDDA_16H_PHASE_TRANSITION_GOVERNING_RECORD_2026-11-28.md` is the consolidated controlling record for the exact 16-hour review window and supersedes inconsistent prior status wording. Real-device and production acceptance are deferred to the experimental pilot launch.
