@@ -75,10 +75,11 @@ jobs:
           package = JSON.parse(File.read("functions/package.json"))
           %w[test test:all].each do |script_name|
             command = package.dig("scripts", script_name).to_s
-            if command.match?(/test:persona-load|run-load-test\\.sh|persona-load\\.integration\\.test\\.js/)
+            if command.match?(/test:persona-load|run-load-test[.]sh|persona-load[.]integration[.]test[.]js/)
               abort "functions/package.json script '#{script_name}' includes the prohibited load engine"
             end
           end
 
           puts "Manual-only simulation boundary and aggregate test scripts verified."
           RUBY
+
