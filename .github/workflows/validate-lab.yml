@@ -67,11 +67,7 @@ jobs:
             abort "#{path} must remain workflow_dispatch-only" unless trigger_names == ["workflow_dispatch"]
           end
 
-          direct_load_commands = /
-            (?:^|\\s)(?:bash\\s+scripts\\/run-load-test\\.sh|
-              npm\\s+run\\s+test:persona-load|
-              node\\s+--test\\s+test\\/persona-load\\.integration\\.test\\.js)(?:\\s|$)
-          /x
+          direct_load_commands = %r{(?:^|\s)(?:bash\s+scripts/run-load-test\.sh|npm\s+run\s+test:persona-load|node\s+--test\s+test/persona-load\.integration\.test\.js)(?:\s|$)}
           automatic_workflows = Dir.glob(".github/workflows/*.yml") - manual_workflows
           violations = automatic_workflows.select { |path| File.read(path).match?(direct_load_commands) }
           abort "Automatic workflow invokes the prohibited load engine: #{violations.join(', ')}" unless violations.empty?
