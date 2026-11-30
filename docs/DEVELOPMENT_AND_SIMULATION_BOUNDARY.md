@@ -92,3 +92,17 @@ This governance entry records the owner's statement that the prohibition was rep
 ## Current compliance record — GOV-SIM-5000-001 (2026-11-21)
 
 Static inspection at platform HEAD `81a0ade1086fddbcb11490d5348b6eadb428587d` found a residual `test:persona-load` package command that generated 5,000 fixtures and invoked the large-scale emulator test. It was removed from `functions/package.json`; the associated generator `functions/scripts/generate-persona-load-fixtures.cjs` and test `functions/test/integration/persona-load.integration.test.js` were removed from this repository. Ordinary deterministic persona interaction (`test:seeded-persona-interaction`) is separate and remains in product CI; it is not the 5,000-persona harness. No simulation was run to verify this change. Static re-scan and exact-HEAD CI remain required.
+
+
+## Current owner restriction — 2026-11-30 (latest; supersedes 2026-11-27)
+
+The latest explicit owner instruction for operational monitoring supersedes the 2026-11-27 authorization above. Until a separate, later, explicit owner authorization is issued:
+
+- Do not run, dispatch, schedule, or invoke any 5,000-persona simulation, persona-load scenario, or other load/expensive test in the simulation lab.
+- Do not dispatch `.github/workflows/run-persona-simulation.yml` or `.github/workflows/mawda-5000-emulator-integration.yml`.
+- Do not invoke `scripts/run-load-test.sh`, `npm run test:persona-load`, the persona-load integration test, or any 5,000-persona fixture-generation command.
+- Limit lab work to static code, documentation and CI review, plus safe non-load checks that do not enter the simulation engine.
+- Do not alter simulation settings or live resources. Keep lab results separate from primary-platform results.
+- The presence of manual workflows, scripts, historical runs or prior authorization text is not permission to execute the simulation.
+
+This restriction does not change the primary repository's ordinary deterministic unit, integration, security-rules or build checks, provided those checks do not invoke the 5,000-persona engine.

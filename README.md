@@ -4,13 +4,15 @@
 
 ## Project status
 
-The repository contains the staged Mawdda Platform 2026 implementation and trusted Firebase backend on a development branch. Automated Web, backend/emulator, scanner, Android debug APK, and unsigned iOS build validations have passed on recorded commits. These results do not yet authorize production use, real-money transactions, or public launch.
+This repository is the separate Mawdda 5000 Simulation Lab, not the product source of truth. The current branch still contains a mirrored product tree and product-oriented CI workflows alongside the lab harness. This duplication is an outstanding consolidation gap: mirrored product files are non-authoritative, and all product changes must be made only in `productionhome2022-hash/mawda-platform` on `codex/mawda-full-platform-implementation`. Do not treat this repository as a second platform implementation or product release source.
 
-- Flutter client: `lib/`
-- Firebase configuration: `firebase.json`, `.firebaserc`, `lib/firebase_options.dart`
-- Trusted backend: `functions/` (Firebase Cloud Functions, TypeScript)
-- Flutter/Firebase validation: `.github/workflows/validate.yml`
-- Native build validation: `.github/workflows/bootstrap-native-platforms.yml` (build-only; no deployment)
+No 5,000-persona simulation, persona-load test, or other load/expensive test is authorized under the current owner instruction. Do not dispatch the manual simulation workflows or invoke the load script until a separate, later, explicit owner authorization is issued. Historical CI success and the presence of manual workflows do not grant that authorization.
+
+- Non-authoritative mirrored product snapshot: `lib/`, `functions/`, `firebase.json`, `.firebaserc`, and related platform files.
+- Lab-only harness and scenarios: `scripts/`, `test/`, and the dedicated manual simulation workflows.
+- Safe lab harness validation: `.github/workflows/validate-lab.yml` (static/syntax checks; it does not execute the load engine).
+- Manual 5,000-persona workflows: `.github/workflows/run-persona-simulation.yml` and `.github/workflows/mawda-5000-emulator-integration.yml` — **do not run under the current owner instruction**.
+- Canonical Flutter client, backend, Firebase configuration, and ordinary product CI remain in `productionhome2022-hash/mawda-platform`.
 
 ## Development principles
 
