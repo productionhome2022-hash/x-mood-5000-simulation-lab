@@ -48,3 +48,41 @@ jobs:
             echo "Unexpected live deployment command in the simulation workflow."
             exit 1
           fi
+
+      - name: Enforce manual-only simulation entrypoints
+        run: |
+          ruby <<'RUBY'
+          require "yaml"
+          require "json"
+
+          manual_workflows = [
+            ".github/workflows/run-persona-simulation.yml",
+            ".github/workflows/mawda-5000-emulator-integration.yml"
+          ]
+
+          manual_workflows.each do |path|
+            workflow = YAML.load_file(path)
+            triggers = workflow["on"] || workflow[true]
+            trigger_names = triggers.is_a?(Hash) ? triggers.keys.map(&:to_s).sort : []
+            abort "#{path} must remain workflow_dispatch-only" unless trigger_names == ["workflow_dispatch"]
+          end
+
+          direct_load_commands = /
+            (?:^|\\s)(?:bash\\s+scripts\\/run-load-test\\.sh|
+              npm\\s+run\\s+test:persona-load|
+              node\\s+--test\\s+test\\/persona-load\\.integration\\.test\\.js)(?:\\s|$)
+          /x
+          automatic_workflows = Dir.glob(".github/workflows/*.yml") - manual_workflows
+          violations = automatic_workflows.select { |path| File.read(path).match?(direct_load_commands) }
+          abort "Automatic workflow invokes the prohibited load engine: #{violations.join(', ')}" unless violations.empty?
+
+          package = JSON.parse(File.read("functions/package.json"))
+          %w[test test:all].each do |script_name|
+            command = package.dig("scripts", script_name).to_s
+            if command.match?(/test:persona-load|run-load-test\\.sh|persona-load\\.integration\\.test\\.js/)
+              abort "functions/package.json script '#{script_name}' includes the prohibited load engine"
+            end
+          end
+
+          puts "Manual-only simulation boundary and aggregate test scripts verified."
+          RUBY
