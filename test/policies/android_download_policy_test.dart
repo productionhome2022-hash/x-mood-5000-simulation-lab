@@ -78,6 +78,7 @@ void main() {
       'https://$official/a/%2e%2e/app.apk',
       'https://$official/a%2f..%2fapp.apk',
       'https://$official/a%5c..%5capp.apk',
+      'https://$official/a\\..\\app.apk',
       'https://$official/%252e%252e/app.apk',
       'https://$official/a%252f..%252fapp.apk',
       'https://$official/a%255c..%255capp.apk',
@@ -88,8 +89,6 @@ void main() {
       expect(isApprovedAndroidDownloadUrl(url, allowed), isFalse, reason: url);
     }
   });
-}
-
 
   test('allows a signed APK URL when only the query contains slashes', () {
     expect(
@@ -100,3 +99,4 @@ void main() {
       isTrue,
     );
   });
+}
