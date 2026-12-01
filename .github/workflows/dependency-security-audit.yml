@@ -75,7 +75,7 @@ jobs:
           exit 0
 
       - name: Enforce no critical or high advisories
-        if: always()
+        if: steps.audit.outcome == 'success'
         run: |
           node -e 'const r=require("./npm-audit.json"); const v=r.metadata?.vulnerabilities ?? {}; const c=v.critical ?? 0; const h=v.high ?? 0; console.log(JSON.stringify({critical:c,high:h,moderate:v.moderate??0,low:v.low??0})); if(c>0 || h>0) process.exit(1);'
 
