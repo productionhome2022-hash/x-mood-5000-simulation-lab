@@ -14,7 +14,7 @@ test("cross-spawn is patched against the command-injection advisory", () => {
 
 test("Firebase Emulator project identifiers are valid and whitespace-free", () => {
   const projectIds = Object.values(manifest.scripts ?? {}).flatMap((script) =>
-    [...script.matchAll(/--project(?:=|\\s+)(?:"([^"]+)"|'([^']+)'|([^\\s]+))/g)]
+    [...script.matchAll(/--project(?:=|\s+)(?:"([^"]+)"|'([^']+)'|([^\s]+))/g)]
       .map((match) => match[1] ?? match[2] ?? match[3]),
   );
 
