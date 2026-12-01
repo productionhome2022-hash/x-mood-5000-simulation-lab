@@ -7,6 +7,13 @@ on:
     paths:
       - "functions/package.json"
       - "functions/package-lock.json"
+      - "functions/src/**"
+      - "functions/lib/**"
+      - "functions/scripts/**"
+      - "functions/test/**"
+      - "lib/privacy_policy.dart"
+      - "README.md"
+      - "docs/MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md"
       - ".github/workflows/dependency-remediation-candidate.yml"
 
 permissions:
