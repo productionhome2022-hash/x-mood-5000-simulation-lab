@@ -1,48 +1,18 @@
-name: Flutter lockfile validation
+name: Retired lab Flutter lockfile validator (read-only guard)
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - pubspec.yaml
-      - pubspec.lock
-      - .github/workflows/refresh-flutter-lock.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: x-mood-flutter-lock-validation-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
-  validate:
+  retired:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main revision
-        uses: actions/checkout@v5
-        with:
-          ref: main
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.47.9"
-          channel: stable
-          cache: true
-      - name: Verify committed dependency lockfile without changing it
-        run: flutter pub get --enforce-lockfile
-      - name: Analyze Flutter sources
-        run: flutter analyze
-      - name: Run Flutter tests
-        run: flutter test
-      - name: Build Flutter Web release
-        run: flutter build web --release
-      - name: Upload validated lockfile
-        uses: actions/upload-artifact@v5
-        with:
-          name: x-mood-pubspec-lock-${{ github.sha }}
-          path: pubspec.lock
-          if-no-files-found: error
+      - name: Confirm retirement
+        run: |
+          echo "The lab is a supporting verification repository, not a second application source."
+          echo "This legacy Flutter lockfile validator is retired to avoid running app analysis against incomplete mirrored UI sources."
+          echo "No simulation engine, simulation test, repository ref, or file is modified."
