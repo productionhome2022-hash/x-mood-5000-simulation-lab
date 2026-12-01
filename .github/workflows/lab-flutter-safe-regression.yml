@@ -1,0 +1,45 @@
+name: Lab Flutter Safe Regression
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - ".github/workflows/lab-flutter-safe-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-flutter-safe-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter-safe-regression:
+    name: Flutter analysis and unit/widget tests (no simulation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact main revision
+        uses: actions/checkout@v5
+
+      - name: Set up pinned Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies from committed lockfile
+        run: flutter pub get --enforce-lockfile
+
+      - name: Analyze Dart sources
+        run: flutter analyze
+
+      - name: Run Flutter unit and widget tests
+        run: flutter test
