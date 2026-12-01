@@ -9,7 +9,6 @@ on:
       - "test/**"
       - "web/**"
       - "tool/pwa_install_contract.test.cjs"
-      - "tool/pwa_install_contract.test.cjs"
       - "tool/web_dom_css_class_contract.test.cjs"
       - "pubspec.yaml"
       - "pubspec.lock"
