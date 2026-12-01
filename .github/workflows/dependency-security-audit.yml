@@ -7,6 +7,7 @@ on:
     paths:
       - "functions/package.json"
       - "functions/package-lock.json"
+      - "functions/test/dependency-security-compatibility.test.js"
       - ".github/workflows/dependency-security-audit.yml"
   workflow_dispatch:
 
@@ -34,7 +35,7 @@ jobs:
       - name: Install locked dependency tree
         run: npm ci
 
-      - name: Verify patched cross-spawn lockfile
+      - name: Verify patched cross-spawn lockfile and emulator project identifiers
         run: node --test test/dependency-security-compatibility.test.js
 
       - name: Run npm audit and preserve machine-readable evidence
