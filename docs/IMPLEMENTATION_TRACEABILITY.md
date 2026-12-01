@@ -9,6 +9,8 @@
 
 This matrix connects approved product decisions to implementation phases and objective release evidence. It is not a claim that roadmap items are complete. Update it whenever a requirement, implementation, test, risk, or release decision changes.
 
+> **Current governance supersession — 2026-12-01:** This matrix contains historical implementation notes written under earlier branch policies. Any references below to a development branch, branch pushes, pull-request targets, or a prohibition on direct commits to `main` are historical evidence only and are not current execution instructions. The Owner-approved main-only authorization requires authorized development and verification commits directly to `main`. Production deployment, live Firebase/Google Cloud mutation, billing, destructive retention, signing-identity changes, and 5,000-persona simulation remain separately approval-gated.
+
 ## Non-negotiable delivery rules
 - BetaCoins transfers must reject new transactions when either account is suspended, banned, or has an unknown explicit status; preserve atomic ledger writes and idempotent replay.
 - Account suspension/bans must be enforced by the trusted backend on every direct-message send, room join, and room-message send; never rely only on client UI or stale membership.
@@ -17,7 +19,7 @@ This matrix connects approved product decisions to implementation phases and obj
 2. A requirement moves through distinct states: **specified → designed → implemented → automated-tested → emulator/integration-tested → device/platform-tested → security-reviewed → release-approved**. Never collapse these states into a single “done”.
 3. Every privileged action and financial mutation must be server-authoritative, least-privilege, auditable, idempotent where appropriate, and fail closed.
 4. Never invent Firebase configuration, payment confirmation, verification, balances, user activity, or test results.
-5. No merge to `main` and no production deployment without separate explicit owner approval.
+5. Authorized development and verification are committed directly to the sole permitted branch, `main`, under the Owner's 2026-12-01 authorization. No alternative branch or PR-branch integration path is authorized. Production deployment remains separately approval-gated.
 6. Preserve privacy, consent, dignity, adult/minor safeguards, accessibility, localization, performance, and legal review throughout implementation—not as a final cosmetic pass.
 
 ## Delivery phases and traceability
@@ -822,3 +824,14 @@ This note records precedence and does not rewrite the historical run results. It
 Binding governance: `docs/governance/FULL_PLATFORM_FINAL_CONSTITUTION_LOCK.md`. Super Owner is the sole canonical owner identity and holds complete platform-wide operational authority. Trace every current/future owner capability through server authorization, Cloud Functions/API, security rules, Flutter unified control console, audit record and automated tests. Delegated Admin roles are scoped and revocable; no client-supplied role flag grants authority. Private-content inspection requires purpose, step-up authentication, privacy/legal compliance and audit. Account recovery must use secure reset credentials; never reveal passwords, hashes, MFA secrets or tokens.
 
 Internal CI scope is expanded to all applicable GitHub-hosted checks on the platform development branch: Flutter format/analyze/unit/widget tests/build validation; backend install/build/unit tests; Firestore/Storage emulator rules and integration tests; scanner tests; YAML/workflow validation; static analysis, CodeQL/dependency and secret scanning where configured. The 5,000-persona simulation is run only in `X-MOOD PLATFORM-5000-simulation-lab`, pinned to the exact platform SHA, with synthetic data and no production/cloud credentials. Each result must record platform SHA, lab SHA, scenario, cohort size, duration, outcome and artifact/report reference. A workflow definition or queued run is not a pass.
+
+
+## F23 — PWA install and icon contract repair (2026-12-01)
+
+- **Requirement:** The PWA install prompt must use valid, matching CSS/DOM selectors; manifest and notification icons must resolve to existing canonical assets; regressions must be detected automatically.
+- **Implementation:** `web/index.html`, `web/install-prompt.js`, `web/manifest.json`, `web/firebase-messaging-sw.js`, `web/icons/x-mood-192.svg`, and `web/icons/x-mood-512.svg`.
+- **Regression coverage:** `tool/pwa_install_contract.test.cjs`, executed by `.github/workflows/flutter-ci.yml`.
+- **Implementation SHA:** `2df5b1a406e080d257b02aa374f43387ead52b88`.
+- **Evidence:** Flutter CI run 46735817433 passed the contract test, Flutter Analyze, Flutter tests, and Web release build; CodeQL run 46735815405 passed JavaScript/TypeScript and Actions analysis.
+- **Status:** This PWA sub-scope is verified. Full PWA lifecycle, privacy/cache, offline/update, browser and physical-device acceptance remain open. Overall F23 remains `IMPLEMENTED_NOT_FULLY_VERIFIED`.
+- **Dual-repository evidence:** `docs/reports/2026-12-01T201624Z_platform_pwa-install-repair.md` is mirrored byte-for-byte in both repositories.
