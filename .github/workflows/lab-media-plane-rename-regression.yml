@@ -10,6 +10,9 @@ on:
       - "functions/src/media.ts"
       - "functions/src/privacy-acknowledgement.ts"
       - "functions/test/integration/media-callables.integration.test.js"
+      - "functions/test/integration/direct-message-deletion.integration.test.js"
+      - "functions/test/integration/media-legal-hold.integration.test.js"
+      - "functions/test/integration/member-profile-media.integration.test.js"
       - "functions/test/integration/guest-privacy.integration.test.js"
       - "functions/test/media-emulator-contract.test.js"
       - "functions/test/privacy-acknowledgement.test.js"
@@ -31,7 +34,7 @@ jobs:
   media-plane-rename:
     name: Compile Functions and verify renamed media-plane contract
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: functions
@@ -57,5 +60,11 @@ jobs:
         run: node --test test/x_mood_media_plane.test.js test/privacy-acknowledgement.test.js test/media-emulator-contract.test.js
       - name: Run media upload/import emulator integration
         run: npm run test:media-integration
+      - name: Run direct-message deletion emulator integration
+        run: npm run test:message-deletion-integration
+      - name: Run media legal-hold emulator integration
+        run: npm run test:media-legal-hold-integration
+      - name: Run member-profile media emulator integration
+        run: npm run test:profile-media-integration
       - name: Run privacy acknowledgement Firestore integration
         run: npm run test:guest-privacy-integration
