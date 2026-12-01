@@ -1,4 +1,6 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'firebase_options.dart' as production_firebase;
@@ -19,7 +21,7 @@ FirebaseOptions _firebaseOptionsForBuild() {
       return nonproduction_firebase.DefaultFirebaseOptions.currentPlatform;
     default:
       throw UnsupportedError(
-        'Unsupported Mawdda Firebase environment. Use nonprod or production.',
+        'Unsupported X-MOOD PLATFORM Firebase environment. Use nonprod or production.',
       );
   }
 }
@@ -34,7 +36,7 @@ class MawdaPlatformApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'مودة | Mawdda Platform 2026',
+        title: 'X-MOOD PLATFORM | X-MOOD PLATFORM 2026',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
@@ -80,6 +82,34 @@ class _FirebaseBootstrapScreenState extends State<_FirebaseBootstrapScreen> {
           options: _firebaseOptionsForBuild(),
         );
       }
+
+      const environment = String.fromEnvironment(
+        'MAWDDA_FIREBASE_ENV',
+        defaultValue: 'nonprod',
+      );
+      if (kIsWeb) {
+        const siteKey = String.fromEnvironment(
+          'MAWDDA_APP_CHECK_WEB_SITE_KEY',
+          defaultValue: '',
+        );
+        if (siteKey.isEmpty) {
+          throw StateError(
+            'MAWDDA_APP_CHECK_WEB_SITE_KEY is required for Web App Check.',
+          );
+        }
+        await FirebaseAppCheck.instance.activate(
+          webProvider: ReCaptchaEnterpriseProvider(siteKey),
+        );
+      } else {
+        await FirebaseAppCheck.instance.activate(
+          androidProvider: environment == 'production'
+              ? AndroidProvider.playIntegrity
+              : AndroidProvider.debug,
+          appleProvider: environment == 'production'
+              ? AppleProvider.appAttestWithDeviceCheckFallback
+              : AppleProvider.debug,
+        );
+      }
       if (!mounted) return;
       setState(() => _initializing = false);
     } catch (error) {
@@ -101,7 +131,7 @@ class _FirebaseBootstrapScreenState extends State<_FirebaseBootstrapScreen> {
             children: [
               CircularProgressIndicator(),
               SizedBox(height: 16),
-              Text('جارٍ تهيئة خدمات مودة بأمان...'),
+              Text('جارٍ تهيئة خدمات X-MOOD PLATFORM بأمان...'),
             ],
           ),
         ),

@@ -10,7 +10,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../services/member_media_upload_service.dart';
 import '../services/direct_message_page.dart';
-import '../policies/chat_audio_policy.dart';
 import '../widgets/chat_audio_controls.dart';
 import 'safety_center_screen.dart';
 import 'mawdda_call_screen.dart';
@@ -19,7 +18,7 @@ class DirectChatScreen extends StatefulWidget {
   const DirectChatScreen({
     super.key,
     this.peerUid = '',
-    this.peerName = 'إدارة منصة مودة',
+    this.peerName = 'إدارة منصة X-MOOD PLATFORM',
     this.chatId,
     required this.currentUserId,
   });
@@ -421,15 +420,58 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
     }
   }
 
+  Future<String?> _retentionModeForFirstMessage() async {
+    final conversation = await _messagesFuture;
+    final messages = conversation['messages'];
+    final existingMode = conversation['retentionMode'];
+    if (messages is List && messages.isNotEmpty) {
+      return existingMode == 'temporary' || existingMode == 'normal' || existingMode == 'important'
+          ? existingMode as String
+          : 'normal';
+    }
+    if (existingMode == 'temporary' || existingMode == 'normal' || existingMode == 'important') {
+      return existingMode as String;
+    }
+    return showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('اختيار وضع المحادثة'),
+        content: const Text('اختر وضع الاحتفاظ للمحادثة. هذا الاختيار يحدده مرسل أول رسالة ولا يمكن تغييره لاحقاً.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, 'temporary'),
+            child: const Text('مؤقتة — 4 ساعات'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, 'normal'),
+            child: const Text('عادية — 7 أيام'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, 'important'),
+            child: const Text('مهمة — 30 يوماً'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _sendMessage() async {
     final text = _messageController.text.trim();
     if (text.isEmpty || _sending) return;
     setState(() => _sending = true);
     try {
+      final retentionMode = await _retentionModeForFirstMessage();
+      if (!mounted) return;
+      final conversation = await _messagesFuture;
+      final existingMessages = conversation['messages'];
+      if ((existingMessages is! List || existingMessages.isEmpty) && retentionMode == null &&
+          !(conversation['retentionMode'] == 'temporary' || conversation['retentionMode'] == 'normal' || conversation['retentionMode'] == 'important')) return;
       await FirebaseFunctions.instance.httpsCallable('sendDirectMessage').call({
         'recipientUid': _resolvedPeerUid,
         'text': text,
         'clientMessageId': const Uuid().v4(),
+        if (retentionMode != null) 'retentionMode': retentionMode,
       });
       if (!mounted) return;
       _messageController.clear();
@@ -458,6 +500,12 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
       maxHeight: 2048,
     );
     if (file == null || !mounted) return;
+    final retentionMode = await _retentionModeForFirstMessage();
+    if (!mounted) return;
+    final conversation = await _messagesFuture;
+    final existingMessages = conversation['messages'];
+    if ((existingMessages is! List || existingMessages.isEmpty) && retentionMode == null &&
+        !(conversation['retentionMode'] == 'temporary' || conversation['retentionMode'] == 'normal' || conversation['retentionMode'] == 'important')) return;
     setState(() => _sending = true);
     try {
       final mediaId = await _mediaService.uploadImage(file: file, purpose: 'chat');
@@ -466,6 +514,7 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
         recipientUid: _resolvedPeerUid,
         mediaId: mediaId,
         clientMessageId: const Uuid().v4(),
+        retentionMode: retentionMode,
       );
       if (!mounted) return;
       await _refresh();
@@ -512,6 +561,12 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
       );
       return;
     }
+    final retentionMode = await _retentionModeForFirstMessage();
+    if (!mounted) return;
+    final conversation = await _messagesFuture;
+    final existingMessages = conversation['messages'];
+    if ((existingMessages is! List || existingMessages.isEmpty) && retentionMode == null &&
+        !(conversation['retentionMode'] == 'temporary' || conversation['retentionMode'] == 'normal' || conversation['retentionMode'] == 'important')) return;
     setState(() => _sending = true);
     try {
       final mediaId = await _mediaService.uploadChatAttachment(
@@ -523,6 +578,7 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
         recipientUid: _resolvedPeerUid,
         mediaId: mediaId,
         clientMessageId: const Uuid().v4(),
+        retentionMode: retentionMode,
       );
       if (!mounted) return;
       await _refresh();
@@ -556,7 +612,7 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تم حفظ الوسيط محلياً عبر Mawdda Media Saver.')),
+        const SnackBar(content: Text('تم حفظ الوسيط محلياً عبر X-MOOD PLATFORM Media Saver.')),
       );
     } on FirebaseFunctionsException catch (error) {
       if (!mounted) return;
@@ -610,14 +666,17 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
   }
 
   Future<void> _deleteMessage(Map<String, dynamic> message) async {
+    final hasMedia = (message['type'] != null && message['type'] != 'text' && message['type'] != 'live_stream') ||
+        message['mediaId'] != null || message['mediaIds'] != null || message['attachments'] != null;
+    if (message['senderUid'] != widget.currentUserId || !hasMedia) return;
     final messageId = message['messageId'] as String? ?? '';
     if (messageId.isEmpty) return;
     final mine = message['senderUid'] == widget.currentUserId;
     final action = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('خيارات حذف الرسالة'),
-        content: const Text('اختر طريقة الحذف.'),
+        title: const Text('خيارات حذف الوسيط'),
+        content: const Text('اختر طريقة إزالة الوسيط من المحادثة.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
@@ -685,7 +744,7 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
   Widget _liveStreamCard(Map<String, dynamic> message) {
     final stream = Map<String, dynamic>.from(message['liveStream'] as Map);
     final url = stream['url'] as String? ?? '';
-    final title = stream['title'] as String? ?? 'بث مباشر من مالك مودة';
+    final title = stream['title'] as String? ?? 'بث مباشر من مالك X-MOOD PLATFORM';
     final description = stream['description'] as String? ?? '';
     final host = stream['hostname'] as String? ?? '';
     return Card(
@@ -695,14 +754,14 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Row(children: [
             Icon(Icons.live_tv_outlined), SizedBox(width: 8),
-            Text('بث مباشر من إدارة مودة', style: TextStyle(fontWeight: FontWeight.bold)),
+            Text('بث مباشر من إدارة X-MOOD PLATFORM', style: TextStyle(fontWeight: FontWeight.bold)),
           ]),
           const SizedBox(height: 8),
           Text(title, style: Theme.of(context).textTheme.titleMedium),
           if (description.isNotEmpty) Text(description),
           if (host.isNotEmpty) Text(host, style: Theme.of(context).textTheme.labelSmall),
           const SizedBox(height: 8),
-          const Text('يُفتح البث من المصدر الأصلي؛ قد لا تسمح بعض المنصات بالتشغيل المضمّن داخل مودة.'),
+          const Text('يُفتح البث من المصدر الأصلي؛ قد لا تسمح بعض المنصات بالتشغيل المضمّن داخل X-MOOD PLATFORM.'),
           const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: url.isEmpty ? null : () => _openLiveStream(url),
@@ -736,7 +795,7 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Text(
-                        message['senderLabel'] as String? ?? 'إدارة منصة مودة',
+                        message['senderLabel'] as String? ?? 'إدارة منصة X-MOOD PLATFORM',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -836,7 +895,7 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
                         }
                         final isDocument = category == 'document';
                         final label = category == 'audio' ? 'ملف صوتي آمن' :
-                            category == 'video' ? 'مقطع فيديو آمن' : 'مستند PDF من إدارة مودة';
+                            category == 'video' ? 'مقطع فيديو آمن' : 'مستند PDF من إدارة X-MOOD PLATFORM';
                         final icon = category == 'audio' ? Icons.audio_file_outlined :
                             category == 'video' ? Icons.video_file_outlined : Icons.picture_as_pdf_outlined;
                         return SizedBox(
@@ -895,8 +954,8 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
                       ),
                     ],
                     const SizedBox(width: 4),
-                    IconButton(
-                      tooltip: 'حذف الرسالة',
+                    if (mine && ((message['type'] != null && message['type'] != 'text' && message['type'] != 'live_stream') || message['mediaId'] != null || message['mediaIds'] != null || message['attachments'] != null)) IconButton(
+                      tooltip: 'خيارات حذف الوسيط',
                       visualDensity: VisualDensity.compact,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -1050,7 +1109,6 @@ class _DirectChatScreenState extends State<DirectChatScreen> {
                   ChatAudioComposerButton(
                     scope: 'direct',
                     recipientUid: _resolvedPeerUid,
-                    maxDurationSeconds: maxLiveChatAudioRecordingSeconds,
                     enabled: !_sending,
                     onBusyChanged: (busy) {
                       if (mounted && _sending != busy) setState(() => _sending = busy);

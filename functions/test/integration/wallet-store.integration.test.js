@@ -1,6 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { initializeApp, getApps } = require("firebase-admin/app");
 const { getFirestore, Timestamp } = require("firebase-admin/firestore");
+
+// The emulator provides GCLOUD_PROJECT; initialize Admin explicitly before getFirestore.
+if (getApps().length === 0) {
+  initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-X-MOOD PLATFORM-wallet-store" });
+}
 const {
   transferCoins, getOwnerWalletReconciliation, purchaseStoreItem, getOwnerStoreCatalog, setStoreCatalogItem, getAvailableCoinPackages, getOwnerEconomyPricing,
   setOwnerEconomyPricing, createCoinPurchaseRequest, getMyCoinPurchaseRequests,
@@ -455,6 +461,9 @@ test("manual coin package request issues no coins until owner verifies external 
   const approvalAuditRef = db.collection("adminAuditLogs")
     .doc(`coin_purchase_approval_${uid}_${requestId}`);
   const settingsRef = db.doc("platformSettings/economyPricing");
+  const ownerUid = "manual-owner";
+  const chatId = createDirectChatId(ownerUid, uid);
+  const chatRef = db.collection("directChats").doc(chatId);
   await Promise.all([
     userRef.set({ coins: 40, profileCompleted: true, accountStatus: "active" }),
     settingsRef.set({
@@ -477,7 +486,22 @@ test("manual coin package request issues no coins until owner verifies external 
     assert.equal((await userRef.get()).data().coins, 40);
     assert.equal((await requestDoc.get()).data().status, "pending_owner_contact");
 
-    const instructionResult = await setCoinPurchasePaymentInstructions.run(ownerRequest("manual-owner", {
+    const firstMessageId = `member_first_${requestId}`;
+    const firstMessageAt = Timestamp.now();
+    await chatRef.set({
+      participantUids: [ownerUid, uid].sort(),
+      retentionMode: "normal",
+      firstMessageId,
+      lastMessageId: firstMessageId,
+      lastMessageAt: firstMessageAt,
+      lastMessageSenderUid: uid,
+    });
+    await chatRef.collection("messages").doc(firstMessageId).set({
+      messageId: firstMessageId, senderUid: uid, recipientUid: ownerUid,
+      text: "أرغب في معرفة تعليمات الدفع", type: "text", createdAt: firstMessageAt,
+    });
+
+    const instructionResult = await setCoinPurchasePaymentInstructions.run(ownerRequest(ownerUid, {
       requesterUid: uid, requestId, instructions: "يرجى التواصل مع المالك لإتمام التحويل البنكي",
       agreedCoins: 900, agreedPriceMinor: 500, currency: "EUR",
       expectedInstructionsVersion: 0,
@@ -526,9 +550,12 @@ test("manual coin package request issues no coins until owner verifies external 
     assert.ok(instructionResult.chatId);
     const chatMessages = await db.collection("directChats").doc(instructionResult.chatId)
       .collection("messages").get();
-    assert.equal(chatMessages.size, 1);
-    assert.equal(chatMessages.docs[0].data().isPlatformOwnerMessage, true);
-    assert.match(chatMessages.docs[0].data().text, /تعليمات الدفع/);
+    assert.equal(chatMessages.size, 2);
+    const persistedChatMessages = chatMessages.docs.map((doc) => doc.data());
+    assert.ok(persistedChatMessages.some((message) =>
+      message.senderUid === uid && message.text === "أرغب في معرفة تعليمات الدفع"));
+    assert.ok(persistedChatMessages.some((message) =>
+      message.isPlatformOwnerMessage === true && /تعليمات الدفع/.test(message.text)));
     assert.equal((await userRef.get()).data().coins, 40);
 
     const approvalInput = {
@@ -571,6 +598,7 @@ test("manual coin package request issues no coins until owner verifies external 
       ledgerRef.delete().catch(() => undefined),
       approvalAuditRef.delete().catch(() => undefined),
       requestDoc.delete().catch(() => undefined),
+      db.recursiveDelete(chatRef).catch(() => undefined),
       userRef.delete().catch(() => undefined),
       settingsRef.delete().catch(() => undefined),
     ]);
@@ -633,7 +661,7 @@ test("owner live streams are scoped to owner direct chats or active rooms and ar
   const directMessageId = require("node:crypto").createHash("sha256")
     .update("owner-live-stream:" + ownerUid + ":direct:" + chatId + ":" + directRequestId).digest("hex");
   await Promise.all([
-    chatRef.set({ participantUids: [ownerUid, memberUid].sort(), createdAt: new Date() }),
+    chatRef.set({ participantUids: [ownerUid, memberUid].sort(), retentionMode: "normal", firstMessageId: "existing-first-message", lastMessageId: "existing-first-message", createdAt: new Date() }),
     memberRef.set({ profileCompleted: true, accountStatus: "active", coins: 0 }),
   ]);
   try {
@@ -652,8 +680,12 @@ test("owner live streams are scoped to owner direct chats or active rooms and ar
     assert.equal(message.data().liveStream.hostname, "www.youtube.com");
     const replay = await sendOwnerLiveStream.run(ownerRequest(ownerUid, directInput));
     assert.equal(replay.idempotentReplay, true);
-    await deleteDirectMessageForEveryone.run(ownerRequest(ownerUid, { chatId, messageId: directMessageId }));
-    assert.equal((await messageRef.get()).exists, false);
+    await assert.rejects(
+      () => deleteDirectMessageForEveryone.run(ownerRequest(ownerUid, { chatId, messageId: directMessageId })),
+      (error) => error && error.code === "failed-precondition",
+    );
+    assert.equal((await messageRef.get()).exists, true);
+    await messageRef.delete();
     await assert.rejects(
       () => sendOwnerLiveStream.run(memberRequest(memberUid, directInput)),
       (error) => error && error.code === "permission-denied",
@@ -672,9 +704,13 @@ test("owner live streams are scoped to owner direct chats or active rooms and ar
     const publicMessages = await publicRoomRef.collection("messages").get();
     assert.equal(publicMessages.size, 1);
     assert.equal(publicMessages.docs[0].data().type, "live_stream");
-    await deleteRoomMessage.run(ownerRequest(ownerUid, {
-      roomId: publicRoomId, messageId: publicMessages.docs[0].id,
-    }));
+    await assert.rejects(
+      () => deleteRoomMessage.run(ownerRequest(ownerUid, {
+        roomId: publicRoomId, messageId: publicMessages.docs[0].id,
+      })),
+      (error) => error && error.code === "permission-denied",
+    );
+    await publicMessages.docs[0].ref.delete();
     assert.equal((await publicRoomRef.collection("messages").doc(publicMessages.docs[0].id).get()).exists, false);
 
     const rentedRoomId = `rented_live_${tag}`;

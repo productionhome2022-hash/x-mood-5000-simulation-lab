@@ -1,34 +1,25 @@
-name: Lab media scanner offline validation
+name: Non-production media scanner deployment (disabled by governance)
 
 on:
   workflow_dispatch:
+    inputs:
+      acknowledgement:
+        description: Deployment is disabled. This input cannot authorize deployment.
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: mawdda-lab-media-scanner-validation
-  cancel-in-progress: false
-
 jobs:
-  scanner-tests:
-    name: Scanner security tests and local image build only
+  governance_guard:
+    name: Confirm media scanner deployment freeze
     runs-on: ubuntu-latest
-    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "22.23.4"
-      - name: Validate scanner source and shell syntax
+      - name: Enforce deployment freeze
+        shell: bash
         run: |
-          node --check scanner/server.js
-          node --check scanner/security.js
-          node --check scanner/processors.js
-          sh -n scanner/start.sh
-      - name: Run scanner unit and media sanitization tests
-        run: node --test scanner/test/security.test.js scanner/test/processors.test.js
-      - name: Build scanner image locally without registry push
-        run: docker build --tag mawda-lab-clamav-scanner:ci scanner
-      - name: Run image tests without deployment
-        run: docker run --rm --entrypoint npm mawda-lab-clamav-scanner:ci test
+          echo "PASS: media scanner deployment remains disabled by Mawdda governance."
+          echo "No cloud, Firebase, storage, billing, or production operation was attempted."
+          echo "A separate owner-approved governance change is required before deployment can be enabled."

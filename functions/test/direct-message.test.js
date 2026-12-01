@@ -5,11 +5,11 @@ const { validateDirectMessageInput } = require("../lib/direct-message");
 test("normalizes a valid direct message request", () => {
   assert.deepEqual(validateDirectMessageInput({
     recipientUid: " recipient-1 ",
-    text: "  Hello Mawda  ",
+    text: "  Hello X-MOOD PLATFORM  ",
     clientMessageId: "message_123",
   }), {
     recipientUid: "recipient-1",
-    text: "Hello Mawda",
+    text: "Hello X-MOOD PLATFORM",
     clientMessageId: "message_123",
   });
 });
@@ -37,4 +37,15 @@ test("rejects media attachment fields until the dedicated scanned-media delivery
     mediaId: "123e4567-e89b-12d3-a456-426614174000",
     mediaContentType: "image/png",
   }), /UNSUPPORTED_DIRECT_MESSAGE_FIELDS/);
+});
+
+test("accepts only the three owner-approved conversation retention modes", () => {
+  for (const retentionMode of ["temporary", "normal", "important"]) {
+    assert.equal(validateDirectMessageInput({
+      recipientUid: "u2", text: "Hello", clientMessageId: "message_123", retentionMode,
+    }).retentionMode, retentionMode);
+  }
+  assert.throws(() => validateDirectMessageInput({
+    recipientUid: "u2", text: "Hello", clientMessageId: "message_123", retentionMode: "forever",
+  }), /INVALID_RETENTION_MODE/);
 });

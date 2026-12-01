@@ -9,7 +9,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 import '../services/member_media_upload_service.dart';
 import '../widgets/mawdda_sticker_widgets.dart';
-import '../policies/chat_audio_policy.dart';
 import '../widgets/chat_audio_controls.dart';
 import '../services/super_admin_security_service.dart';
 import 'room_events_screen.dart';
@@ -305,7 +304,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تم حفظ الوسيط محلياً عبر Mawdda Media Saver.')),
+        const SnackBar(content: Text('تم حفظ الوسيط محلياً عبر X-MOOD PLATFORM Media Saver.')),
       );
     } on FirebaseFunctionsException catch (error) {
       if (!mounted) return;
@@ -359,8 +358,8 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
     final action = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('خيارات حذف الرسالة'),
-        content: const Text('اختر أين تريد حذف الرسالة.'),
+        title: const Text('خيارات حذف الوسيط'),
+        content: const Text('اختر أين تريد إزالة الوسيط.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
@@ -414,7 +413,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
   Widget _liveStreamCard(Map<String, dynamic> message) {
     final stream = Map<String, dynamic>.from(message['liveStream'] as Map);
     final url = stream['url'] as String? ?? '';
-    final title = stream['title'] as String? ?? 'بث مباشر من مالك مودة';
+    final title = stream['title'] as String? ?? 'بث مباشر من مالك X-MOOD PLATFORM';
     final description = stream['description'] as String? ?? '';
     final host = stream['hostname'] as String? ?? '';
     return Card(
@@ -424,14 +423,14 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Row(children: [
             Icon(Icons.live_tv_outlined), SizedBox(width: 8),
-            Text('بث مباشر من إدارة مودة', style: TextStyle(fontWeight: FontWeight.bold)),
+            Text('بث مباشر من إدارة X-MOOD PLATFORM', style: TextStyle(fontWeight: FontWeight.bold)),
           ]),
           const SizedBox(height: 8),
           Text(title, style: Theme.of(context).textTheme.titleMedium),
           if (description.isNotEmpty) Text(description),
           if (host.isNotEmpty) Text(host, style: Theme.of(context).textTheme.labelSmall),
           const SizedBox(height: 8),
-          const Text('يُفتح البث من المصدر الأصلي؛ قد لا تسمح بعض المنصات بالتشغيل المضمّن داخل مودة.'),
+          const Text('يُفتح البث من المصدر الأصلي؛ قد لا تسمح بعض المنصات بالتشغيل المضمّن داخل X-MOOD PLATFORM.'),
           const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: url.isEmpty ? null : () => _openLiveStream(url),
@@ -520,9 +519,6 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                     final senderUid = message['senderUid'] as String? ?? '';
                     final messageId = message['messageId'] as String? ?? '';
                     final isMe = senderUid == widget.currentUserId;
-                    final canRequestDelete = isMe || widget.isSuperAdmin ||
-                        widget.isRoomOwner || widget.isModerator;
-
                     return Align(
                       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
                       child: ConstrainedBox(
@@ -536,7 +532,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  isMe ? 'أنت' : (message['isPlatformOwnerMessage'] == true ? 'إدارة منصة مودة' : senderUid),
+                                  isMe ? 'أنت' : (message['isPlatformOwnerMessage'] == true ? 'إدارة منصة X-MOOD PLATFORM' : senderUid),
                                   style: Theme.of(context).textTheme.labelSmall,
                                 ),
                                 const SizedBox(height: 4),
@@ -614,7 +610,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                         }
                                         final isDocument = category == 'document';
                                         final label = category == 'audio' ? 'ملف صوتي آمن' :
-                                            category == 'video' ? 'مقطع فيديو آمن' : 'مستند PDF من إدارة مودة';
+                                            category == 'video' ? 'مقطع فيديو آمن' : 'مستند PDF من إدارة X-MOOD PLATFORM';
                                         final icon = category == 'audio' ? Icons.audio_file_outlined :
                                             category == 'video' ? Icons.video_file_outlined : Icons.picture_as_pdf_outlined;
                                         return SizedBox(
@@ -653,13 +649,16 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                     padding: const EdgeInsets.only(top: 4),
                                     child: Text(message['content'] as String),
                                   ),
-                                if (canRequestDelete && messageId.isNotEmpty && message['isDeleted'] != true)
+                                if (message['senderUid'] == widget.currentUserId &&
+                                    ((message['type'] != null && message['type'] != 'text' && message['type'] != 'live_stream') ||
+                                     message['mediaId'] != null || message['mediaIds'] != null || message['attachments'] != null) &&
+                                    messageId.isNotEmpty && message['isDeleted'] != true)
                                   Align(
                                     alignment: AlignmentDirectional.centerEnd,
                                     child: TextButton.icon(
                                       onPressed: () => _deleteMessage(messageId),
                                       icon: const Icon(Icons.delete_outline, size: 16),
-                                      label: const Text('حذف للجميع'),
+                                      label: const Text('حذف الوسيط لدى الجميع'),
                                     ),
                                   ),
                               ],
@@ -697,7 +696,6 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                   ChatAudioComposerButton(
                     scope: 'room',
                     roomId: widget.chatId,
-                    maxDurationSeconds: maxLiveChatAudioRecordingSeconds,
                     enabled: !_sending,
                     onBusyChanged: (busy) {
                       if (mounted && _sending != busy) setState(() => _sending = busy);

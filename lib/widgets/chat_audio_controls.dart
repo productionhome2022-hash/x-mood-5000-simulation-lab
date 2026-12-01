@@ -7,6 +7,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:record/record.dart';
 import 'package:uuid/uuid.dart';
 
+import '../policies/chat_audio_policy.dart';
 import '../services/audio_wav_encoder.dart';
 import '../services/member_media_upload_service.dart';
 
@@ -20,19 +21,19 @@ class ChatAudioComposerButton extends StatefulWidget {
     required this.onBusyChanged,
     required this.onError,
     this.enabled = true,
-    required this.maxDurationSeconds,
     this.recipientUid,
     this.roomId,
+    this.onRequestRetentionMode,
   }) : assert(scope == 'direct' || scope == 'room');
 
   final String scope;
   final String? recipientUid;
   final String? roomId;
+  final Future<String?> Function()? onRequestRetentionMode;
   final Future<void> Function() onSent;
   final ValueChanged<bool> onBusyChanged;
   final ValueChanged<String> onError;
   final bool enabled;
-  final int maxDurationSeconds;
 
   @override
   State<ChatAudioComposerButton> createState() => _ChatAudioComposerButtonState();
@@ -93,7 +94,7 @@ class _ChatAudioComposerButtonState extends State<ChatAudioComposerButton> {
       if (!mounted) return;
       setState(() => _recording = true);
       widget.onBusyChanged(true);
-      _limit = Timer(Duration(seconds: widget.maxDurationSeconds), () => unawaited(_stop()));
+      _limit = Timer(const Duration(seconds: maxLiveChatAudioRecordingSeconds), () => unawaited(_stop()));
     } catch (error) {
       widget.onError('تعذر بدء التسجيل الصوتي: $error');
       widget.onBusyChanged(false);
@@ -118,6 +119,10 @@ class _ChatAudioComposerButtonState extends State<ChatAudioComposerButton> {
       if (pcmBytes.lengthInBytes > _maxPcmBytes) {
         throw const FormatException('تجاوز التسجيل الحد الأقصى المسموح به.');
       }
+      final retentionMode = widget.scope == "direct"
+          ? await widget.onRequestRetentionMode?.call()
+          : null;
+      if (widget.scope == "direct" && retentionMode == null) return;
       _setBusy(true);
       final wav = encodePcm16MonoToWav(pcmBytes, sampleRate: 16000);
       final file = XFile.fromData(
@@ -133,6 +138,7 @@ class _ChatAudioComposerButtonState extends State<ChatAudioComposerButton> {
         clientMessageId: const Uuid().v4(),
         recipientUid: widget.recipientUid,
         roomId: widget.roomId,
+        retentionMode: retentionMode,
       );
       await widget.onSent();
     } catch (error) {

@@ -1,10 +1,11 @@
 import "./app-check-global";
+import { requireAuthenticatedUid as requireAuthenticatedAuth } from "./shared/p02SecurityGuards";
 import { isStoreGiftReplayCompatible, isEligibleStoreGiftMemberRecord, isEligibleStoreGiftAuthUser, calculateStoreGiftExpiryMs } from "./store-gifting";
 import { validateGroupCallEntitlementPolicy, isGroupCallBillingCollectionEnabled, projectStoreGiftHistoryEntry, projectGroupCallTestPricingSnapshot, evaluateCallParticipantEntitlements } from "./call-entitlements";
 import { assertPlatformRoleCapacity, platformRoleCapacity, PLATFORM_ROLE_CAPACITY, type NumberedPlatformRole } from "./platform-role-identities";
-import { initializeApp } from "firebase-admin/app";
+import { getApps, initializeApp } from "firebase-admin/app";
 import { validateCallRequest, validateCallSignal, canTransitionCall, isCallMemberBusyInSession, CALL_RING_TIMEOUT_MS, CALL_SIGNAL_MAX_AGE_MS, CALL_SIGNAL_MAX_PER_CALLER } from "./call-signaling";
-import { validateMawddaTurnUrls } from "./mawdda-media-plane";
+import { validateMawddaTurnUrls } from "./X-MOOD PLATFORM-media-plane";
 import { getAuth, type UserRecord } from "firebase-admin/auth";
 import { getMessaging } from "firebase-admin/messaging";
 import { getStorage } from "firebase-admin/storage";
@@ -24,6 +25,7 @@ import { canViewMemberProfile, projectPublicMemberProfile, projectCoinVisibility
 import { validateMemberProfileUpdate } from "./member-profile-update";
 import { canChangeMemberSocialLinkVisibility, projectMemberSocialLinks, validateMemberSocialLinks } from "./member-social-links";
 import { validateDirectMessageInput } from "./direct-message";
+import { CHAT_MEDIA_RETENTION_MS, isChatRetentionMode, resolveChatRetentionMode } from "./chat-retention-policy";
 import { validateSafetyReportInput, validateSafetyAppealInput } from "./safety-cases";
 import { createDirectChatId } from "./direct-chat-id";
 import { encodeMemberMessagePageToken, validateMemberMessagePageRequest } from "./member-message-pagination";
@@ -50,7 +52,7 @@ import { validateOwnerChatReviewRequest, validateOwnerConversationPageRequest, e
 import { PRIVACY_POLICY_HASH, PRIVACY_POLICY_VERSION, validatePrivacyAcknowledgement } from "./privacy-acknowledgement";
 import { isStoreItemPurchasable, projectStoreCatalogItem, validateStoreCatalogItemInput } from "./store-catalog";
 import { calculateStorePurchaseBalance, isStoreEntitlementActive, isStorePurchasePriceCurrent, isStorePurchaseReplayCompatible, projectStoreEntitlementFeatures } from "./store-purchase";
-import { enforceChatMediaRetention, enforceProfileAlbumRetention, enforceStoryMediaRetention, enforceAvatarCoverRetention, enforceStickerMediaRetention, enforceChatTextRetention, enforceMediaOperationalAuditRetention, removeLateExpiredChatMediaDerivative } from "./retention";
+import { enforceChatMediaRetention, enforceProfileAlbumRetention, enforceStoryMediaRetention, enforceAvatarCoverRetention, enforceStickerMediaRetention, enforceChatTextRetention, enforceTemporaryChatRetention, enforceMediaOperationalAuditRetention, removeLateExpiredChatMediaDerivative } from "./retention";
 import { deleteMediaAssetForMessage, mediaBucket } from "./media";
 import { DEFAULT_ROOM_RENTAL_PLANS, validateRoomRentalPlans, roomRentalExpiry, calculateRoomRentalBalance, type RoomRentalPlan } from "./room-rental";
 import { normalizeRoomEventInput, nextRoomEventStatus } from "./room-events";
@@ -68,7 +70,6 @@ import { projectPublishedStickerPack } from "./sticker-catalog";
 import { selectFeaturedAdShowcase, type FeaturedAdCampaignCandidate } from "./featured-advertising";
 import { validateGroupCallPricingPolicy, calculateGroupCallFinalSettlement } from "./group-call-economy";
 
-export { getMyBiometricVerificationStatus, getBiometricVerificationPhrase, startBiometricVerificationRequest, submitBiometricVerificationRequest, listOwnerBiometricVerificationRequests, getOwnerBiometricEvidencePlayback, decideBiometricVerificationRequest, cleanupDecidedBiometricEvidence } from "./biometric-lifecycle";
 
 
 
@@ -134,9 +135,37 @@ export { getMyBiometricVerificationStatus, getBiometricVerificationPhrase, start
 
 
 
-initializeApp();
+// Reuse an existing Admin app in emulator tests and shared module loads.
+// Cloud Functions still initializes the default app when none exists.
+if (getApps().length === 0) {
+  initializeApp();
+}
 
 const db = getFirestore();
+
+function requireAuthenticatedUid(uid?: string | null): string {
+  return requireAuthenticatedAuth(typeof uid === "string" ? { uid, token: {} } : null);
+}
+
+function assertDirectChatRetentionReadyForSystemMessage(chatData: Record<string, unknown>): void {
+  if (["deletion_pending", "legal_hold_blocked"].includes(String(chatData.retentionDeletionStatus))) {
+    throw new HttpsError("failed-precondition", "المحادثة محجوبة بسبب دورة الاحتفاظ أو الحجز القانوني.");
+  }
+  const mode = chatData.retentionMode;
+  if (mode !== undefined && mode !== null && !isChatRetentionMode(mode)) {
+    throw new HttpsError("failed-precondition", "وضع الاحتفاظ المسجل للمحادثة غير صالح.");
+  }
+  if (mode === "temporary") {
+    const expiry = chatData.temporaryRetentionExpiresAt;
+    if (!(expiry instanceof Timestamp) || expiry.toMillis() <= Date.now()) {
+      throw new HttpsError("failed-precondition", "انتهت مدة المحادثة المؤقتة.");
+    }
+  }
+  if (!isChatRetentionMode(mode) && typeof chatData.lastMessageId !== "string") {
+    throw new HttpsError("failed-precondition", "يجب أن يرسل أحد طرفي المحادثة رسالته الأولى ويحدد وضع الاحتفاظ قبل الرسائل الإدارية.");
+  }
+}
+
 const GROUP_CALL_PRICING_SETTINGS = db.doc("platformSettings/groupCallPricing");
 const CALL_USAGE_POLICY = db.doc("platformSettings/callUsagePolicy");
 const FEATURED_AD_REWARD_POLICY_SETTINGS = db.doc("platformSettings/featuredAdRewardPolicy");
@@ -260,25 +289,17 @@ async function sendPushToMember(
     });
     if (staleTokens > 0) await batch.commit();
   } catch (error) {
-    logger.warn("Mawda push notification delivery failed", { recipientUid: uid, error });
+    logger.warn("X-MOOD PLATFORM push notification delivery failed", { recipientUid: uid, error });
   }
 }
 function requireWebPortalAccess(request: { app?: { appId?: string } | null }): void {
   if (!isAllowedLegalPortalAppId(request.app?.appId, mawddaLegalPortalAppIds.value())) {
     throw new HttpsError(
       "failed-precondition",
-      "هذه الخدمة متاحة حصراً عبر بوابة Mawdda على الويب.",
+      "هذه الخدمة متاحة حصراً عبر بوابة X-MOOD PLATFORM على الويب.",
     );
   }
 }
-
-function requireAuthenticatedUid(uid: string | undefined): string {
-  if (!uid) {
-    throw new HttpsError("unauthenticated", "يجب تسجيل الدخول أولاً.");
-  }
-  return uid;
-}
-
 function requireOwner(request: { auth?: { uid: string; token: Record<string, unknown> } | null }): string {
   const uid = requireAuthenticatedUid(request.auth?.uid);
   const token = request.auth?.token;
@@ -842,7 +863,7 @@ export const getPrivacyAcknowledgementStatus = onCall(async (request) => {
 
 
 /**
- * Completes a verified member's Mawda profile.
+ * Completes a verified member's X-MOOD PLATFORM profile.
  * The profile, unique username reservation, 500-coin email reward and
  * immutable wallet ledger entry are created atomically by the trusted server.
  * Registration is closed until the owner explicitly configures minimumAge at
@@ -1526,7 +1547,7 @@ export const setMemberProfileMedia = onCall(async (request) => {
 });
 
 
-/** Reverts one selected custom profile image to the built-in Mawda default. */
+/** Reverts one selected custom profile image to the built-in X-MOOD PLATFORM default. */
 export const resetMemberProfileMedia = onCall(async (request) => {
   const uid = requireAuthenticatedUid(request.auth?.uid);
   const slot = request.data?.slot;
@@ -1677,7 +1698,7 @@ export const listMemberStories = onCall(async (request) => {
     return [{
       storyId: doc.id,
       ownerUid,
-      displayName: typeof owner.displayName === "string" ? owner.displayName : "Mawda Member",
+      displayName: typeof owner.displayName === "string" ? owner.displayName : "X-MOOD PLATFORM Member",
       mediaId: data.mediaId,
       createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : null,
       expiresAt: data.expiresAt instanceof Timestamp ? data.expiresAt.toMillis() : null,
@@ -2194,13 +2215,7 @@ export const reviewSafetyCase = onCall(async (request) => {
  * or rewards. Provider/device attestation is not a prerequisite for the
  * Super Owner's human decision and cannot replace it.
  */
-export const completeBiometricVerificationCycle = onCall(async (request) => {
-  requireAuthenticatedUid(request.auth?.uid);
-  throw new HttpsError(
-    "failed-precondition",
-    "مكافأة وامتيازات التوثيق البيومتري معلّقة حتى اكتمال المراجعة اليدوية الخادمية بواسطة Super Owner وضوابطها الذرية. لا تمنح نافذة النظام المحلية أي توثيق أو BetaCoins.",
-  );
-});
+
 
 /**
  * Starts a fresh email ownership challenge after three calendar months from the last successful verification.
@@ -2522,7 +2537,9 @@ export const sendOwnerLiveStream = onCall(async (request) => {
       const messageRef = chatRef.collection("messages").doc(messageId);
       const chat = await transaction.get(chatRef);
       if (!chat.exists) throw new HttpsError("not-found", "المحادثة الثنائية غير موجودة.");
-      const participants = chat.data()?.participantUids;
+      const chatData = chat.data() ?? {};
+      assertDirectChatRetentionReadyForSystemMessage(chatData);
+      const participants = chatData.participantUids;
       if (!Array.isArray(participants) || participants.length !== 2 ||
           participants.some((uid) => typeof uid !== "string") ||
           !participants.includes(actorUid)) {
@@ -2548,9 +2565,9 @@ export const sendOwnerLiveStream = onCall(async (request) => {
       recipientUid = peer;
       transaction.create(messageRef, {
         messageId, chatId: input.targetId, senderUid: actorUid, recipientUid: peer,
-        text: input.title || "بث مباشر من مالك منصة مودة",
+        text: input.title || "بث مباشر من مالك منصة X-MOOD PLATFORM",
         type: "live_stream", liveStream, isPlatformOwnerMessage: true,
-        senderLabel: "إدارة منصة مودة", createdAt: now,
+        senderLabel: "إدارة منصة X-MOOD PLATFORM", createdAt: now,
       });
       transaction.set(chatRef, {
         lastMessageAt: now, lastMessageId: messageId, lastMessageSenderUid: actorUid,
@@ -2560,7 +2577,7 @@ export const sendOwnerLiveStream = onCall(async (request) => {
       transaction.create(notificationRef, {
         notificationId: "live_" + messageId, type: "owner_live_stream",
         senderUid: actorUid, chatId: input.targetId, messageId,
-        title: "بث مباشر من مالك مودة",
+        title: "بث مباشر من مالك X-MOOD PLATFORM",
         body: "أرسل مالك المنصة رابط بث مباشر في محادثتك.",
         isRead: false, createdAt: now,
       });
@@ -2599,9 +2616,9 @@ export const sendOwnerLiveStream = onCall(async (request) => {
       roomId = input.targetId;
       transaction.create(messageRef, {
         messageId, senderUid: actorUid,
-        content: input.title || "بث مباشر من مالك منصة مودة",
+        content: input.title || "بث مباشر من مالك منصة X-MOOD PLATFORM",
         type: "live_stream", liveStream, isPlatformOwnerMessage: true,
-        senderLabel: "إدارة منصة مودة", isDeleted: false, createdAt: now,
+        senderLabel: "إدارة منصة X-MOOD PLATFORM", isDeleted: false, createdAt: now,
       });
     }
     transaction.create(auditRef, {
@@ -2614,7 +2631,7 @@ export const sendOwnerLiveStream = onCall(async (request) => {
   });
   if (!result.idempotentReplay) {
     if (recipientUid) {
-      await sendPushToMember(recipientUid, "بث مباشر من مالك مودة",
+      await sendPushToMember(recipientUid, "بث مباشر من مالك X-MOOD PLATFORM",
         "أرسل مالك المنصة رابط بث مباشر في محادثتك.",
         { type: "owner_live_stream", chatId: input.targetId, messageId });
     } else if (roomId !== null) {
@@ -2622,7 +2639,7 @@ export const sendOwnerLiveStream = onCall(async (request) => {
       try {
         const members = await db.collection("rooms").doc(broadcastRoomId).collection("members").limit(1000).get();
         await Promise.all(members.docs.map((member) =>
-          sendPushToMember(member.id, "بث مباشر من مالك مودة",
+          sendPushToMember(member.id, "بث مباشر من مالك X-MOOD PLATFORM",
             "أرسل مالك المنصة بثاً مباشراً في غرفتك.",
             { type: "owner_live_stream", roomId: broadcastRoomId, messageId })));
       } catch (error) {
@@ -2645,7 +2662,7 @@ export const sendDirectMessage = onCall(async (request) => {
   } catch {
     throw new HttpsError("invalid-argument", "بيانات الرسالة غير صالحة أو تجاوزت الحد المسموح.");
   }
-  const { recipientUid, text: messageText, clientMessageId } = message;
+  const { recipientUid, text: messageText, clientMessageId, retentionMode: requestedRetentionMode } = message;
   if (senderUid === recipientUid) {
     throw new HttpsError("failed-precondition", "لا يمكنك مراسلة حسابك الشخصي.");
   }
@@ -2674,6 +2691,13 @@ export const sendDirectMessage = onCall(async (request) => {
       }
       const sender = senderSnapshot.data() ?? {};
       const recipient = recipientSnapshot.data() ?? {};
+      const currentChatData = existingChat.data() ?? {};
+      if (["deletion_pending", "legal_hold_blocked"].includes(String(currentChatData.retentionDeletionStatus)) ||
+          (currentChatData.retentionMode === "temporary" &&
+           currentChatData.temporaryRetentionExpiresAt instanceof Timestamp &&
+           currentChatData.temporaryRetentionExpiresAt.toMillis() <= Date.now())) {
+        throw new HttpsError("failed-precondition", "انتهت مدة المحادثة المؤقتة ولا يمكن إرسال رسائل جديدة.");
+      }
       const ownerSession = hasPlatformOwnerSession((request.auth?.token ?? {}) as Record<string, unknown>, undefined, senderUid);
       const isBiometricallyVerified = hasActiveBiometricVerification(sender.biometricVerification, senderUid);
       try {
@@ -2711,12 +2735,35 @@ export const sendDirectMessage = onCall(async (request) => {
         return { chatId, messageId, replayed: true };
       }
 
-      const createdAt = FieldValue.serverTimestamp();
+      const existingChatData = existingChat.data() ?? {};
+      const hasPriorMessage = typeof existingChatData.lastMessageId === "string";
+      let retentionMode;
+      try {
+        if (!existingChatData.retentionMode && !hasPriorMessage && !isChatRetentionMode(requestedRetentionMode)) {
+          throw new Error("FIRST_MESSAGE_RETENTION_MODE_REQUIRED");
+        }
+        retentionMode = resolveChatRetentionMode(
+          existingChatData.retentionMode,
+          requestedRetentionMode,
+        );
+      } catch {
+        throw new HttpsError("invalid-argument", "يجب على مرسل أول رسالة اختيار وضع الاحتفاظ للمحادثة.");
+      }
+      const createdAt = Timestamp.now();
+      const isFirstMessage = !hasPriorMessage;
+      const firstMessageAt = existingChatData.temporaryRetentionStartedAt instanceof Timestamp
+        ? existingChatData.temporaryRetentionStartedAt
+        : createdAt;
       transaction.set(chatRef, {
         participantUids: [firstUid, secondUid],
-        createdAt: existingChat.exists
-          ? existingChat.data()?.createdAt ?? createdAt
-          : createdAt,
+        createdAt: existingChat.exists ? existingChatData.createdAt ?? createdAt : createdAt,
+        retentionMode,
+        ...(isFirstMessage ? { firstMessageId: messageId } : {}),
+        ...(retentionMode === "temporary" && isFirstMessage ? {
+          temporaryRetentionStartedAt: firstMessageAt,
+          temporaryRetentionClockVersion: 1,
+          temporaryRetentionExpiresAt: Timestamp.fromMillis(firstMessageAt.toMillis() + 4 * 60 * 60 * 1000),
+        } : {}),
         lastMessageAt: createdAt,
         lastMessageId: messageId,
         lastMessageSenderUid: senderUid,
@@ -2738,14 +2785,14 @@ export const sendDirectMessage = onCall(async (request) => {
         chatId,
         messageId,
         title: "رسالة جديدة",
-        body: "لديك رسالة جديدة. افتح مودة لقراءتها.",
+        body: "لديك رسالة جديدة. افتح X-MOOD PLATFORM لقراءتها.",
         isRead: false,
         createdAt,
       });
       return { chatId, messageId, replayed: false };
     });
     if (!result.replayed) {
-      await sendPushToMember(recipientUid, "رسالة جديدة في مودة", "لديك رسالة جديدة. افتح مودة لقراءتها.",
+      await sendPushToMember(recipientUid, "رسالة جديدة في X-MOOD PLATFORM", "لديك رسالة جديدة. افتح X-MOOD PLATFORM لقراءتها.",
         { type: "direct_message", chatId, messageId });
     }
     return result;
@@ -2762,6 +2809,85 @@ export const sendDirectMessage = onCall(async (request) => {
  * Reading does not itself change receipts; markDirectChatRead is a separate,
  * explicit member action and is never called by owner-review endpoints.
  */
+async function assertMediaExpiryNotReachedForManualDelete(
+  transaction: FirebaseFirestore.Transaction,
+  mediaIds: string[],
+): Promise<void> {
+  const refs = mediaIds.map((mediaId) => db.collection("mediaAssets").doc(mediaId));
+  const snapshots = await Promise.all(refs.map((ref) => transaction.get(ref)));
+  for (const snapshot of snapshots) {
+    if (!snapshot.exists) continue; // The owning media service reports the missing record.
+    const asset = snapshot.data() ?? {};
+    if (["manual_deletion_pending", "expired_cleanup_in_progress", "manually_deleted", "self_destructed"]
+      .includes(String(asset.status))) {
+      throw new HttpsError("failed-precondition", "لم تعد نسخة الوسيط متاحة للحذف اليدوي.");
+    }
+    const expiry = asset.retentionExpiresAt instanceof Timestamp
+      ? asset.retentionExpiresAt
+      : asset.mediaSentAt instanceof Timestamp
+        ? Timestamp.fromMillis(asset.mediaSentAt.toMillis() + CHAT_MEDIA_RETENTION_MS)
+        : null;
+    if (expiry instanceof Timestamp && expiry.toMillis() <= Date.now()) {
+      throw new HttpsError("failed-precondition", "انتهت مدة الوسيط واختفى خيار الحذف اليدوي.");
+    }
+  }
+}
+
+async function collectUnavailableConversationMediaIds(
+  messageDocs: FirebaseFirestore.QueryDocumentSnapshot[],
+  conversationId: string,
+  scope: "direct" | "room",
+): Promise<Set<string>> {
+  const expectedMessageByMediaId = new Map<string, string>();
+  for (const messageDoc of messageDocs) {
+    const data = messageDoc.data();
+    if (typeof data.mediaId === "string") expectedMessageByMediaId.set(data.mediaId, messageDoc.id);
+    if (Array.isArray(data.mediaIds)) {
+      for (const mediaId of data.mediaIds) {
+        if (typeof mediaId === "string") expectedMessageByMediaId.set(mediaId, messageDoc.id);
+      }
+    }
+    if (Array.isArray(data.attachments)) {
+      for (const attachment of data.attachments) {
+        if (attachment && typeof attachment === "object" &&
+            typeof (attachment as Record<string, unknown>).mediaId === "string") {
+          expectedMessageByMediaId.set(
+            (attachment as Record<string, unknown>).mediaId as string,
+            messageDoc.id,
+          );
+        }
+      }
+    }
+  }
+  const mediaIds = [...expectedMessageByMediaId.keys()];
+  const unavailable = new Set<string>();
+  for (let offset = 0; offset < mediaIds.length; offset += 100) {
+    const pageIds = mediaIds.slice(offset, offset + 100);
+    const snapshots = await db.getAll(...pageIds.map((mediaId) =>
+      db.collection("mediaAssets").doc(mediaId),
+    ));
+    for (const snapshot of snapshots) {
+      const mediaId = snapshot.id;
+      const asset = snapshot.data() ?? {};
+      const expiry = asset.retentionExpiresAt instanceof Timestamp
+        ? asset.retentionExpiresAt
+        : asset.mediaSentAt instanceof Timestamp
+          ? Timestamp.fromMillis(asset.mediaSentAt.toMillis() + CHAT_MEDIA_RETENTION_MS)
+          : null;
+      if (!snapshot.exists || asset.status !== "security_approved" ||
+          asset.deliveryState !== "ready" ||
+          asset.mediaPurpose !== (scope === "direct" ? "chat" : "room") ||
+          !(expiry instanceof Timestamp) || expiry.toMillis() <= Date.now() ||
+          asset.linkedMessageId !== expectedMessageByMediaId.get(mediaId) ||
+          asset.linkedConversationId !== conversationId ||
+          asset.linkedScope !== scope) {
+        unavailable.add(mediaId);
+      }
+    }
+  }
+  return unavailable;
+}
+
 export const getDirectMessages = onCall(async (request) => {
   const uid = requireAuthenticatedUid(request.auth?.uid);
   let pageRequest: ReturnType<typeof validateMemberMessagePageRequest>;
@@ -2799,7 +2925,14 @@ export const getDirectMessages = onCall(async (request) => {
     }
     throw new HttpsError("not-found", "المحادثة غير موجودة.");
   }
-  const participants = chat.data()?.participantUids;
+  const chatDataForRetention = chat.data() ?? {};
+  if (["deletion_pending", "legal_hold_blocked"].includes(String(chatDataForRetention.retentionDeletionStatus)) ||
+      (chatDataForRetention.retentionMode === "temporary" &&
+       chatDataForRetention.temporaryRetentionExpiresAt instanceof Timestamp &&
+       chatDataForRetention.temporaryRetentionExpiresAt.toMillis() <= Date.now())) {
+    throw new HttpsError("not-found", "انتهت مدة المحادثة المؤقتة.");
+  }
+  const participants = chatDataForRetention.participantUids;
   if (!Array.isArray(participants) || participants.length !== 2 ||
       participants.some((value) => typeof value !== "string") ||
       participants[0] === participants[1] || !participants.includes(uid)) {
@@ -2840,6 +2973,9 @@ export const getDirectMessages = onCall(async (request) => {
   const latestMessageDoc = pageRequest.direction === "after"
     ? pageDocs[pageDocs.length - 1] ?? null
     : pageDocs[0] ?? null;
+  const unavailableMediaIds = await collectUnavailableConversationMediaIds(
+    orderedMessageDocs, chatId, "direct",
+  );
   const chatData = chat.data() ?? {};
   const fallbackLastMessageAt = chatData.lastMessageAt;
   const latestMessagePageToken = latestMessageDoc
@@ -2864,6 +3000,8 @@ export const getDirectMessages = onCall(async (request) => {
     chatId,
     peerUid: peer,
     peerLastReadAt,
+    retentionMode: chatData.retentionMode ?? null,
+    temporaryRetentionExpiresAt: chatData.temporaryRetentionExpiresAt instanceof Timestamp ? chatData.temporaryRetentionExpiresAt.toMillis() : null,
     messageDeletionRevision,
     latestMessagePageToken,
     pageDirection: pageRequest.direction,
@@ -2872,22 +3010,47 @@ export const getDirectMessages = onCall(async (request) => {
     messages: orderedMessageDocs.map((doc) => {
       const data = doc.data();
       const createdAt = data.createdAt?.toMillis?.() ?? null;
+      const allMediaIds = new Set<string>();
+      if (typeof data.mediaId === "string") allMediaIds.add(data.mediaId);
+      if (Array.isArray(data.mediaIds)) {
+        for (const mediaId of data.mediaIds) if (typeof mediaId === "string") allMediaIds.add(mediaId);
+      }
+      if (Array.isArray(data.attachments)) {
+        for (const attachment of data.attachments) {
+          if (attachment && typeof attachment === "object" &&
+              typeof (attachment as Record<string, unknown>).mediaId === "string") {
+            allMediaIds.add((attachment as Record<string, unknown>).mediaId as string);
+          }
+        }
+      }
+      const mediaHiddenForRequester =
+        (Array.isArray(data.mediaDeletedForUids) && data.mediaDeletedForUids.includes(uid)) ||
+        data.mediaDeletionPending === true;
+      const availableMediaIds = mediaHiddenForRequester
+        ? []
+        : [...allMediaIds].filter((mediaId) => !unavailableMediaIds.has(mediaId));
+      const hasMedia = (data.type !== undefined && data.type !== "text" && data.type !== "live_stream") ||
+        allMediaIds.size > 0;
+      const mediaExpired = hasMedia && availableMediaIds.length === 0;
+      const text = typeof data.text === "string" ? data.text : "";
+      if (mediaExpired && text.trim().length === 0) return null;
       return {
         messageId: data.messageId ?? doc.id,
         senderUid: data.senderUid ?? "",
         recipientUid: data.recipientUid ?? "",
-        text: data.text ?? "",
-        type: data.type ?? "text",
-        mediaId: typeof data.mediaId === "string" ? data.mediaId : null,
-        mediaIds: Array.isArray(data.mediaIds) ? data.mediaIds.filter((value: unknown) => typeof value === "string") : [],
-        mediaCategory: typeof data.mediaCategory === "string" ? data.mediaCategory : null,
-        mediaContentType: typeof data.contentType === "string" ? data.contentType :
-          (typeof data.mediaContentType === "string" ? data.mediaContentType : null),
-        mediaName: typeof data.mediaName === "string" ? data.mediaName : null,
+        text,
+        type: mediaExpired ? "text" : (data.type ?? "text"),
+        mediaId: availableMediaIds.includes(String(data.mediaId)) ? data.mediaId : (availableMediaIds[0] ?? null),
+        mediaIds: availableMediaIds,
+        mediaCategory: mediaExpired ? null : (typeof data.mediaCategory === "string" ? data.mediaCategory : null),
+        mediaContentType: mediaExpired ? null : (typeof data.contentType === "string" ? data.contentType :
+          (typeof data.mediaContentType === "string" ? data.mediaContentType : null)),
+        mediaName: mediaExpired ? null : (typeof data.mediaName === "string" ? data.mediaName : null),
         deletionPending: data.deletionPending === true,
         deletedForRequester: Array.isArray(data.deletedForUids) && data.deletedForUids.includes(uid),
+        mediaDeletedForRequester: mediaHiddenForRequester,
         senderLabel: data.isPlatformOwnerMessage === true
-          ? (typeof data.senderLabel === "string" ? data.senderLabel : "إدارة منصة مودة")
+          ? (typeof data.senderLabel === "string" ? data.senderLabel : "إدارة منصة X-MOOD PLATFORM")
           : null,
         isPlatformOwnerMessage: data.isPlatformOwnerMessage === true,
         liveStream: data.liveStream ?? null,
@@ -2897,7 +3060,9 @@ export const getDirectMessages = onCall(async (request) => {
         createdAt,
         isReadByPeer: isMessageReadByPeer(createdAt, peerLastReadAt),
       };
-    }).filter((message) => !message.deletedForRequester && !message.deletionPending),
+    }).filter((message): message is NonNullable<typeof message> =>
+      message !== null && !message.deletedForRequester && !message.deletionPending),
+
   };
 });
 
@@ -2921,6 +3086,9 @@ export const getMyDirectChats = onCall(async (request) => {
     .get();
   const validChats = chatsSnapshot.docs.map((document) => {
     const data = document.data();
+    if (["deletion_pending", "legal_hold_blocked"].includes(String(data.retentionDeletionStatus)) ||
+        (data.retentionMode === "temporary" && data.temporaryRetentionExpiresAt instanceof Timestamp &&
+         data.temporaryRetentionExpiresAt.toMillis() <= Date.now())) return null;
     const participants = data.participantUids;
     if (!Array.isArray(participants) || participants.length !== 2 ||
         participants.some((value: unknown) => typeof value !== "string") ||
@@ -2969,7 +3137,7 @@ export const getMyDirectChats = onCall(async (request) => {
       peer.displayName,
       peer.fullName,
       peer.username,
-    ].find((value) => typeof value === "string" && value.trim().length > 0) ?? "عضو مودة";
+    ].find((value) => typeof value === "string" && value.trim().length > 0) ?? "عضو X-MOOD PLATFORM";
     return [{
       chatId: chat.document.id,
       peerUid: chat.peerUid,
@@ -3014,11 +3182,33 @@ export const deleteDirectMessageForMe = onCall(async (request) => {
       throw new HttpsError("permission-denied", "لا تملك صلاحية إخفاء هذه الرسالة.");
     }
     const messageData = message.data() ?? {};
-    const alreadyHidden = Array.isArray(messageData.deletedForUids) &&
-      messageData.deletedForUids.includes(uid);
+    const hasMedia = (messageData.type !== undefined && messageData.type !== "text" && messageData.type !== "live_stream") ||
+      messageData.mediaId !== undefined || messageData.mediaIds !== undefined || messageData.attachments !== undefined;
+    if (messageData.senderUid !== uid || !hasMedia) {
+      throw new HttpsError("failed-precondition", "خيارات الحذف متاحة لوسائط الرسالة التي أرسلها العضو فقط؛ النصوص محمية.");
+    }
+    const alreadyHidden = Array.isArray(messageData.mediaDeletedForUids) &&
+      messageData.mediaDeletedForUids.includes(uid);
     if (!alreadyHidden) {
+      const mediaIds = new Set<string>();
+      if (typeof messageData.mediaId === "string") mediaIds.add(messageData.mediaId);
+      if (Array.isArray(messageData.mediaIds)) {
+        for (const mediaId of messageData.mediaIds) if (typeof mediaId === "string") mediaIds.add(mediaId);
+      }
+      if (Array.isArray(messageData.attachments)) {
+        for (const attachment of messageData.attachments) {
+          if (attachment && typeof attachment === "object" &&
+              typeof (attachment as Record<string, unknown>).mediaId === "string") {
+            mediaIds.add((attachment as Record<string, unknown>).mediaId as string);
+          }
+        }
+      }
+      if (mediaIds.size === 0 || mediaIds.size > 10) {
+        throw new HttpsError("failed-precondition", "لا توجد مراجع وسائط صالحة للحذف.");
+      }
+      await assertMediaExpiryNotReachedForManualDelete(transaction, [...mediaIds]);
       transaction.update(messageRef, {
-        deletedForUids: FieldValue.arrayUnion(uid),
+        mediaDeletedForUids: FieldValue.arrayUnion(uid),
         updatedAt: FieldValue.serverTimestamp(),
       });
       transaction.update(chatRef, {
@@ -3070,17 +3260,20 @@ export const deleteDirectMessageForEveryone = onCall(async (request) => {
     }
 
     const data = message.data() ?? {};
-    const ownerSession = hasPlatformOwnerSession(
-      (request.auth?.token ?? {}) as Record<string, unknown>, undefined, uid,
-    );
-    if (data.senderUid !== uid && !ownerSession) {
-      throw new HttpsError("permission-denied", "يمكنك حذف رسائلك فقط.");
+    if (data.mediaDeletionStatus === "completed" && priorAudit.exists) {
+      return { kind: "replay" as const };
+    }
+    if (data.senderUid !== uid) {
+      throw new HttpsError("permission-denied", "يمكنك حذف وسائط رسائلك أنت فقط.");
     }
 
     const legacyMediaKeys = ["storagePath", "mediaPath", "mediaUrl", "downloadUrl", "attachments", "fileUrl"];
     const hasMediaReference = (data.type !== undefined && data.type !== "text" && data.type !== "live_stream") ||
       legacyMediaKeys.some((key) => data[key] !== undefined && data[key] !== null) ||
       data.mediaId !== undefined || data.mediaIds !== undefined;
+    if (!hasMediaReference) {
+      throw new HttpsError("failed-precondition", "النصوص محمية ولا يملك أي طرف صلاحية حذفها.");
+    }
     if (hasMediaReference) {
       const ids = new Set<string>();
       if (typeof data.mediaId === "string") ids.add(data.mediaId);
@@ -3098,7 +3291,8 @@ export const deleteDirectMessageForEveryone = onCall(async (request) => {
       if (ids.size === 0 || ids.size > 10) {
         throw new HttpsError("failed-precondition", "لا يحتوي سجل الوسائط على معرفات أصول موثوقة كافية للحذف الآمن.");
       }
-      if (data.deletionPending !== true) {
+      if (data.mediaDeletionPending !== true) {
+        await assertMediaExpiryNotReachedForManualDelete(transaction, [...ids]);
         const notificationRefs = participants.map((participant) =>
           db.collection("users").doc(String(participant))
             .collection("notifications").doc(messageId),
@@ -3107,9 +3301,9 @@ export const deleteDirectMessageForEveryone = onCall(async (request) => {
           notificationRefs.map((ref) => transaction.get(ref)),
         );
         transaction.update(messageRef, {
-          deletionPending: true,
-          deletionRequestedByUid: uid,
-          deletionRequestedAt: FieldValue.serverTimestamp(),
+          mediaDeletionPending: true,
+          mediaDeletionRequestedByUid: uid,
+          mediaDeletionRequestedAt: FieldValue.serverTimestamp(),
           updatedAt: FieldValue.serverTimestamp(),
         });
         transaction.update(chatRef, {
@@ -3186,17 +3380,30 @@ export const deleteDirectMessageForEveryone = onCall(async (request) => {
     if (!message.exists) return;
     const chatData = chat.data() ?? {};
     const participants = Array.isArray(chatData.participantUids) ? chatData.participantUids : [];
-    if (!participants.includes(uid) || message.data()?.deletionPending !== true) {
+    const currentMessage = message.data() ?? {};
+    if (!participants.includes(uid) || currentMessage.mediaDeletionPending !== true) {
       throw new HttpsError("failed-precondition", "تغيرت حالة المحادثة أثناء حذف الوسائط.");
     }
-    const notificationRefs = participants.map((participant) =>
-      db.collection("users").doc(String(participant)).collection("notifications").doc(messageId),
-    );
-    const notifications = await Promise.all(notificationRefs.map((ref) => transaction.get(ref)));
-    transaction.delete(messageRef);
-    notifications.forEach((snapshot, index) => {
-      if (snapshot.exists) transaction.delete(notificationRefs[index]);
-    });
+    const caption = typeof currentMessage.text === "string" ? currentMessage.text : "";
+    if (caption.trim().length > 0) {
+      transaction.update(messageRef, {
+        type: "text",
+        mediaId: FieldValue.delete(),
+        mediaIds: FieldValue.delete(),
+        attachments: FieldValue.delete(),
+        mediaCategory: FieldValue.delete(),
+        contentType: FieldValue.delete(),
+        mediaContentType: FieldValue.delete(),
+        mediaName: FieldValue.delete(),
+        attachmentStatus: FieldValue.delete(),
+        mediaDeletionPending: false,
+        mediaDeletionStatus: "completed",
+        mediaDeletionCompletedAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    } else {
+      transaction.delete(messageRef);
+    }
     if (!priorAudit.exists) {
       transaction.create(auditRef, {
         chatId, messageId, actorUid: uid, senderUid: message.data()?.senderUid ?? null,
@@ -3236,7 +3443,13 @@ export const markDirectChatRead = onCall(async (request) => {
   const chatRef = db.collection("directChats").doc(chatId);
   const chat = await chatRef.get();
   if (!chat.exists) throw new HttpsError("not-found", "المحادثة غير موجودة.");
-  const participants = chat.data()?.participantUids;
+  const readChatData = chat.data() ?? {};
+  if (["deletion_pending", "legal_hold_blocked"].includes(String(readChatData.retentionDeletionStatus)) ||
+      (readChatData.retentionMode === "temporary" && readChatData.temporaryRetentionExpiresAt instanceof Timestamp &&
+       readChatData.temporaryRetentionExpiresAt.toMillis() <= Date.now())) {
+    throw new HttpsError("not-found", "انتهت مدة المحادثة المؤقتة.");
+  }
+  const participants = readChatData.participantUids;
   if (!Array.isArray(participants) || participants.length !== 2 ||
       !participants.includes(uid) ||
       participants.some((value) => typeof value !== "string") ||
@@ -3305,7 +3518,7 @@ export const sendOwnerDirectChatMessage = onCall(async (request) => {
     throw new HttpsError("invalid-argument", "بيانات مشاركة المالك أو تسمية الظهور غير صالحة.");
   }
   const labels = {
-    platform_admin: "إدارة منصة مودة",
+    platform_admin: "إدارة منصة X-MOOD PLATFORM",
     super_admin: "Super Owner (مالك المنصة)",
     anonymous: "مجهول",
   } as const;
@@ -3349,6 +3562,7 @@ export const sendOwnerDirectChatMessage = onCall(async (request) => {
         [...freshParticipants].sort().join("|") !== [...participantUids].sort().join("|")) {
       throw new HttpsError("failed-precondition", "تغيرت أطراف المحادثة؛ أعد تحميلها قبل المشاركة.");
     }
+    assertDirectChatRetentionReadyForSystemMessage(freshChat.data() ?? {});
     if (existingMessage.exists) {
       const prior = existingMessage.data() ?? {};
       if (prior.senderUid !== actorUid || prior.text !== input.text ||
@@ -3397,7 +3611,7 @@ export const sendOwnerDirectChatMessage = onCall(async (request) => {
         chatId: input.chatId,
         messageId,
         title: senderLabel,
-        body: "لديك رسالة جديدة من إدارة مودة. افتح مودة لقراءتها.",
+        body: "لديك رسالة جديدة من إدارة X-MOOD PLATFORM. افتح X-MOOD PLATFORM لقراءتها.",
         isRead: false,
         createdAt,
       });
@@ -3482,7 +3696,7 @@ export const announceOwnerDirectChatReview = onCall(async (request) => {
     throw new HttpsError("failed-precondition", "المحادثة ليست محادثة ثنائية صالحة للإعلان.");
   }
   const participantUids = [...initialParticipants] as string[];
-  const senderLabel = "إدارة منصة مودة";
+  const senderLabel = "إدارة منصة X-MOOD PLATFORM";
   const messageId = createHash("sha256")
     .update("owner-review-announcement:" + actorUid + ":" + input.chatId + ":" + input.requestId)
     .digest("hex");
@@ -3517,6 +3731,7 @@ export const announceOwnerDirectChatReview = onCall(async (request) => {
         [...freshParticipants].sort().join("|") !== [...participantUids].sort().join("|")) {
       throw new HttpsError("failed-precondition", "تغيرت أطراف المحادثة؛ أعد تحميلها قبل الإعلان.");
     }
+    assertDirectChatRetentionReadyForSystemMessage(freshChat.data() ?? {});
 
     if (existingMessage.exists) {
       const prior = existingMessage.data() ?? {};
@@ -3532,8 +3747,8 @@ export const announceOwnerDirectChatReview = onCall(async (request) => {
             senderLabel,
             chatId: input.chatId,
             messageId,
-            title: "إشعار إداري من مودة",
-            body: "تم نشر إشعار إداري في محادثتك. افتح مودة للاطلاع عليه.",
+            title: "إشعار إداري من X-MOOD PLATFORM",
+            body: "تم نشر إشعار إداري في محادثتك. افتح X-MOOD PLATFORM للاطلاع عليه.",
             isRead: false,
             createdAt: FieldValue.serverTimestamp(),
           });
@@ -3575,8 +3790,8 @@ export const announceOwnerDirectChatReview = onCall(async (request) => {
         senderLabel,
         chatId: input.chatId,
         messageId,
-        title: "إشعار إداري من مودة",
-        body: "تم نشر إشعار إداري في محادثتك. افتح مودة للاطلاع عليه.",
+        title: "إشعار إداري من X-MOOD PLATFORM",
+        body: "تم نشر إشعار إداري في محادثتك. افتح X-MOOD PLATFORM للاطلاع عليه.",
         isRead: false,
         createdAt,
       });
@@ -3859,7 +4074,7 @@ export const getOwnerDirectChatMessages = onCall(async (request) => {
       isDeleted: deleted,
       isPlatformOwnerMessage: data.isPlatformOwnerMessage === true,
       senderLabel: data.isPlatformOwnerMessage === true
-        ? (typeof data.senderLabel === "string" ? data.senderLabel : "إدارة منصة مودة")
+        ? (typeof data.senderLabel === "string" ? data.senderLabel : "إدارة منصة X-MOOD PLATFORM")
         : null,
       type: data.type ?? "text",
       liveStream: data.liveStream ?? null,
@@ -5468,7 +5683,7 @@ export const sendRoomMessage = onCall(async (request) => {
     try {
       const members = await roomRef.collection("members").limit(1000).get();
       await Promise.all(members.docs.filter((member) => member.id !== uid).map((member) =>
-        sendPushToMember(member.id, "رسالة جديدة في غرفة مودة", "هناك رسالة جديدة في إحدى غرفك. افتح مودة لمتابعتها.",
+        sendPushToMember(member.id, "رسالة جديدة في غرفة X-MOOD PLATFORM", "هناك رسالة جديدة في إحدى غرفك. افتح X-MOOD PLATFORM لمتابعتها.",
           { type: "room_message", roomId, messageId })));
     } catch (error) {
       logger.warn("Room push fan-out failed", { roomId, error });
@@ -5535,36 +5750,66 @@ export const getRoomMessages = onCall(async (request) => {
   const orderedMessageDocs = pageRequest.direction === "after"
     ? pageDocs
     : [...pageDocs].reverse();
+  const unavailableMediaIds = await collectUnavailableConversationMediaIds(
+    orderedMessageDocs, roomId, "room",
+  );
   return {
     pageDirection: pageRequest.direction,
     hasMore,
     nextPageToken,
     messages: orderedMessageDocs.map((doc) => {
       const data = doc.data();
+      const allMediaIds = new Set<string>();
+      if (typeof data.mediaId === "string") allMediaIds.add(data.mediaId);
+      if (Array.isArray(data.mediaIds)) {
+        for (const mediaId of data.mediaIds) if (typeof mediaId === "string") allMediaIds.add(mediaId);
+      }
+      if (Array.isArray(data.attachments)) {
+        for (const attachment of data.attachments) {
+          if (attachment && typeof attachment === "object" &&
+              typeof (attachment as Record<string, unknown>).mediaId === "string") {
+            allMediaIds.add((attachment as Record<string, unknown>).mediaId as string);
+          }
+        }
+      }
+      const mediaHiddenForRequester =
+        (Array.isArray(data.mediaDeletedForUids) && data.mediaDeletedForUids.includes(uid)) ||
+        data.mediaDeletionPending === true;
+      const availableMediaIds = mediaHiddenForRequester
+        ? []
+        : [...allMediaIds].filter((mediaId) => !unavailableMediaIds.has(mediaId));
+      const hasMedia = (data.type !== undefined && data.type !== "text" && data.type !== "live_stream") ||
+        allMediaIds.size > 0;
+      const mediaExpired = hasMedia && availableMediaIds.length === 0;
+      const content = data.isDeleted === true ? "تم حذف هذه الرسالة" : (data.content ?? "");
+      if (mediaExpired && String(content).trim().length === 0) return null;
       return {
         messageId: doc.id,
         senderUid: data.senderUid ?? "",
         senderDisplayName: data.senderDisplayName ?? null,
         senderAccountType: data.senderAccountType ?? "member",
-        content: data.isDeleted === true ? "تم حذف هذه الرسالة" : (data.content ?? ""),
-        type: data.type ?? "text",
+        content,
+        type: mediaExpired ? "text" : (data.type ?? "text"),
         liveStream: isGuest ? null : (data.liveStream ?? null),
         isPlatformOwnerMessage: !isGuest && data.isPlatformOwnerMessage === true,
         senderLabel: data.senderLabel ?? null,
-        mediaId: typeof data.mediaId === "string" ? data.mediaId : null,
-        mediaIds: Array.isArray(data.mediaIds) ? data.mediaIds.filter((value: unknown) => typeof value === "string") : [],
-        mediaCategory: typeof data.mediaCategory === "string" ? data.mediaCategory : null,
-        mediaContentType: typeof data.contentType === "string" ? data.contentType :
-          (typeof data.mediaContentType === "string" ? data.mediaContentType : null),
-        mediaName: typeof data.mediaName === "string" ? data.mediaName : null,
+        mediaId: availableMediaIds.includes(String(data.mediaId)) ? data.mediaId : (availableMediaIds[0] ?? null),
+        mediaIds: availableMediaIds,
+        mediaCategory: mediaExpired ? null : (typeof data.mediaCategory === "string" ? data.mediaCategory : null),
+        mediaContentType: mediaExpired ? null : (typeof data.contentType === "string" ? data.contentType :
+          (typeof data.mediaContentType === "string" ? data.mediaContentType : null)),
+        mediaName: mediaExpired ? null : (typeof data.mediaName === "string" ? data.mediaName : null),
         deletionPending: data.deletionPending === true,
         isDeleted: data.isDeleted === true,
         createdAt: data.createdAt?.toMillis?.() ?? null,
         deletedForRequester: Array.isArray(data.deletedForUids) && data.deletedForUids.includes(uid),
+        mediaDeletedForRequester: mediaHiddenForRequester,
       };
-    }).filter((message) => !message.deletedForRequester && !message.deletionPending &&
+    }).filter((message): message is NonNullable<typeof message> =>
+      message !== null && !message.deletedForRequester && !message.deletionPending &&
       (!isGuest || message.type === "text" || message.type === "audio" ||
         (message.type === "attachment" && message.mediaCategory === "audio"))),
+
   };
 });
 
@@ -5591,9 +5836,32 @@ export const deleteRoomMessageForMe = onCall(async (request) => {
     if (!room.exists || !membership.exists || !message.exists) {
       throw new HttpsError("not-found", "الرسالة أو عضوية الغرفة غير موجودة.");
     }
-    if (message.data()?.isDeleted === true) return;
+    const roomMessageData = message.data() ?? {};
+    const roomHasMedia = (roomMessageData.type !== undefined && roomMessageData.type !== "text" && roomMessageData.type !== "live_stream") ||
+      roomMessageData.mediaId !== undefined || roomMessageData.mediaIds !== undefined || roomMessageData.attachments !== undefined;
+    if (roomMessageData.senderUid !== uid || !roomHasMedia) {
+      throw new HttpsError("failed-precondition", "خيارات الحذف تخص وسائط رسائلك فقط؛ النصوص محمية.");
+    }
+    if (roomMessageData.isDeleted === true) return;
+    const mediaIds = new Set<string>();
+    if (typeof roomMessageData.mediaId === "string") mediaIds.add(roomMessageData.mediaId);
+    if (Array.isArray(roomMessageData.mediaIds)) {
+      for (const mediaId of roomMessageData.mediaIds) if (typeof mediaId === "string") mediaIds.add(mediaId);
+    }
+    if (Array.isArray(roomMessageData.attachments)) {
+      for (const attachment of roomMessageData.attachments) {
+        if (attachment && typeof attachment === "object" &&
+            typeof (attachment as Record<string, unknown>).mediaId === "string") {
+          mediaIds.add((attachment as Record<string, unknown>).mediaId as string);
+        }
+      }
+    }
+    if (mediaIds.size === 0 || mediaIds.size > 10) {
+      throw new HttpsError("failed-precondition", "لا توجد مراجع وسائط صالحة للحذف.");
+    }
+    await assertMediaExpiryNotReachedForManualDelete(transaction, [...mediaIds]);
     transaction.update(messageRef, {
-      deletedForUids: FieldValue.arrayUnion(uid),
+      mediaDeletedForUids: FieldValue.arrayUnion(uid),
       updatedAt: FieldValue.serverTimestamp(),
     });
     if (!audit.exists) {
@@ -5630,13 +5898,7 @@ export const deleteRoomMessage = onCall(async (request) => {
       transaction.get(auditRef),
     ]);
     if (!room.exists) throw new HttpsError("not-found", "الغرفة غير موجودة.");
-    const ownerSession = hasPlatformOwnerSession(
-      (request.auth?.token ?? {}) as Record<string, unknown>, undefined, uid,
-    );
-    const permissions = moderator.data()?.permissions ?? {};
-    const canModerate = room.data()?.ownerUid === uid ||
-      permissions.manageMessages === true || ownerSession;
-    if (!membership.exists && !ownerSession) {
+    if (!membership.exists) {
       throw new HttpsError("permission-denied", "لا تملك صلاحية إدارة رسائل هذه الغرفة.");
     }
     if (!message.exists) {
@@ -5644,14 +5906,20 @@ export const deleteRoomMessage = onCall(async (request) => {
       throw new HttpsError("not-found", "الرسالة غير موجودة.");
     }
     const data = message.data() ?? {};
-    if (data.senderUid !== uid && !canModerate) {
-      throw new HttpsError("permission-denied", "يمكنك حذف رسائلك فقط ما لم تكن تملك صلاحية الإشراف.");
+    if (data.mediaDeletionStatus === "completed" && priorAudit.exists) {
+      return { kind: "replay" as const };
+    }
+    if (data.senderUid !== uid) {
+      throw new HttpsError("permission-denied", "يمكنك حذف وسائط رسائلك أنت فقط.");
     }
 
     const hasMediaReference = (data.type !== undefined && data.type !== "text" && data.type !== "live_stream") ||
       ["storagePath", "mediaPath", "mediaUrl", "downloadUrl", "attachments", "fileUrl"]
         .some((key) => data[key] !== undefined && data[key] !== null) ||
       data.mediaId !== undefined || data.mediaIds !== undefined;
+    if (!hasMediaReference) {
+      throw new HttpsError("failed-precondition", "نصوص الغرف محمية ولا يمكن حذفها يدوياً.");
+    }
     if (hasMediaReference) {
       const ids = new Set<string>();
       if (typeof data.mediaId === "string") ids.add(data.mediaId);
@@ -5669,11 +5937,12 @@ export const deleteRoomMessage = onCall(async (request) => {
       if (ids.size === 0 || ids.size > 10) {
         throw new HttpsError("failed-precondition", "لا يحتوي سجل الوسائط على معرفات أصول موثوقة كافية للحذف الآمن.");
       }
-      if (data.deletionPending !== true) {
+      if (data.mediaDeletionPending !== true) {
+        await assertMediaExpiryNotReachedForManualDelete(transaction, [...ids]);
         transaction.update(messageRef, {
-          deletionPending: true,
-          deletionRequestedByUid: uid,
-          deletionRequestedAt: FieldValue.serverTimestamp(),
+          mediaDeletionPending: true,
+          mediaDeletionRequestedByUid: uid,
+          mediaDeletionRequestedAt: FieldValue.serverTimestamp(),
           updatedAt: FieldValue.serverTimestamp(),
         });
       }
@@ -5720,10 +5989,29 @@ export const deleteRoomMessage = onCall(async (request) => {
       transaction.get(roomRef), transaction.get(messageRef), transaction.get(auditRef),
     ]);
     if (!message.exists) return;
-    if (!room.exists || message.data()?.deletionPending !== true) {
+    const currentMessage = message.data() ?? {};
+    if (!room.exists || currentMessage.mediaDeletionPending !== true) {
       throw new HttpsError("failed-precondition", "تغيرت حالة الغرفة أثناء حذف الوسائط.");
     }
-    transaction.delete(messageRef);
+    const caption = typeof currentMessage.content === "string" ? currentMessage.content : "";
+    if (caption.trim().length > 0) {
+      transaction.update(messageRef, {
+        type: "text",
+        mediaId: FieldValue.delete(),
+        mediaIds: FieldValue.delete(),
+        attachments: FieldValue.delete(),
+        mediaCategory: FieldValue.delete(),
+        contentType: FieldValue.delete(),
+        mediaName: FieldValue.delete(),
+        attachmentStatus: FieldValue.delete(),
+        mediaDeletionPending: false,
+        mediaDeletionStatus: "completed",
+        mediaDeletionCompletedAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    } else {
+      transaction.delete(messageRef);
+    }
     if (!priorAudit.exists) {
       transaction.create(auditRef, {
         roomId, actorUid: uid, messageId,
@@ -6205,7 +6493,7 @@ export const listRoomMembers = onCall(async (request) => {
     const moderator = related[count + index]?.data() ?? {};
     return {
       uid: membership.id,
-      displayName: typeof user.displayName === "string" ? user.displayName : "عضو مودة",
+      displayName: typeof user.displayName === "string" ? user.displayName : "عضو X-MOOD PLATFORM",
       username: typeof user.username === "string" ? user.username : "",
       role: membership.data().role ?? "member",
       mutedUntil: membership.data().mutedUntil?.toMillis?.() ?? null,
@@ -6415,7 +6703,7 @@ export const listMemberRooms = onCall(async (request) => {
       (room.data()?.ownerUid === uid && room.data()?.status === "frozen")))
     .map((room) => ({
       roomId: room.id,
-      name: room.data()?.name ?? "غرفة مودة",
+      name: room.data()?.name ?? "غرفة X-MOOD PLATFORM",
       kind: room.data()?.kind ?? "public",
       audience: room.data()?.audience ?? "unknown",
       memberCount: room.data()?.memberCount ?? 0,
@@ -6450,7 +6738,7 @@ export const listMemberRooms = onCall(async (request) => {
       const data = room.data();
       return {
         roomId: room.id,
-        name: data.name ?? "غرفة مودة",
+        name: data.name ?? "غرفة X-MOOD PLATFORM",
         kind: "public",
         audience: data.audience ?? "unknown",
         memberCount: data.memberCount ?? 0,
@@ -6511,7 +6799,7 @@ export const giftStoreItem = onCall(async (request) => {
   const catalogVersionRef = db.collection("storeCatalogVersions").doc(itemId)
     .collection("versions").doc(String(expectedCatalogVersion));
   const giftId = createHash("sha256").update(
-    `mawdda-store-gift-v1:${senderUid}:${requestId}`,
+    `X-MOOD PLATFORM-store-gift-v1:${senderUid}:${requestId}`,
   ).digest("hex");
   const giftRef = db.collection("storeGifts").doc(giftId);
   const ledgerRef = senderRef.collection("walletLedger").doc(`store_gift_${giftId}`);
@@ -6890,7 +7178,7 @@ async function executeOwnerEntitlementGrant(
   requestId: string,
   reason: string,
 ): Promise<Record<string, unknown>> {
-  const grantId = createHash("sha256").update(`mawdda-owner-grant-v1:${requestId}:${targetUid}`).digest("hex");
+  const grantId = createHash("sha256").update(`X-MOOD PLATFORM-owner-grant-v1:${requestId}:${targetUid}`).digest("hex");
   const memberRef = db.collection("users").doc(targetUid);
   const itemRef = db.collection("storeCatalog").doc(itemId);
   const entitlementRef = memberRef.collection("entitlements").doc(itemId);
@@ -7209,34 +7497,7 @@ export const getOwnerStoreCatalog = onCall(async (request) => {
 });
 
 
-export {
-  createMediaUploadIntent,
-  finalizeMediaUpload,
-  sendChatImageAttachment,
-  getChatImageAttachmentUrl,
-  sendChatMediaAttachment,
-  getChatMediaAttachmentUrl,
-  getMediaSaverAttachmentUrl,
-  getMemberProfileMediaUrl,
-  listMemberProfileGallery,
-  getMyMediaUploadStatus,
-  getMemberStoryMediaUrl,
-  listOwnerMediaAssets,
-  getOwnerMediaSafePreview,
-  getOwnerMediaInspectionUrl,
-  ownerMediaInspectionStream,
-  ownerMediaPreview,
-  cleanupExpiredMediaUploadIntents,
-  enqueueMediaSecurityScan,
-  dispatchMediaSecurityScan,
-  receiveMediaScanVerdict,
-  saveStickerPack,
-  getStickerAssetUrl,
-  sendStickerMessage,
-  getTimedAdCreativeUrl,
-} from "./media";
 
-export { enforceChatMediaRetention, enforceProfileAlbumRetention, enforceStoryMediaRetention, enforceAvatarCoverRetention, enforceStickerMediaRetention, enforceChatTextRetention, enforceMediaOperationalAuditRetention, removeLateExpiredChatMediaDerivative };
 
 
 const CAPACITY_MEDIA_SETTINGS = db.doc("platformSettings/capacityMediaManagement");
@@ -7983,12 +8244,15 @@ export const setCoinPurchasePaymentInstructions = onCall(async (request) => {
     const [chatSnapshot, existingMessage] = await Promise.all([
       transaction.get(chatRef), transaction.get(messageRef),
     ]);
-    if (chatSnapshot.exists) {
-      const participants = chatSnapshot.data()?.participantUids;
-      if (!Array.isArray(participants) || !participants.includes(actorUid) || !participants.includes(requesterUid)) {
-        throw new HttpsError("permission-denied", "تعذر ربط تعليمات الدفع بالمحادثة الثنائية.");
-      }
+    if (!chatSnapshot.exists) {
+      throw new HttpsError("failed-precondition", "يجب أن تبدأ المحادثة برسالة من أحد طرفيها قبل إرسال تعليمات الدفع الإدارية.");
     }
+    const chatData = chatSnapshot.data() ?? {};
+    const participants = chatData.participantUids;
+    if (!Array.isArray(participants) || !participants.includes(actorUid) || !participants.includes(requesterUid)) {
+      throw new HttpsError("permission-denied", "تعذر ربط تعليمات الدفع بالمحادثة الثنائية.");
+    }
+    assertDirectChatRetentionReadyForSystemMessage(chatData);
     const now = FieldValue.serverTimestamp();
     transaction.set(chatRef, {
       participantUids: [actorUid, requesterUid].sort(),
@@ -8004,13 +8268,13 @@ export const setCoinPurchasePaymentInstructions = onCall(async (request) => {
           "\nالسعر: " + (input.agreedPriceMinor / Math.pow(10, input.currencyExponent)).toFixed(input.currencyExponent) + " " + input.currency +
           "\nالتعليمات: " + input.instructions,
         type: "text", isPlatformOwnerMessage: true,
-        senderLabel: "إدارة منصة مودة", adminMessageType: "coin_purchase_payment_instructions",
+        senderLabel: "إدارة منصة X-MOOD PLATFORM", adminMessageType: "coin_purchase_payment_instructions",
         createdAt: now,
       });
     }
     transaction.set(notificationRef, {
       notificationId, type: "coin_purchase_payment_instructions", senderUid: actorUid,
-      chatId, messageId, title: "تعليمات دفع من مالك مودة",
+      chatId, messageId, title: "تعليمات دفع من مالك X-MOOD PLATFORM",
       body: "أرسل مالك المنصة تعليمات الدفع لطلب BetaCoins. افتح المحادثة للاطلاع عليها.",
       isRead: false, createdAt: now,
     });
@@ -8034,7 +8298,7 @@ export const setCoinPurchasePaymentInstructions = onCall(async (request) => {
       chatId, messageId, instructionsVersion: nextVersion, createdAt: now,
     });
   });
-  await sendPushToMember(requesterUid, "تعليمات دفع من مالك مودة",
+  await sendPushToMember(requesterUid, "تعليمات دفع من مالك X-MOOD PLATFORM",
     "أرسل مالك المنصة تعليمات الدفع لطلب BetaCoins. افتح المحادثة للاطلاع عليها.",
     { type: "coin_purchase_payment_instructions", chatId, messageId });
   return { requestId: input.requestId, status: "payment_instructions_sent", chatId, messageId };
@@ -8542,7 +8806,6 @@ export const setOwnerEconomyPricing = onCall(async (request) => {
 });
 
 
-export { startGuestSession, getGuestSessionStatus, endGuestSession, listGuestPublicRooms, cleanupExpiredGuestSessions } from "./guest-sessions";
 
 
 
@@ -9916,7 +10179,7 @@ export const submitCreatorProposal = onCall(
 );
 
 
-// Web-only intake for Mawdda Visual & Advertising Production membership.
+// Web-only intake for X-MOOD PLATFORM Visual & Advertising Production membership.
 // Submission is an application only; it never grants a role or room-creation permission.
 const PRODUCTION_APPLICATIONS = db.collection("productionApplications");
 
@@ -9926,7 +10189,7 @@ export const submitProductionApplication = onCall(
     requireWebPortalAccess(request);
     const actorUid = requireAuthenticatedUid(request.auth?.uid);
     if (request.auth?.token.email_verified !== true) {
-      throw new HttpsError("permission-denied", "يجب توثيق البريد الإلكتروني قبل تقديم طلب صُنّاع مودة.");
+      throw new HttpsError("permission-denied", "يجب توثيق البريد الإلكتروني قبل تقديم طلب صُنّاع X-MOOD PLATFORM.");
     }
     let payload;
     try {
@@ -10020,7 +10283,7 @@ export const reviewOwnerProductionApplication = onCall(
         !Number.isSafeInteger(expectedVersion) || (expectedVersion as number) < 1 ||
         typeof nextStatus !== "string" || !allowed.includes(nextStatus) ||
         note.length < 5 || note.length > 1500) {
-      throw new HttpsError("invalid-argument", "بيانات مراجعة طلب صُنّاع مودة غير مكتملة.");
+      throw new HttpsError("invalid-argument", "بيانات مراجعة طلب صُنّاع X-MOOD PLATFORM غير مكتملة.");
     }
     const ref = PRODUCTION_APPLICATIONS.doc(applicationId);
     const result = await db.runTransaction(async (transaction) => {
@@ -11396,7 +11659,7 @@ export const startCall = onCall(async (request) => {
   if (!result.idempotentReplay) {
     await Promise.all(recipientUids.map((uid) => sendPushToMember(
       uid, input.mode === "video" ? "مكالمة مرئية واردة" : "مكالمة صوتية واردة",
-      "لديك مكالمة واردة في مودة.",
+      "لديك مكالمة واردة في X-MOOD PLATFORM.",
       { type: "incoming_call", callId: input.callId, scope: input.scope, targetId: input.targetId },
     )));
   }
@@ -12384,7 +12647,7 @@ export const giftStoreEntitlement = onCall(async (request) => {
   const recipientRef = db.collection("users").doc(recipientUid);
   const itemRef = db.collection("storeCatalog").doc(itemId);
   const giftId = createHash("sha256")
-    .update("mawdda-store-gift-v1:" + senderUid + ":" + requestId)
+    .update("X-MOOD PLATFORM-store-gift-v1:" + senderUid + ":" + requestId)
     .digest("hex");
   const giftRef = db.collection("storeGifts").doc(giftId);
   const senderLedgerRef = senderRef.collection("walletLedger").doc("gift_" + giftId);
@@ -12540,7 +12803,7 @@ export const giftStoreEntitlement = onCall(async (request) => {
     transaction.create(recipientNotificationRef, {
       notificationId: "gift_" + giftId, type: "store_gift_received",
       senderUid, giftId, itemId, itemName: item.name,
-      title: "وصلتك هدية من متجر مودة",
+      title: "وصلتك هدية من متجر X-MOOD PLATFORM",
       body: "أهداك أحد الأعضاء ميزة: " + item.name,
       isRead: false, createdAt,
     });
@@ -12716,6 +12979,40 @@ export const getOwnerFeaturedAdCampaigns = onCall(async (request) => {
   await requireOwnerForReview(request, "featured_ad_campaign_list_attempt");
   const snapshot = await db.collection("featuredAdCampaigns").orderBy("updatedAt", "desc").limit(200).get();
   return { campaigns: snapshot.docs.map((doc) => ({ campaignId: doc.id, ...doc.data() })) };
+});
+
+/** Owner-only read path for the immutable featured-ad financial event ledger. */
+export const getOwnerFeaturedAdFinancialEvents = onCall(async (request) => {
+  await requireOwnerForReview(request, "featured_ad_financial_list_attempt");
+  const campaignId = typeof request.data?.campaignId === "string" ? request.data.campaignId.trim() : "";
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(campaignId)) {
+    throw new HttpsError("invalid-argument", "معرف الحملة غير صالح.");
+  }
+  const campaignRef = featuredAdCampaignRef(campaignId);
+  const campaign = await campaignRef.get();
+  if (!campaign.exists) throw new HttpsError("not-found", "الحملة الإعلانية غير موجودة.");
+  const snapshot = await campaignRef.collection("financialEvents")
+    .orderBy("createdAt", "desc").limit(100).get();
+  const events = await Promise.all(snapshot.docs.map(async (doc) => {
+    const event = doc.data();
+    const auditRef = db.collection("adminAuditLogs").doc("featured_ad_finance_" + doc.id);
+    const audit = await auditRef.get();
+    const auditData = audit.data() ?? {};
+    if (!audit.exists || auditData.eventId !== doc.id ||
+        auditData.campaignId !== campaignId || auditData.actorUid !== event.actorUid ||
+        auditData.externalReference !== event.externalReference ||
+        auditData.amountMinor !== event.amountMinor || auditData.currency !== event.currency) {
+      throw new HttpsError("data-loss", "تعذر مطابقة سجل الحركة المالية مع سجل التدقيق؛ أوقفنا عرض السجل.");
+    }
+    return {
+      eventId: doc.id, action: event.action, amountMinor: event.amountMinor ?? null,
+      currency: event.currency ?? null, externalReference: event.externalReference ?? null,
+      evidenceReference: event.evidenceReference ?? null, note: event.note ?? null,
+      reviewOutcome: event.reviewOutcome ?? null, actorUid: event.actorUid ?? null,
+      resultingVersion: event.resultingVersion ?? null, createdAt: event.createdAt ?? null,
+    };
+  }));
+  return { campaignId, events };
 });
 
 export const setOwnerFeaturedAdCampaign = onCall(async (request) => {
@@ -13894,3 +14191,84 @@ export const getRoomCallJoinRequestStatus = onCall(async (request) => {
  * one immutable five-minute clock only after the caller and at least one
  * accepted recipient have both reported connected.
  */
+
+// P02_CANONICAL_GUARDS_EXPORT
+export {
+  MAX_LIVE_VOICE_SECONDS,
+  MAX_AUDIO_UPLOAD_BYTES,
+  MAX_IMAGE_UPLOAD_BYTES,
+  MAX_ORIGINAL_VIDEO_BYTES,
+  MAX_SAFE_VIDEO_BYTES,
+  MAX_SAFE_VIDEO_SECONDS,
+  MAX_OWNER_PINNED_PDF_BYTES,
+  FOUR_HOURS_MS,
+  requireAuthenticatedUid,
+  requireOwnerOrAdmin,
+  requirePositiveFiniteAmount,
+  enforceCallableGuard,
+  transitionRoomBookingState,
+  validateAudioInputPolicy,
+  executeWithIdempotency,
+  assertNonResettingTempDmExpired,
+  assertMediaItemExpired
+} from "./shared/p02SecurityGuards";
+
+// Canonical deployed Cloud Functions entrypoints. Keep handler implementations in
+// their owning domain modules; this barrel exposes only actual trigger exports.
+export {
+  getMyBiometricVerificationStatus,
+  getBiometricVerificationPhrase,
+  startBiometricVerificationRequest,
+  submitBiometricVerificationRequest,
+  listOwnerBiometricVerificationRequests,
+  getOwnerBiometricEvidencePlayback,
+  decideBiometricVerificationRequest,
+  completeBiometricVerificationCycle,
+  cleanupDecidedBiometricEvidence,
+} from "./biometric-lifecycle";
+
+export {
+  receiveMediaScanVerdict,
+  enqueueMediaSecurityScan,
+  dispatchMediaSecurityScan,
+  getMyMediaUploadStatus,
+  getMemberProfileMediaUrl,
+  listMemberProfileGallery,
+  getMemberStoryMediaUrl,
+  sendChatImageAttachment,
+  getChatImageAttachmentUrl,
+  getMediaSaverAttachmentUrl,
+  createMediaUploadIntent,
+  finalizeMediaUpload,
+  getTimedAdCreativeUrl,
+  listOwnerMediaAssets,
+  getOwnerMediaSafePreview,
+  getOwnerMediaInspectionUrl,
+  cleanupExpiredMediaUploadIntents,
+  ownerMediaInspectionStream,
+  ownerMediaPreview,
+  saveStickerPack,
+  getStickerAssetUrl,
+  sendStickerMessage,
+  sendChatMediaAttachment,
+  getChatMediaAttachmentUrl,
+} from "./media";
+
+export {
+  startGuestSession,
+  getGuestSessionStatus,
+  endGuestSession,
+  listGuestPublicRooms,
+  cleanupExpiredGuestSessions,
+} from "./guest-sessions";
+
+export {
+  enforceTemporaryChatRetention,
+  enforceChatMediaRetention,
+  enforceProfileAlbumRetention,
+  enforceStoryMediaRetention,
+  enforceAvatarCoverRetention,
+  enforceStickerMediaRetention,
+  enforceChatTextRetention,
+  enforceMediaOperationalAuditRetention,
+} from "./retention";

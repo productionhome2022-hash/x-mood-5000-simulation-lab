@@ -1,18 +1,16 @@
-# مودة | MAWADDA
+# X-MOOD PLATFORM | X-MOOD PLATFORM
 
 منصة اجتماعية عربية للصداقة والتعارف والعلاقات الجادة والتواصل الإنساني.
 
 ## Project status
 
-This repository is the separate Mawdda 5000 Simulation Lab, not the product source of truth. The current branch still contains a mirrored product tree and product-oriented CI workflows alongside the lab harness. This duplication is an outstanding consolidation gap: mirrored product files are non-authoritative, and all product changes must be made only in `productionhome2022-hash/mawda-platform` on `codex/mawda-full-platform-implementation`. Do not treat this repository as a second platform implementation or product release source.
+The repository contains the staged X-MOOD PLATFORM 2026 implementation and trusted Firebase backend on a development branch. Automated Web, backend/emulator, scanner, Android debug APK, and unsigned iOS build validations have passed on recorded commits. These results do not yet authorize production use, real-money transactions, or public launch.
 
-No 5,000-persona simulation, persona-load test, or other load/expensive test is authorized under the current owner instruction. Do not dispatch the manual simulation workflows or invoke the load script until a separate, later, explicit owner authorization is issued. Historical CI success and the presence of manual workflows do not grant that authorization.
-
-- Non-authoritative mirrored product snapshot: `lib/`, `functions/`, `firebase.json`, `.firebaserc`, and related platform files.
-- Lab-only harness and scenarios: `scripts/`, `test/`, and the dedicated manual simulation workflows.
-- Safe lab harness validation: `.github/workflows/validate-lab.yml` (static/syntax checks; it does not execute the load engine).
-- Manual 5,000-persona workflows: `.github/workflows/run-persona-simulation.yml` and `.github/workflows/mawda-5000-emulator-integration.yml` — **do not run under the current owner instruction**.
-- Canonical Flutter client, backend, Firebase configuration, and ordinary product CI remain in `productionhome2022-hash/mawda-platform`.
+- Flutter client: `lib/`
+- Firebase configuration: `firebase.json`, `.firebaserc`, `lib/firebase_options.dart`
+- Trusted backend: `functions/` (Firebase Cloud Functions, TypeScript)
+- Flutter/Firebase validation: `.github/workflows/validate.yml`
+- Native build validation: `.github/workflows/bootstrap-native-platforms.yml` (build-only; no deployment)
 
 ## Development principles
 
@@ -39,8 +37,8 @@ npm test
 - [Single source of truth, repository consolidation and GitHub-only validation policy](docs/MAWDDA_SINGLE_SOURCE_OF_TRUTH_AND_CONSOLIDATION_POLICY_2026.md)
 \n\n- [Canonical administrative terminology](docs/MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md)
 
-- [Comprehensive Mawdda Platform 2026 vision](docs/MAWADDA_COMPREHENSIVE_PRODUCT_VISION_2026.md)
-- [Mawdda Product Constitution — highest-level approved rules](docs/MAWADDA_PRODUCT_CONSTITUTION.md)
+- [Comprehensive X-MOOD PLATFORM 2026 vision](docs/MAWADDA_COMPREHENSIVE_PRODUCT_VISION_2026.md)
+- [X-MOOD PLATFORM Product Constitution — highest-level approved rules](docs/MAWADDA_PRODUCT_CONSTITUTION.md)
 - [Approved decisions and implementation traceability register](docs/MAWADDA_APPROVED_DECISIONS_AND_TRACEABILITY.md)
 - [Brand and product experience specification](docs/MAWADDA_BRAND_AND_PRODUCT_EXPERIENCE.md)
 - [Seven-phase execution plan](docs/SEVEN_PHASE_EXECUTION_PLAN.md)
@@ -50,12 +48,12 @@ npm test
 
 ## Product specification
 
-The approved Mawdda product constitution is maintained through the project decisions and implementation plan. Major areas include identity and profiles, authentication, messaging and rooms, stores, coin wallet and transfers, attendance and advertising rewards, moderation, owner administration, privacy, trust and safety, and platform security.
+The approved X-MOOD PLATFORM product constitution is maintained through the project decisions and implementation plan. Major areas include identity and profiles, authentication, messaging and rooms, stores, coin wallet and transfers, attendance and advertising rewards, moderation, owner administration, privacy, trust and safety, and platform security.
 
 
 ## Authentication and access-control foundation
 
-The current implementation includes Firebase email/password registration and sign-in, email verification, password-reset email, and an auth-state gate. A verified Firebase identity is not yet a completed Mawdda member profile; profile completion and server-created member records are a separate implementation stage.
+The current implementation includes Firebase email/password registration and sign-in, email verification, password-reset email, and an auth-state gate. A verified Firebase identity is not yet a completed X-MOOD PLATFORM member profile; profile completion and server-created member records are a separate implementation stage.
 
 Firestore client rules are deny-by-default except for a member reading their own profile and their own wallet ledger, and reading a transfer in which they are a participant. All client writes to balances, ledgers, transfers, settings, audit logs, and profile documents are denied. Trusted Cloud Functions use the Admin SDK for approved server-side writes.
 
@@ -104,7 +102,7 @@ The owner-only callable `setRegistrationPolicy` controls registration at `platfo
 
 ## Firebase Security Rules emulator tests
 
-The CI backend job runs Firestore and Storage authorization tests against the Firebase emulators using a demo project (`demo-mawda-rules`). The tests verify member-only profile and wallet-ledger reads, transfer-participant access, and denial of client writes and Storage access. These tests do not connect to or modify the production Firebase project. Run them locally from `functions/` with `npm install` followed by `npm run test:rules`; Java 21 is required by the emulator toolchain.
+The CI backend job runs Firestore and Storage authorization tests against the Firebase emulators using a demo project (`demo-X-MOOD PLATFORM-rules`). The tests verify member-only profile and wallet-ledger reads, transfer-participant access, and denial of client writes and Storage access. These tests do not connect to or modify the production Firebase project. Run them locally from `functions/` with `npm install` followed by `npm run test:rules`; Java 21 is required by the emulator toolchain.
 
 
 The backend unit suite also covers registration-policy validation boundaries and fail-closed behavior: only explicit booleans and integer minimum ages from 16 through 120 are accepted; the callable separately enforces the platform-owner claim before changing settings.
@@ -133,14 +131,8 @@ The approved Super Owner roadmap includes a Cloud Operations & Data Lifecycle Ce
 
 Every future destructive job must be owner/MFA-authorized, preview-first, scope-bound, reasoned, audited, resumable in bounded background batches, and protected by backup/restore verification and legal-hold exclusions. Generic cleanup must never remove wallet/financial ledgers, security/admin audit evidence, consent/privacy records, reports/appeals, or active advertising. Firebase infrastructure is not claimed to be restarted unless an actual supported operation confirms it.
 
-## Latest owner-approved operating model — 2026-11-27
+## Current authoritative operating model — 2026-11-27
 
-The default lab branch is `codex/mawda-full-platform-implementation`, aligned to the same-named Full Platform branch. The platform repository is the source of product code; this repository is reserved for synthetic simulation fixtures, orchestration, lab-only test scenarios and reports. The owner has explicitly authorized internal GitHub validation and large-scale simulation here. Every run must pin and report both repository SHAs and must use emulator-only services and synthetic data.
+The sole authorized branch for all platform development, repair, integration, testing, and pilot-readiness work is `codex/X-MOOD PLATFORM-full-platform-implementation`; do not create or use additional product feature branches or parallel implementations. All product domains must be integrated end-to-end in this canonical platform tree. `main` remains protected and is not a development target. This does not authorize merge, deployment, production mutation, paid-resource activation, or destructive cleanup. Super Owner is the single canonical owner identity with complete operational authority across all platform modules, enforced by trusted server authorization, auditable operations and the unified control console. The binding details are in [the latest governance lock](docs/governance/FULL_PLATFORM_FINAL_CONSTITUTION_LOCK.md). This README's older references to `main` and feature-branch development are historical and superseded where inconsistent with that lock.
 
-This repository must never deploy to or mutate Firebase, Google Cloud, Cloudflare, production data, billing or paid resources. Its old README statements about keeping `main` stable and developing on feature branches are historical and superseded by the latest single-branch governance lock. A lab-only 5,000-persona scenario has now been added for guest onboarding and session-status lifecycle against local Firebase Auth/Firestore Emulators. It is pinned to Full Platform SHA `1d2fd0d919ce9e09678b75345b817fb795f737f`. This is a limited first scenario, not full product coverage, and is not considered passed until its GitHub Actions run and report are inspected.
-
-## Current execution authorization — 2026-11-30
-
-This section supersedes the 2026-11-27 paragraph above that described large-scale simulation as authorized. **No 5,000-persona simulation, persona-load test, or other load/expensive test is authorized by the current owner instruction.** In particular, do not dispatch `.github/workflows/run-persona-simulation.yml` or `.github/workflows/mawda-5000-emulator-integration.yml`, and do not invoke `scripts/run-load-test.sh`, `test/persona-load.integration.test.js`, or any 5,000-persona fixture generation. Those workflows are manual-only; their presence is not permission to run them.
-
-Until a separate, later, explicit owner authorization is issued, the lab is limited to static code/documentation/CI review and safe non-load checks that do not invoke the simulation engine. Do not alter simulation settings, live resources, or run artifacts as part of this restriction. Keep all lab results separate from primary-platform validation results.
+The primary repository contains the Flutter platform, backend, security rules and ordinary internal CI. The separate [5,000-persona lab](https://github.com/productionhome2022-hash/X-MOOD PLATFORM-5000-simulation-lab) is used only for synthetic large-scale simulation and lab validation, pinned to the exact platform SHA. Neither repository CI nor the lab may deploy to production or mutate live Firebase, Google Cloud, Cloudflare, billing or paid resources.

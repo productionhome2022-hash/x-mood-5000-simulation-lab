@@ -24,6 +24,9 @@ on:
       - "storage.rules"
       - "firestore.indexes.json"
       - ".github/workflows/**"
+      - "docs/**"
+      - "README.md"
+      - "CHANGELOG.md"
   push:
     branches:
       - codex/mawda-full-platform-implementation
@@ -45,6 +48,9 @@ on:
       - "storage.rules"
       - "firestore.indexes.json"
       - ".github/workflows/**"
+      - "docs/**"
+      - "README.md"
+      - "CHANGELOG.md"
   workflow_dispatch:
 
 concurrency:
@@ -81,21 +87,33 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Run media callable authorization and audit integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
         run: npm run test:media-integration
+      - name: Run mode-aware chat retention and temporary full-deletion integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
+        run: npm run test:retention-integration
+      - name: Run direct and room message deletion authorization integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
+        run: npm run test:message-deletion-integration
       - name: Run coin package gifting integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
         run: npm run test:coin-package-gifts-integration
       - name: Run featured advertising financial integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
         run: npm run test:featured-ad-finance-integration
       - name: Run featured-ad owner policy authorization, versioning and audit integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
         run: npm run test:featured-ad-reward-policy-integration
       - name: Run engagement and timed-ad reward integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
         run: npm run test:engagement-rewards-integration
       - name: Run biometric evidence, Super Owner authorization, reward and concurrency integration tests
+        if: ${{ always() && steps.install_functions.outcome == 'success' }}
         run: npm run test:biometric-integration
 
   flutter:
     name: Flutter analysis, tests and web build
-    needs: server-focused-integration
+    needs: functions
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -154,7 +172,11 @@ jobs:
         if: ${{ always() && steps.install_flutter_dependencies.outcome == 'success' }}
         env:
           MAWDA_FCM_VAPID_KEY: ${{ vars.MAWDA_NONPROD_FCM_VAPID_KEY }}
-        run: flutter build web --release --dart-define=MAWDA_FCM_VAPID_KEY="$MAWDA_FCM_VAPID_KEY"
+          MAWDA_APP_CHECK_WEB_SITE_KEY: ${{ vars.MAWDA_NONPROD_APP_CHECK_WEB_SITE_KEY }}
+        run: |
+          flutter build web --release \
+            --dart-define=MAWDA_FCM_VAPID_KEY="$MAWDA_FCM_VAPID_KEY" \
+            --dart-define=MAWDDA_APP_CHECK_WEB_SITE_KEY="$MAWDA_APP_CHECK_WEB_SITE_KEY"
       - name: Upload validated web build artifact
         if: ${{ always() && steps.build_web.outcome == 'success' }}
         uses: actions/upload-artifact@v7.0.2
@@ -169,7 +191,12 @@ jobs:
         if: ${{ always() && steps.install_flutter_dependencies.outcome == 'success' && steps.build_web.outcome == 'success' }}
         env:
           MAWDA_FCM_VAPID_KEY: ${{ vars.MAWDA_PRODUCTION_FCM_VAPID_KEY }}
-        run: flutter build web --release --dart-define=MAWDDA_FIREBASE_ENV=production --dart-define=MAWDA_FCM_VAPID_KEY="$MAWDA_FCM_VAPID_KEY"
+          MAWDA_APP_CHECK_WEB_SITE_KEY: ${{ vars.MAWDA_PRODUCTION_APP_CHECK_WEB_SITE_KEY }}
+        run: |
+          flutter build web --release \
+            --dart-define=MAWDDA_FIREBASE_ENV=production \
+            --dart-define=MAWDA_FCM_VAPID_KEY="$MAWDA_FCM_VAPID_KEY" \
+            --dart-define=MAWDDA_APP_CHECK_WEB_SITE_KEY="$MAWDA_APP_CHECK_WEB_SITE_KEY"
       - name: Upload production-configured web release candidate
         if: ${{ always() && steps.build_production_web.outcome == 'success' }}
         uses: actions/upload-artifact@v7.0.2
@@ -188,6 +215,17 @@ jobs:
         working-directory: functions
     steps:
       - uses: actions/checkout@v5
+      - name: Reject tracked generated build and Firebase CLI cache output
+        shell: bash
+        run: |
+          set -euo pipefail
+          tracked_generated="$(git ls-files -- .firebase build)"
+          if [[ -n "$tracked_generated" ]]; then
+            echo "Generated build and Firebase cache files must not be committed:" >&2
+            printf '%s\\n' "$tracked_generated" >&2
+            exit 1
+          fi
+          echo "No generated build or Firebase cache files are tracked."
       - uses: actions/setup-node@v5
         with:
           node-version: "22.23.4"

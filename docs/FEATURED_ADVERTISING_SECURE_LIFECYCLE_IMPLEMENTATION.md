@@ -148,12 +148,17 @@ Reviewed against development-branch source at `b0f7c4af1ad739295e3778925c68134a0
 
 ### Validation evidence
 - Accumulated source/test head: `b0f7c4af1ad739295e3778925c68134a0c7977bb`.
-- GitHub Actions `Mawdda economy regression` run `45961078669`: **success**, including featured-ad reward policy regressions.
-- GitHub Actions `Validate Mawda` run `45961078701`: Functions compile/unit and server evidence/authorization/biometric integration jobs completed successfully; the separate Flutter job was still running at documentation time.
-- GitHub Actions `Mawdda Test Center` run `45961078680`: Flutter analysis/tests/web release build completed successfully; complete backend emulator journeys were still running at documentation time.
+- GitHub Actions `X-MOOD PLATFORM economy regression` run `45961078669`: **success**, including featured-ad reward policy regressions.
+- GitHub Actions `Validate X-MOOD PLATFORM` run `45961078701`: Functions compile/unit and server evidence/authorization/biometric integration jobs completed successfully; the separate Flutter job was still running at documentation time.
+- GitHub Actions `X-MOOD PLATFORM Test Center` run `45961078680`: Flutter analysis/tests/web release build completed successfully; complete backend emulator journeys were still running at documentation time.
 
 ### Remaining integration work
 - Connect a trusted playback/visibility evidence source with replay protection and immutable session evidence; do not promote client heartbeat to trusted evidence.
 - Complete the full member-facing featured/ordinary ad UI acceptance against their separate lifecycle contracts.
 - Verify concurrent session exclusion, withdrawal during playback, daily/rolling caps, budget exhaustion, exactly-once reward settlement and owner policy-version changes across the complete emulator journey.
 - No production reward, campaign billing, live Firebase mutation, deployment or paid infrastructure was enabled.
+
+
+## Owner reward-policy callable contract correction — 2026-11-30
+
+The owner console previously omitted `maxRewardsPerCampaignRolling24h` and `sameCampaignWindowMs` from the `setOwnerFeaturedAdRewardPolicy` request, although the backend validator requires both fields. Consequently, the reward-policy save path failed closed even when the visible fields were valid. The console now loads, exposes, validates and submits both values, and the client-callable contract suite asserts that all eight backend policy fields are present. The existing server defaults and the fixed ten-rewarded-views-per-member/per-campaign/UTC-day ceiling are unchanged. This correction changes development source only; it does not alter live Firebase settings or activate rewards.

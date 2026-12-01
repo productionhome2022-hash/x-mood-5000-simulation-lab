@@ -1,3 +1,5 @@
+import { enforceCallableGuard } from "./shared/p02SecurityGuards";
+import { requireAuthenticatedUid, requireOwnerOrAdmin, requirePositiveFiniteAmount, validateAudioInputPolicy, executeWithIdempotency } from "./shared/p02SecurityGuards";
 import { randomUUID, createHash } from "node:crypto";
 import { pipeline } from "node:stream/promises";
 import { getAppCheck } from "firebase-admin/app-check";
@@ -19,7 +21,7 @@ import { isGuestSessionActive } from "./guest-sessions";
 import { isMemberAccountInGoodStanding } from "./member-access";
 import { createDirectChatId } from "./direct-chat-id";
 import { resolveChatMediaDeliveryArtifact } from "./chat-media-policy";
-import { CHAT_MEDIA_RETENTION_MS } from "./chat-retention-policy";
+import { CHAT_MEDIA_RETENTION_MS, isChatRetentionMode, resolveChatRetentionMode } from "./chat-retention-policy";
 import { isStoreEntitlementActive } from "./store-purchase";
 import { reserveMediaQuota, releaseMediaQuota } from "./media-quota";
 import {
@@ -47,12 +49,17 @@ const mediaScannerApiToken = defineSecret("MAWDA_MEDIA_SCANNER_API_TOKEN");
 const mediaBucketName = defineString("MAWDA_MEDIA_BUCKET_NAME", { default: "" });
 const mediaScannerUrl = defineString("MAWDA_MEDIA_SCANNER_URL", { default: "" });
 const mediaScannerCallbackUrl = defineString("MAWDA_MEDIA_SCANNER_CALLBACK_URL", { default: "" });
-const mediaScannerProvider = defineString("MAWDA_MEDIA_SCANNER_PROVIDER", { default: "clamav-mawadda-gateway" });
+const mediaScannerProvider = defineString("MAWDA_MEDIA_SCANNER_PROVIDER", { default: "clamav-X-MOOD PLATFORM-gateway" });
 
 /**
  * Permanently removes one message-linked chat media asset and every exact-name
  * Storage generation/known derivative. The tombstone is content-free and
  * retryable; active legal holds always block this path.
+ */
+/**
+ * Immediately tombstones access to one message-linked media asset and queues
+ * physical generation deletion for the first scheduled retention-worker cycle.
+ * The worker is the only path that performs Storage destruction.
  */
 export async function deleteMediaAssetForMessage(
   mediaId: string,
@@ -63,161 +70,42 @@ export async function deleteMediaAssetForMessage(
     throw new HttpsError("invalid-argument", "معرف الوسيط أو مالكه غير صالح.");
   }
   const assetRef = mediaDb().collection("mediaAssets").doc(mediaId);
-  let assetData: Record<string, unknown> = {};
-  const shouldDelete = await mediaDb().runTransaction(async (transaction) => {
+  await mediaDb().runTransaction(async (transaction) => {
     const snapshot = await transaction.get(assetRef);
-    if (!snapshot.exists) throw new HttpsError("failed-precondition", "سجل الوسيط غير موجود؛ لا يمكن إثبات اكتمال الحذف.");
+    if (!snapshot.exists) {
+      throw new HttpsError("failed-precondition", "سجل الوسيط غير موجود؛ لا يمكن إثبات اكتمال الحذف.");
+    }
     const data = snapshot.data() ?? {};
-    assetData = data;
     if (data.ownerUid !== expectedOwnerUid || data.mediaPurpose !== expectedPurpose) {
       throw new HttpsError("permission-denied", "لا يطابق مالك الوسيط أو غرضه الرسالة.");
     }
     if (data.legalHoldStatus === "active") {
       throw new HttpsError("failed-precondition", "الوسيط خاضع لحجز قانوني نشط.");
     }
-    // Even a retention tombstone may have a late derivative or a replayed
-    // signed upload. Reconstruct canonical exact object names and sweep them
-    // again rather than treating the tombstone as proof that Storage is empty.
-    const expectedObjectPath = `quarantine/${expectedOwnerUid}/${mediaId}`;
-    const expectedDerivativePaths: Record<string, string> = {
-      safePreviewPath: `processed/${expectedOwnerUid}/${mediaId}/preview.webp`,
-      safeAnimationPath: `processed/${expectedOwnerUid}/${mediaId}/animation.gif`,
-      safeAudioPath: `processed/${expectedOwnerUid}/${mediaId}/audio.mp3`,
-      safeVideoPath: `processed/${expectedOwnerUid}/${mediaId}/video.mp4`,
-      safeDocumentPath: `processed/${expectedOwnerUid}/${mediaId}/document.pdf`,
-    };
-    for (const [field, expectedPath] of Object.entries(expectedDerivativePaths)) {
-      if (typeof data[field] === "string" && data[field] !== expectedPath) {
-        throw new HttpsError("failed-precondition", "مسار نسخة مشتقة غير مطابق للمسار الآمن المتوقع.");
-      }
+    if (data.status === "manually_deleted" || data.status === "self_destructed") {
+      transaction.update(assetRef, {
+        retentionReconcileAt: Timestamp.now(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      return;
     }
-    const expectedPreviewPath = expectedDerivativePaths.safePreviewPath;
-    if (!["manually_deleted", "self_destructed"].includes(String(data.status)) &&
-        data.objectPath !== expectedObjectPath) {
-      throw new HttpsError("failed-precondition", "مسار تخزين الوسيط غير مطابق لمعرفه ومالكه.");
-    }
-    if (!["manually_deleted", "self_destructed"].includes(String(data.status)) &&
-        typeof data.safePreviewPath === "string" &&
-        data.safePreviewPath !== expectedPreviewPath) {
-      throw new HttpsError("failed-precondition", "مسار معاينة الوسيط غير مطابق للمسار الآمن المتوقع.");
-    }
-    if (data.status === "manually_deleted") return true;
     transaction.update(assetRef, {
       status: "manual_deletion_pending",
       retentionExpiresAt: Timestamp.now(),
       manualDeletionRequestedAt: FieldValue.serverTimestamp(),
+      deletionReason: "sender_delete_for_everyone",
       updatedAt: FieldValue.serverTimestamp(),
     });
-    return true;
   });
-  if (!shouldDelete) return;
-
-  const paths = new Set<string>();
-  if (typeof assetData.objectPath === "string") paths.add(assetData.objectPath);
-  for (const field of [
-    "safePreviewPath", "safeAnimationPath", "safeAudioPath",
-    "safeVideoPath", "safeDocumentPath",
-  ]) {
-    const candidate = assetData[field];
-    if (typeof candidate === "string") paths.add(candidate);
-  }
-  const deletedPaths = Array.isArray(assetData.deletedObjectPaths)
-    ? assetData.deletedObjectPaths
-    : [];
-  const expectedOriginalPath = `quarantine/${expectedOwnerUid}/${mediaId}`;
-  const expectedProcessedPrefix = `processed/${expectedOwnerUid}/${mediaId}/`;
-  for (const candidate of deletedPaths) {
-    if (typeof candidate !== "string" || candidate.startsWith("/") ||
-        candidate.split("/").includes("..") ||
-        (candidate !== expectedOriginalPath && !candidate.startsWith(expectedProcessedPrefix))) {
-      throw new HttpsError("failed-precondition", "توجد مسارات محذوفة خارج نطاق هذا الملف؛ أوقفنا الحذف.");
-    }
-    paths.add(candidate);
-  }
-  paths.add(`quarantine/${expectedOwnerUid}/${mediaId}`);
-  for (const filename of [
-    "preview.webp", "animation.gif", "audio.mp3", "video.mp4", "document.pdf",
-  ]) {
-    paths.add(`processed/${expectedOwnerUid}/${mediaId}/${filename}`);
-  }
-  const derivedPaths = Array.isArray(assetData.derivedObjectPaths)
-    ? assetData.derivedObjectPaths
-    : [];
-  for (const candidate of derivedPaths) {
-    if (typeof candidate !== "string" ||
-        !candidate.startsWith(`processed/${expectedOwnerUid}/${mediaId}/`) ||
-        candidate.startsWith("/") || candidate.split("/").includes("..")) {
-      throw new HttpsError("failed-precondition", "توجد نسخة مشتقة بمسار غير موثوق؛ أوقفنا الحذف.");
-    }
-    paths.add(candidate);
-  }
-
-  try {
-    for (const objectPath of paths) {
-      if (objectPath.startsWith("/") || objectPath.split("/").includes("..")) {
-        throw new Error("UNSAFE_MEDIA_OBJECT_PATH");
-      }
-      const [listed] = await mediaBucket().getFiles({
-        prefix: objectPath, versions: true, autoPaginate: true,
-      });
-      const exact = listed.filter((file) => file.name === objectPath);
-      for (const version of exact) {
-        const [metadata] = await version.getMetadata();
-        const generation = Number(metadata.generation);
-        if (!Number.isSafeInteger(generation) || generation <= 0) {
-          throw new Error("INVALID_STORAGE_GENERATION");
-        }
-        await version.delete({ ignoreNotFound: true, ifGenerationMatch: generation });
-      }
-    }
-
-    await mediaDb().runTransaction(async (transaction) => {
-      const latest = await transaction.get(assetRef);
-      if (!latest.exists) throw new Error("MEDIA_ASSET_DISAPPEARED_DURING_DELETE");
-      if (latest.data()?.legalHoldStatus === "active") {
-        throw new HttpsError("failed-precondition", "تم تسجيل حجز قانوني أثناء الحذف؛ يلزم تدخل المالك.");
-      }
-      const tombstone: Record<string, unknown> = {};
-      for (const key of Object.keys(latest.data() ?? {})) {
-        if (!["mediaId", "ownerUid", "uploaderType", "mediaPurpose", "createdAt", "retentionExpiresAt", "deletedObjectPaths"].includes(key)) {
-          tombstone[key] = FieldValue.delete();
-        }
-      }
-      // Retain only exact object-name tombstones so an unexpired signed PUT
-      // replay cannot recreate content after manual deletion.
-      tombstone.deletedObjectPaths = [...paths];
-      tombstone.status = "manually_deleted";
-      tombstone.retentionPolicyStatus = "manual_delete_for_everyone_completed";
-      tombstone.manualDeletedAt = FieldValue.serverTimestamp();
-      tombstone.retentionReconcileAt = Timestamp.fromMillis(Date.now() + 5 * 60 * 1000);
-      tombstone.updatedAt = FieldValue.serverTimestamp();
-      const auditRef = mediaDb().collection("mediaAccessAudit").doc();
-      transaction.set(assetRef, tombstone, { merge: true });
-      transaction.create(auditRef, {
-        actorUid: "system-message-deletion",
-        mediaId,
-        action: "chat_media_manual_delete_for_everyone",
-        purpose: expectedPurpose,
-        outcome: "success",
-        deletedObjectPathCount: paths.size,
-        createdAt: FieldValue.serverTimestamp(),
-        expiresAt: Timestamp.fromMillis(Date.now() + 90 * 24 * 60 * 60 * 1000),
-      });
-    });
-    await mediaDb().collection("mediaScanJobs").doc(mediaId).delete();
-  } catch (error) {
-    await mediaDb().collection("mediaAccessAudit").add({
-      actorUid: "system-message-deletion",
-      mediaId,
-      action: "chat_media_manual_delete_for_everyone",
-      purpose: expectedPurpose,
-      outcome: "retry_required",
-      failureCode: error instanceof Error ? error.name : "unknown",
-      createdAt: FieldValue.serverTimestamp(),
-      expiresAt: Timestamp.fromMillis(Date.now() + 90 * 24 * 60 * 60 * 1000),
-    }).catch(() => undefined);
-    throw error;
-  }
+  await mediaDb().collection("mediaAccessAudit").add({
+    actorUid: "system-message-deletion",
+    mediaId,
+    action: "chat_media_delete_for_everyone_queued",
+    purpose: expectedPurpose,
+    outcome: "access_tombstoned_physical_delete_queued",
+    createdAt: FieldValue.serverTimestamp(),
+    expiresAt: Timestamp.fromMillis(Date.now() + 90 * 24 * 60 * 60 * 1000),
+  });
 }
 
 
@@ -312,7 +200,7 @@ export function createMediaScanVerdictHandler(
   const secret = getSecret();
   const provider = getProvider();
   if (!rawBody || rawBody.length > 16 * 1024 || !secret || !provider ||
-      !verifyScannerWebhook(rawBody, request.get("x-mawadda-scanner-signature"), secret)) {
+      !verifyScannerWebhook(rawBody, request.get("x-X-MOOD PLATFORM-scanner-signature"), secret)) {
     response.status(401).send("Unauthorized scanner callback");
     return;
   }
@@ -717,7 +605,7 @@ export const dispatchMediaSecurityScan = onDocumentCreated(
       method: "POST",
       headers: {
         authorization: `Bearer ${identityToken}`,
-        "x-mawadda-scanner-token": apiToken,
+        "x-X-MOOD PLATFORM-scanner-token": apiToken,
         "content-type": "application/json",
         "idempotency-key": `${job.mediaId}:${job.objectGeneration}`,
       },
@@ -833,7 +721,7 @@ export const getMemberProfileMediaUrl = onCall(async (request) => {
     action: "read",
     expires: expiresAt,
     responseType: "image/webp",
-    responseDisposition: "inline; filename=mawadda-profile.webp",
+    responseDisposition: "inline; filename=X-MOOD PLATFORM-profile.webp",
   });
   await auditMediaAccess({
     actorUid: viewerUid,
@@ -918,7 +806,7 @@ export const listMemberProfileGallery = onCall(async (request) => {
       action: "read",
       expires: mediaSignedUrlExpiresAt("owner-inspection"),
       responseType: "image/webp",
-      responseDisposition: "inline; filename=mawadda-gallery.webp",
+      responseDisposition: "inline; filename=X-MOOD PLATFORM-gallery.webp",
     });
     await auditMediaAccess({
       actorUid: viewerUid,
@@ -988,7 +876,7 @@ export const getMemberStoryMediaUrl = onCall(async (request) => {
     action: "read",
     expires: mediaSignedUrlExpiresAt("owner-inspection"),
     responseType: "image/webp",
-    responseDisposition: "inline; filename=mawadda-story.webp",
+    responseDisposition: "inline; filename=X-MOOD PLATFORM-story.webp",
   });
   await auditMediaAccess({
     actorUid: viewerUid,
@@ -1015,6 +903,7 @@ export const sendChatImageAttachment = onCall(async (request) => {
   const mediaId = typeof data.mediaId === "string" ? data.mediaId.trim() : "";
   const clientMessageId = typeof data.clientMessageId === "string" ? data.clientMessageId.trim() : "";
   const caption = typeof data.caption === "string" ? data.caption.trim() : "";
+  const requestedRetentionMode = data.retentionMode;
   if ((scope !== "direct" && scope !== "room") ||
       !/^[0-9a-f-]{36}$/i.test(mediaId) ||
       !/^[A-Za-z0-9_-]{8,80}$/.test(clientMessageId) || caption.length > 1000) {
@@ -1085,32 +974,61 @@ export const sendChatImageAttachment = onCall(async (request) => {
         throw new HttpsError("failed-precondition", "المرفق سبق ربطه أو لم يعد معتمداً.");
       }
       if (message.exists) throw new HttpsError("already-exists", "معرف الرسالة مستخدم.");
+      const chatData = chat.data() ?? {};
+      if (["deletion_pending", "legal_hold_blocked"].includes(String(chatData.retentionDeletionStatus)) ||
+          (chatData.retentionMode === "temporary" && chatData.temporaryRetentionExpiresAt instanceof Timestamp &&
+           chatData.temporaryRetentionExpiresAt.toMillis() <= Date.now())) {
+        throw new HttpsError("failed-precondition", "انتهت مدة المحادثة المؤقتة ولا يمكن إرسال مرفقات جديدة.");
+      }
+      const hasPriorMessage = typeof chatData.lastMessageId === "string";
+      let retentionMode;
+      try {
+        if (!chatData.retentionMode && !hasPriorMessage && !isChatRetentionMode(requestedRetentionMode)) {
+          throw new Error("FIRST_MESSAGE_RETENTION_MODE_REQUIRED");
+        }
+        retentionMode = resolveChatRetentionMode(chatData.retentionMode, requestedRetentionMode);
+      } catch {
+        throw new HttpsError("invalid-argument", "يجب على مرسل أول رسالة اختيار وضع الاحتفاظ للمحادثة.");
+      }
+      const sentAt = Timestamp.now();
+      const firstMessageAt = chatData.temporaryRetentionStartedAt instanceof Timestamp
+        ? chatData.temporaryRetentionStartedAt
+        : sentAt;
       tx.set(chatRef, {
         participantUids: [senderUid, recipientUid].sort(),
-        createdAt: chat.exists ? chat.data()?.createdAt ?? now : now,
-        lastMessageAt: now, lastMessageSenderUid: senderUid,
+        createdAt: chat.exists ? chatData.createdAt ?? sentAt : sentAt,
+        retentionMode,
+        ...( !hasPriorMessage ? { firstMessageId: messageId } : {}),
+        ...(retentionMode === "temporary" && !hasPriorMessage ? {
+          temporaryRetentionStartedAt: firstMessageAt,
+          temporaryRetentionClockVersion: 1,
+          temporaryRetentionExpiresAt: Timestamp.fromMillis(firstMessageAt.toMillis() + 4 * 60 * 60 * 1000),
+        } : {}),
+        lastMessageAt: sentAt,
+        lastMessageId: messageId,
+        lastMessageSenderUid: senderUid,
         lastMessagePreview: caption || (artifact.category === "image" ? "صورة" : artifact.category === "gif" ? "صورة متحركة" : artifact.category === "audio" ? "رسالة صوتية" : artifact.category === "video" ? "فيديو" : "مستند من المالك"),
       }, { merge: true });
       tx.create(messageRef, {
         messageId, chatId, senderUid, recipientUid, text: caption,
         type: "attachment", mediaId, mediaCategory: artifact.category,
-        contentType: artifact.contentType, attachmentStatus: "ready", createdAt: now,
+        contentType: artifact.contentType, attachmentStatus: "ready", createdAt: sentAt,
       });
       tx.create(notificationRef, {
         notificationId: messageId, type: "direct_message", senderUid, chatId, messageId,
-        title: artifact.category === "document" ? "مستند من إدارة مودة" : "مرفق جديد", body: "لديك مرفق جديد في محادثة مودة.",
-        isRead: false, createdAt: now,
+        title: artifact.category === "document" ? "مستند من إدارة X-MOOD PLATFORM" : "مرفق جديد", body: "لديك مرفق جديد في محادثة X-MOOD PLATFORM.",
+        isRead: false, createdAt: sentAt,
       });
       tx.update(assetRef, {
         linkedMessageId: messageId, linkedConversationId: chatId,
         linkedScope: "direct", linkedRecipientUid: recipientUid,
-        mediaSentAt: now, retentionExpiresAt: mediaSentExpiry,
+        mediaSentAt: sentAt, retentionExpiresAt: Timestamp.fromMillis(sentAt.toMillis() + CHAT_MEDIA_RETENTION_MS),
         retentionPolicyStatus: "four_hour_self_destruct",
         deliveryState: "ready", linkedAt: now, updatedAt: now,
       });
       tx.create(mediaDb().collection("mediaAccessAudit").doc(), {
         actorUid: senderUid, mediaId, action: "chat_media_message_linked",
-        outcome: "success", scope: "direct", messageId, createdAt: now,
+        outcome: "success", scope: "direct", messageId, createdAt: sentAt,
       });
       return { chatId, messageId, replayed: false };
     });
@@ -1187,7 +1105,7 @@ async function issueChatMediaDeliveryUrl(
     if (!entitlements.some((snapshot) =>
       snapshot.exists && isStoreEntitlementActive(snapshot.data()),
     )) {
-      throw new HttpsError("failed-precondition", "استحقاق Mawdda Media Saver غير نشط.");
+      throw new HttpsError("failed-precondition", "استحقاق X-MOOD PLATFORM Media Saver غير نشط.");
     }
   }
   const scope = data.scope;
@@ -1208,7 +1126,13 @@ async function issueChatMediaDeliveryUrl(
     const [chat, msg] = await Promise.all([
       chatRef.get(), chatRef.collection("messages").doc(messageId).get(),
     ]);
-    const participants = chat.data()?.participantUids;
+    const chatData = chat.data() ?? {};
+    if (["deletion_pending", "legal_hold_blocked"].includes(String(chatData.retentionDeletionStatus)) ||
+        (chatData.retentionMode === "temporary" && chatData.temporaryRetentionExpiresAt instanceof Timestamp &&
+         chatData.temporaryRetentionExpiresAt.toMillis() <= Date.now())) {
+      throw new HttpsError("not-found", "انتهت مدة المحادثة المؤقتة.");
+    }
+    const participants = chatData.participantUids;
     if (!chat.exists || !Array.isArray(participants) || participants.length !== 2 ||
         !participants.includes(viewerUid) || participants.some((value) => typeof value !== "string") ||
         participants[0] === participants[1] || !msg.exists) {
@@ -1253,8 +1177,11 @@ async function issueChatMediaDeliveryUrl(
     message = msg.data();
   }
   const deletedForUids = Array.isArray(message?.deletedForUids) ? message.deletedForUids : [];
-  if (deletedForUids.includes(viewerUid)) {
-    throw new HttpsError("permission-denied", "حذفت هذا المرفق من محادثتك ولم يعد متاحاً لحسابك.");
+  const mediaDeletedForUids = Array.isArray(message?.mediaDeletedForUids)
+    ? message.mediaDeletedForUids : [];
+  if (deletedForUids.includes(viewerUid) || mediaDeletedForUids.includes(viewerUid) ||
+      message?.mediaDeletionPending === true) {
+    throw new HttpsError("permission-denied", "هذا الوسيط محذوف أو محجوب عن حسابك.");
   }
   if (!message || message.mediaId !== mediaId || message.attachmentStatus !== "ready" ||
       message.isDeleted === true || message.deletionPending === true) {
@@ -1290,7 +1217,7 @@ async function issueChatMediaDeliveryUrl(
     asset as never, asset.uploaderRole === "platform_owner",
   );
   if (mediaSaver && !["image", "gif", "video", "audio"].includes(String(artifact?.category))) {
-    throw new HttpsError("failed-precondition", "Mawdda Media Saver لا يدعم هذا النوع من الملفات.");
+    throw new HttpsError("failed-precondition", "X-MOOD PLATFORM Media Saver لا يدعم هذا النوع من الملفات.");
   }
   if (mediaUploaderTypeFromToken(authToken) === "guest" &&
       (scope !== "room" || artifact?.category !== "audio")) {
@@ -1299,10 +1226,15 @@ async function issueChatMediaDeliveryUrl(
   const maxBytes = artifact?.category === "video" ? 15 * 1024 * 1024 :
     artifact?.category === "audio" ? 5 * 1024 * 1024 :
       artifact?.category === "document" ? 20 * 1024 * 1024 : 3 * 1024 * 1024;
+  const mediaExpiryAt = asset.retentionExpiresAt instanceof Timestamp
+    ? asset.retentionExpiresAt
+    : asset.mediaSentAt instanceof Timestamp
+      ? Timestamp.fromMillis(asset.mediaSentAt.toMillis() + CHAT_MEDIA_RETENTION_MS)
+      : null;
   if (!artifact || asset.status !== "security_approved" ||
       asset.deliveryState !== "ready" || asset.linkedMessageId !== messageId ||
       asset.linkedScope !== scope || asset.linkedConversationId !== conversationId ||
-      !(asset.retentionExpiresAt instanceof Timestamp) || asset.retentionExpiresAt.toMillis() <= Date.now() ||
+      !(mediaExpiryAt instanceof Timestamp) || mediaExpiryAt.toMillis() <= Date.now() ||
       asset.legalHoldStatus === "released") {
     throw new HttpsError("failed-precondition", "انتهت صلاحية المرفق أو لم يجتز المعالجة الآمنة.");
   }
@@ -1320,9 +1252,9 @@ async function issueChatMediaDeliveryUrl(
       customMetadata?.processing !== String(asset.processingPipelineVersion)) {
     throw new HttpsError("failed-precondition", "تعذر التحقق من النسخة الآمنة للمرفق.");
   }
-  const expiresAt = Date.now() + 2 * 60 * 1000;
+  const expiresAt = Math.min(Date.now() + 2 * 60 * 1000, mediaExpiryAt.toMillis());
   const disposition = artifact.category === "document"
-    ? "attachment; filename=mawadda-document.pdf" : "inline";
+    ? "attachment; filename=X-MOOD PLATFORM-document.pdf" : "inline";
   const [url] = await file.getSignedUrl({
     version: "v4", action: "read", expires: expiresAt,
     responseType: artifact.contentType, responseDisposition: disposition,
@@ -1746,7 +1678,7 @@ export const getTimedAdCreativeUrl = onCall(async (request) => {
 });
 
 /** Lists bounded metadata only; file bytes and download URLs are never returned here. */
-export const listOwnerMediaAssets = onCall(async (request) => {
+export const listOwnerMediaAssets = onCall(async (request) => { enforceCallableGuard(request?.auth, request?.data);
   const actorUid = await requireSoleOwnerForMediaReview(request, "owner_media_asset_list_attempt");
   const requestedLimit = request.data?.limit;
   const limit = Number.isSafeInteger(requestedLimit)
@@ -1847,7 +1779,7 @@ export const listOwnerMediaAssets = onCall(async (request) => {
  * every request; no storage bearer URL is returned or placed in browser history.
  */
 /** Returns only a verified, re-encoded WebP derivative to the sole owner; never returns a Storage URL. */
-export const getOwnerMediaSafePreview = onCall(async (request) => {
+export const getOwnerMediaSafePreview = onCall(async (request) => { enforceCallableGuard(request?.auth, request?.data);
   const actorUid = await requireSoleOwnerForMediaReview(request, "owner_media_safe_preview_attempt");
   const mediaId = typeof request.data?.mediaId === "string" ? request.data.mediaId : "";
   if (!/^[0-9a-f-]{36}$/i.test(mediaId)) {
@@ -2152,7 +2084,7 @@ export const ownerMediaInspectionStream = onRequest(
       response.status(200);
       response.set({
         "Content-Type": "application/octet-stream",
-        "Content-Disposition": "attachment; filename=\"mawadda-owner-inspection.bin\"",
+        "Content-Disposition": "attachment; filename=\"X-MOOD PLATFORM-owner-inspection.bin\"",
         "Content-Length": String(metadata.size),
         "Cache-Control": "private, no-store, max-age=0",
         "Pragma": "no-cache",
@@ -2261,7 +2193,7 @@ export const ownerMediaPreview = onRequest(
       });
       response.status(200).set({
         "Content-Type": "image/webp",
-        "Content-Disposition": "inline; filename=\"mawadda-preview.webp\"",
+        "Content-Disposition": "inline; filename=\"X-MOOD PLATFORM-preview.webp\"",
         "Cache-Control": "private, no-store, max-age=0",
         "Pragma": "no-cache",
         "X-Content-Type-Options": "nosniff",
@@ -2285,7 +2217,7 @@ export const ownerMediaPreview = onRequest(
 export const sendChatMediaAttachment = sendChatImageAttachment;
 export const getChatMediaAttachmentUrl = getChatImageAttachmentUrl;
 
-export const saveStickerPack = onCall(async (request) => {
+export const saveStickerPack = onCall(async (request) => { enforceCallableGuard(request?.auth, request?.data);
   const actorUid = await requireSoleOwnerForMediaReview(request, "owner_sticker_pack_save_attempt");
   const data = request.data ?? {};
   const allowedRoot = new Set(["packId", "title", "description", "sortOrder", "status", "stickers"]);
@@ -2489,7 +2421,8 @@ export const sendStickerMessage = onCall(async (request) => {
         throw new HttpsError("permission-denied", "لا تسمح حالة العضوية أو الخصوصية بإرسال الملصق.");
       }
       if (!currentSticker || currentSticker.assetId !== sticker.assetId || !freshAsset.exists ||
-          asset.status !== "security_approved" || !(asset.retentionExpiresAt instanceof Timestamp) ||
+          asset.status !== "security_approved" || asset.mediaPurpose !== "sticker" ||
+          asset.scannerVerdict !== "clean" || !(asset.retentionExpiresAt instanceof Timestamp) ||
           asset.retentionExpiresAt.toMillis() <= Date.now()) {
         throw new HttpsError("failed-precondition", "انتهت صلاحية الملصق أو لم يعد منشوراً.");
       }
@@ -2499,17 +2432,45 @@ export const sendStickerMessage = onCall(async (request) => {
         }
         throw new HttpsError("already-exists", "معرف الرسالة مستخدم.");
       }
+      const chatData = chat.data() ?? {};
+      if (["deletion_pending", "legal_hold_blocked"].includes(String(chatData.retentionDeletionStatus)) ||
+          (chatData.retentionMode === "temporary" &&
+           (!(chatData.temporaryRetentionExpiresAt instanceof Timestamp) ||
+            chatData.temporaryRetentionExpiresAt.toMillis() <= Date.now()))) {
+        throw new HttpsError("failed-precondition", "انتهت مدة المحادثة المؤقتة ولا يمكن إرسال ملصق جديد.");
+      }
+      const hasPriorMessage = typeof chatData.lastMessageId === "string";
+      let retentionMode;
+      try {
+        if (!chatData.retentionMode && !hasPriorMessage && !isChatRetentionMode(input.retentionMode)) {
+          throw new Error("FIRST_MESSAGE_RETENTION_MODE_REQUIRED");
+        }
+        retentionMode = resolveChatRetentionMode(chatData.retentionMode, input.retentionMode);
+      } catch {
+        throw new HttpsError("invalid-argument", "يجب على مرسل أول رسالة اختيار وضع الاحتفاظ للمحادثة.");
+      }
+      const sentAt = Timestamp.now();
+      const firstMessageAt = chatData.temporaryRetentionStartedAt instanceof Timestamp
+        ? chatData.temporaryRetentionStartedAt : sentAt;
       tx.set(chatRef, {
         participantUids: [senderUid, recipientUid].sort(),
-        createdAt: chat.exists ? chat.data()?.createdAt ?? now : now,
-        lastMessageAt: now, lastMessageSenderUid: senderUid, lastMessagePreview: "ملصق",
+        createdAt: chat.exists ? chatData.createdAt ?? sentAt : sentAt,
+        retentionMode,
+        ...(!hasPriorMessage ? { firstMessageId: messageId } : {}),
+        ...(retentionMode === "temporary" && !hasPriorMessage ? {
+          temporaryRetentionStartedAt: firstMessageAt,
+          temporaryRetentionClockVersion: 1,
+          temporaryRetentionExpiresAt: Timestamp.fromMillis(firstMessageAt.toMillis() + 4 * 60 * 60 * 1000),
+        } : {}),
+        lastMessageAt: sentAt, lastMessageId: messageId,
+        lastMessageSenderUid: senderUid, lastMessagePreview: "ملصق",
       }, { merge: true });
       tx.create(messageRef, { messageId, chatId, senderUid, recipientUid, type: "sticker",
         mediaId: sticker.assetId, stickerPackId: input.packId, stickerId: input.stickerId,
-        attachmentStatus: "ready", isDeleted: false, createdAt: now });
+        attachmentStatus: "ready", isDeleted: false, createdAt: sentAt });
       tx.create(notificationRef, {
         notificationId: messageId, type: "direct_message", senderUid, chatId, messageId,
-        title: "ملصق جديد", body: "لديك ملصق جديد في محادثة مودة.",
+        title: "ملصق جديد", body: "لديك ملصق جديد في محادثة X-MOOD PLATFORM.",
         isRead: false, createdAt: now,
       });
       tx.update(assetRef, { stickerLastSentAt: now, updatedAt: now });
@@ -2534,7 +2495,8 @@ export const sendStickerMessage = onCall(async (request) => {
       throw new HttpsError("permission-denied", "يجب أن تكون عضواً نشطاً وغير مكتوم في الغرفة لإرسال الملصق.");
     }
     if (!currentSticker || currentSticker.assetId !== sticker.assetId || !freshAsset.exists ||
-        asset.status !== "security_approved" || !(asset.retentionExpiresAt instanceof Timestamp) ||
+        asset.status !== "security_approved" || asset.mediaPurpose !== "sticker" ||
+        asset.scannerVerdict !== "clean" || !(asset.retentionExpiresAt instanceof Timestamp) ||
         asset.retentionExpiresAt.toMillis() <= Date.now()) {
       throw new HttpsError("failed-precondition", "انتهت صلاحية الملصق أو لم يعد منشوراً.");
     }
@@ -2551,4 +2513,10 @@ export const sendStickerMessage = onCall(async (request) => {
     return { roomId, messageId, replayed: false };
   });
 });
+
+
+function enforceP02CallableAuth(auth: { uid?: string | null; token?: Record<string, unknown> | null } | null | undefined): string {
+  return requireAuthenticatedUid(auth);
+}
+void enforceP02CallableAuth;
 

@@ -8,7 +8,7 @@ const rawStorageEmulatorHost = process.env.FIREBASE_STORAGE_EMULATOR_HOST ?? "12
 const storageEmulatorHost = rawStorageEmulatorHost.replace("https://", "").replace("http://", "");
 process.env.STORAGE_EMULATOR_HOST = `http://${storageEmulatorHost}`;
 const testScannerSecret = "scanner-callback-test-secret-".padEnd(48, "x");
-const testScannerProvider = "clamav-mawadda-gateway";
+const testScannerProvider = "clamav-X-MOOD PLATFORM-gateway";
 // defineString defaults are deployment configuration; explicitly seed the
 // emulator test process so the callback exercises the same provider identity.
 process.env.MAWDA_MEDIA_SCANNER_HMAC_SECRET = testScannerSecret;
@@ -42,7 +42,7 @@ const {
   createMediaScanVerdictHandler,
 } = require("../../lib/media");
 
-const { createMemberStory, listMemberStories, placeMediaLegalHold, getRoomMessages } = require("../../lib/index");
+const { createMemberStory, listMemberStories, placeMediaLegalHold, getRoomMessages, getDirectMessages, deleteDirectMessageForEveryone } = require("../../lib/index");
 const { initializeApp, getApps } = require("firebase-admin/app");
 const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
@@ -52,20 +52,21 @@ const { randomUUID, createHash, createHmac } = require("node:crypto");
 // Generate an ephemeral, test-only service account key; never use production credentials.
 const testKey = generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey
   .export({ type: "pkcs8", format: "pem" });
-const testCredentialsPath = path.join(os.tmpdir(), `mawda-media-test-${process.pid}.json`);
+const testCredentialsPath = path.join(os.tmpdir(), `X-MOOD PLATFORM-media-test-${process.pid}.json`);
 fs.writeFileSync(testCredentialsPath, JSON.stringify({
-  type: "service_account", project_id: "demo-mawda-media", private_key_id: "test-only",
+  type: "service_account", project_id: "demo-X-MOOD PLATFORM-media", private_key_id: "test-only",
   private_key: testKey,
-  client_email: "firebase-adminsdk@demo-mawda-media.iam.gserviceaccount.com",
+  client_email: "firebase-adminsdk@demo-X-MOOD PLATFORM-media.iam.gserviceaccount.com",
   client_id: "123456789012345678901", token_uri: "https://oauth2.googleapis.com/token",
 }), { mode: 0o600 });
 process.env.GOOGLE_APPLICATION_CREDENTIALS = testCredentialsPath;
 after(() => { try { fs.unlinkSync(testCredentialsPath); } catch {} });
 
 if (getApps().length === 0) {
-  initializeApp({ projectId: "demo-mawda-media", storageBucket: "demo-mawda-media.appspot.com" });
+  initializeApp({ projectId: "demo-X-MOOD PLATFORM-media", storageBucket: "demo-X-MOOD PLATFORM-media.appspot.com" });
 }
 const db = getFirestore();
+const { runChatMediaRetentionSweep } = require("../../lib/retention");
 
 function ownerRequest(uid, data = {}) {
   return {
@@ -463,7 +464,7 @@ test("owner receives only a hash-verified WebP derivative and never a Storage UR
       metadata: {
         mediaId,
         sourceGeneration,
-        scannerProvider: "clamav-mawadda-gateway",
+        scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
         processing: "sharp-decode-reencode-v1",
       },
     },
@@ -477,7 +478,7 @@ test("owner receives only a hash-verified WebP derivative and never a Storage UR
     objectPath,
     storageGeneration: sourceGeneration,
     status: "security_approved",
-    scannerProvider: "clamav-mawadda-gateway",
+    scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
     detectedContentType: "image/png",
     safePreviewPath: previewPath,
     safePreviewGeneration: String(previewMetadata.generation),
@@ -506,14 +507,14 @@ test("safe preview rejects stale generations and never falls back to original qu
       metadata: {
         mediaId,
         sourceGeneration: "10",
-        scannerProvider: "clamav-mawadda-gateway",
+        scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
       },
     },
   });
   await db.collection("mediaAssets").doc(mediaId).create({
     mediaId, ownerUid: "uploader", objectPath: `quarantine/uploader/${mediaId}`,
     storageGeneration: "10", status: "security_approved",
-    scannerProvider: "clamav-mawadda-gateway", detectedContentType: "image/png",
+    scannerProvider: "clamav-X-MOOD PLATFORM-gateway", detectedContentType: "image/png",
     safePreviewPath: previewPath, safePreviewGeneration: "1",
     safePreviewSha256: "a".repeat(64), safePreviewContentType: "image/webp",
   });
@@ -698,7 +699,7 @@ async function createReadyChatImage({ uid, purpose = "chat", mediaId = randomUUI
       contentType: "image/webp",
       metadata: {
         mediaId, sourceGeneration, sourceSha256,
-        scannerProvider: "clamav-mawadda-gateway",
+        scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
         processing: "sharp-decode-reencode-v1",
       },
     },
@@ -711,7 +712,7 @@ async function createReadyChatImage({ uid, purpose = "chat", mediaId = randomUUI
     status: "security_approved", processingStatus: "safe_raster_derivative_ready",
     processingPipelineVersion: "sharp-decode-reencode-v1",
     storageGeneration: sourceGeneration, scannerSha256: sourceSha256,
-    scannerProvider: "clamav-mawadda-gateway",
+    scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
     safePreviewPath: objectPath, safePreviewGeneration: String(stored.generation),
     safePreviewSha256, safePreviewContentType: "image/webp",
     safePreviewSizeBytes: bytes.length, retentionExpiresAt: Timestamp.fromMillis(Date.now() + 4 * 60 * 60 * 1000),
@@ -740,7 +741,7 @@ async function createReadyTypedChatMedia({ uid, category, purpose = "chat", medi
       contentType: spec.output,
       metadata: {
         mediaId, sourceGeneration, sourceSha256,
-        scannerProvider: "clamav-mawadda-gateway",
+        scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
         processing: spec.pipeline,
       },
     },
@@ -752,7 +753,7 @@ async function createReadyTypedChatMedia({ uid, category, purpose = "chat", medi
     detectedContentType: spec.source, status: "security_approved",
     processingStatus: spec.status, processingPipelineVersion: spec.pipeline,
     storageGeneration: sourceGeneration, scannerSha256: sourceSha256,
-    scannerProvider: "clamav-mawadda-gateway",
+    scannerProvider: "clamav-X-MOOD PLATFORM-gateway",
     [spec.path]: objectPath, [spec.generation]: String(stored.generation), [spec.hash]: digest,
     retentionExpiresAt: Timestamp.fromMillis(Date.now() + 4 * 60 * 60 * 1000),
     legalHoldStatus: "none", deliveryState: "pending",
@@ -780,7 +781,7 @@ for (const item of [
     const auth = item.owner ? ownerRequest(senderUid).auth :
       { uid: senderUid, token: { firebase: { sign_in_provider: "password" } } };
     const sent = await sendChatMediaAttachment.run({
-      data: { scope: "direct", recipientUid, mediaId, clientMessageId },
+      data: { scope: "direct", recipientUid, mediaId, clientMessageId, retentionMode: "normal" },
       auth,
     });
     const messageId = createHash("sha256").update(senderUid + ":" + clientMessageId).digest("hex");
@@ -810,7 +811,7 @@ test("Media Saver is receiver-usable, rechecks entitlement per save, and does no
   const mediaId = await createReadyChatImage({ uid: senderUid });
   const clientMessageId = `saver_${randomUUID().replace(/-/g, "")}`;
   const sent = await sendChatImageAttachment.run({
-    data: { scope: "direct", recipientUid, mediaId, clientMessageId },
+    data: { scope: "direct", recipientUid, mediaId, clientMessageId, retentionMode: "normal" },
     auth: { uid: senderUid, token: { firebase: { sign_in_provider: "password" } } },
   });
   const messageId = createHash("sha256").update(senderUid + ":" + clientMessageId).digest("hex");
@@ -872,7 +873,7 @@ test("safe image can be linked to a direct message and delivered only to its par
   const mediaId = await createReadyChatImage({ uid: senderUid });
   const clientMessageId = `img_${randomUUID().replace(/-/g, "")}`;
   const sent = await sendChatImageAttachment.run({
-    data: { scope: "direct", recipientUid, mediaId, clientMessageId, caption: "صورة اختبار" },
+    data: { scope: "direct", recipientUid, mediaId, clientMessageId, retentionMode: "normal", caption: "صورة اختبار" },
     auth: { uid: senderUid, token: { firebase: { sign_in_provider: "password" } } },
   });
   assert.equal(sent.replayed, false);
@@ -1040,9 +1041,9 @@ test("an image attachment cannot be linked twice or use a forged owner role", as
   const mediaId = await createReadyChatImage({ uid });
   const clientMessageId = `forge_${randomUUID().replace(/-/g, "")}`;
   const auth = { uid, token: { firebase: { sign_in_provider: "password" } } };
-  await sendChatImageAttachment.run({ data: { scope: "direct", recipientUid: peer, mediaId, clientMessageId }, auth });
+  await sendChatImageAttachment.run({ data: { scope: "direct", recipientUid: peer, mediaId, clientMessageId, retentionMode: "normal" }, auth });
   await assert.rejects(
-    () => sendChatImageAttachment.run({ data: { scope: "direct", recipientUid: peer, mediaId, clientMessageId: `again_${randomUUID().replace(/-/g, "")}` }, auth }),
+    () => sendChatImageAttachment.run({ data: { scope: "direct", recipientUid: peer, mediaId, clientMessageId: `again_${randomUUID().replace(/-/g, "")}`, retentionMode: "normal" }, auth }),
     (error) => error && error.code === "failed-precondition",
   );
   const pdfId = randomUUID();
@@ -1055,7 +1056,7 @@ test("an image attachment cannot be linked twice or use a forged owner role", as
     processingPipelineVersion: "pdf-sanitize-v1",
   });
   await assert.rejects(
-    () => sendChatImageAttachment.run({ data: { scope: "direct", recipientUid: peer, mediaId: pdfId, clientMessageId: `pdf_${randomUUID().replace(/-/g, "")}` }, auth }),
+    () => sendChatImageAttachment.run({ data: { scope: "direct", recipientUid: peer, mediaId: pdfId, clientMessageId: `pdf_${randomUUID().replace(/-/g, "")}`, retentionMode: "normal" }, auth }),
     (error) => error && error.code === "failed-precondition",
   );
 });
@@ -1068,7 +1069,7 @@ test("expired chat media retention blocks issuing a fresh signed delivery URL", 
   const mediaId = await createReadyChatImage({ uid: senderUid });
   const clientMessageId = `expired_${randomUUID().replace(/-/g, "")}`;
   const sent = await sendChatImageAttachment.run({
-    data: { scope: "direct", recipientUid, mediaId, clientMessageId },
+    data: { scope: "direct", recipientUid, mediaId, clientMessageId, retentionMode: "normal", caption: "تعليق نصي محمي" },
     auth: { uid: senderUid, token: { firebase: { sign_in_provider: "password" } } },
   });
   const messageId = createHash("sha256").update(senderUid + ":" + clientMessageId).digest("hex");
@@ -1080,6 +1081,15 @@ test("expired chat media retention blocks issuing a fresh signed delivery URL", 
       data: { scope: "direct", chatId: sent.chatId, messageId, mediaId },
       auth: { uid: recipientUid, token: { firebase: { sign_in_provider: "password" } } },
     }),
+    (error) => error && error.code === "failed-precondition",
+  );
+  const senderAuth = { uid: senderUid, token: { firebase: { sign_in_provider: "password" } } };
+  const visibleMessages = await getDirectMessages.run({ data: { chatId: sent.chatId }, auth: senderAuth });
+  assert.equal(visibleMessages.messages.some((message) => message.messageId === messageId), true);
+  assert.equal(visibleMessages.messages.find((message) => message.messageId === messageId).type, "text");
+  assert.equal(visibleMessages.messages.find((message) => message.messageId === messageId).text, "تعليق نصي محمي");
+  await assert.rejects(
+    () => deleteDirectMessageForEveryone.run({ data: { chatId: sent.chatId, messageId }, auth: senderAuth }),
     (error) => error && error.code === "failed-precondition",
   );
 });
@@ -1158,7 +1168,7 @@ test("malicious scanner callback rejects the asset, audits the verdict and delet
     const request = {
       method: "POST",
       rawBody,
-      get: (name) => name.toLowerCase() === "x-mawadda-scanner-signature" ? signature : undefined,
+      get: (name) => name.toLowerCase() === "x-X-MOOD PLATFORM-scanner-signature" ? signature : undefined,
     };
     const response = new EventEmitter();
     Object.assign(response, {
@@ -1243,7 +1253,7 @@ test("scanner error callback returns retryable 503 without changing quarantined 
     const request = {
       method: "POST",
       rawBody,
-      get: (name) => name.toLowerCase() === "x-mawadda-scanner-signature" ? signature : undefined,
+      get: (name) => name.toLowerCase() === "x-X-MOOD PLATFORM-scanner-signature" ? signature : undefined,
     };
     const response = new EventEmitter();
     Object.assign(response, {
@@ -1310,10 +1320,14 @@ test("media legal-hold placement and permanent deletion serialize safely under a
       assert.equal(activeHolds.size, 1);
     } else {
       assert.equal(deleteResult.status, "fulfilled");
-      assert.equal(latest.data().status, "manually_deleted");
+      assert.equal(latest.data().status, "manual_deletion_pending");
       assert.notEqual(latest.data().legalHoldStatus, "active");
+      const [existsBeforeWorker] = await objectFile.exists();
+      assert.equal(existsBeforeWorker, true, "physical deletion is deferred to the first worker cycle");
+      await runChatMediaRetentionSweep(["chat", "room"]);
+      assert.equal((await assetRef.get()).data().status, "manually_deleted");
       const [exists] = await objectFile.exists();
-      assert.equal(exists, false, "once deletion claims the asset, a later hold must fail closed");
+      assert.equal(exists, false, "the first worker cycle destroys the claimed object");
       const activeHolds = await db.collection("mediaLegalHolds")
         .where("mediaId", "==", mediaId).where("status", "==", "active").get();
       assert.equal(activeHolds.size, 0);
@@ -1347,11 +1361,13 @@ test("manual-deletion tombstone retry sweeps a late safe derivative by exact obj
     uploaderType: "member",
     mediaPurpose: "chat",
     status: "manually_deleted",
+    retentionReconcileAt: Timestamp.fromMillis(Date.now() - 1000),
     deletedObjectPaths: [derivativePath],
   });
 
   try {
     await deleteMediaAssetForMessage(mediaId, uid, "chat");
+    await runChatMediaRetentionSweep(["chat", "room"]);
     const [exists] = await derivativeFile.exists();
     assert.equal(exists, false,
       "a retry must sweep a late derivative even when the asset is already a content-free tombstone");

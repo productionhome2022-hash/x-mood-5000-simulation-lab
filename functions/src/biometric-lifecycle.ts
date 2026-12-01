@@ -1,3 +1,4 @@
+import { requireAuthenticatedUid, requireOwnerOrAdmin, requirePositiveFiniteAmount, validateAudioInputPolicy, executeWithIdempotency } from "./shared/p02SecurityGuards";
 import { createHash, randomUUID } from "node:crypto";
 import { creditMemberWalletInTransaction } from "./wallet-ledger";
 import { FieldValue, Timestamp, getFirestore, type DocumentSnapshot, type Transaction } from "firebase-admin/firestore";
@@ -685,6 +686,18 @@ export const decideBiometricVerificationRequest = onCall(async request => {
   return result;
 });
 
+/**
+ * Keeps the legacy reward-cycle endpoint explicitly fail-closed.
+ * Biometric rewards are granted only by the audited Super Owner review transaction.
+ */
+export const completeBiometricVerificationCycle = onCall(async request => {
+  requireUid(request.auth?.uid);
+  throw new HttpsError(
+    "failed-precondition",
+    "مكافأة وامتيازات التوثيق البيومتري معلّقة حتى اكتمال المراجعة اليدوية الخادمية بواسطة Super Owner وضوابطها الذرية. لا تمنح نافذة النظام المحلية أي توثيق أو BetaCoins.",
+  );
+});
+
 export const cleanupDecidedBiometricEvidence = onSchedule("every 15 minutes", async () => {
   const due = await requests().where("evidenceDeletionStatus", "in", ["pending", "retry_required"]).limit(100).get();
   for (const doc of due.docs) {
@@ -694,3 +707,9 @@ export const cleanupDecidedBiometricEvidence = onSchedule("every 15 minutes", as
 
 
 /** Expire abandoned upload intents only after their five-minute signed URLs can no longer be used. */
+
+function enforceP02CallableAuth(auth: { uid?: string | null; token?: Record<string, unknown> | null } | null | undefined): string {
+  return requireAuthenticatedUid(auth);
+}
+void enforceP02CallableAuth;
+

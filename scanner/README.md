@@ -1,10 +1,10 @@
-# Mawadda private media scanner gateway
+# X-MOOD PLATFORM private media scanner gateway
 
 This service is the isolated scanning worker called by the Firebase Functions dispatcher. It is not deployed automatically by the Flutter/Firebase Hosting workflow.
 
 ## Security model
 
-- Cloud Run must be deployed with IAM authentication enabled (no unauthenticated invoker). Firebase Functions obtains a Google-signed identity token for the Cloud Run service audience; Cloud Run IAM validates it before the request reaches this container. The container also requires a separate high-entropy `x-mawadda-scanner-token` (minimum 32 bytes).
+- Cloud Run must be deployed with IAM authentication enabled (no unauthenticated invoker). Firebase Functions obtains a Google-signed identity token for the Cloud Run service audience; Cloud Run IAM validates it before the request reaches this container. The container also requires a separate high-entropy `x-X-MOOD PLATFORM-scanner-token` (minimum 32 bytes).
 - Request validation binds a UUID media ID, exact quarantine object path, generation, provider and a Google Cloud Storage HTTPS signed-read URL. Redirects and non-GCS hosts are rejected.
 - Downloads are bounded to 25 MiB and streamed to a private temporary file. The signed URL, token and file contents are never written to logs.
 - ClamAV runs with explicit archive recursion, file-count, scan-size and file-size limits. Any timeout, parser limit, incomplete scan or scanner error is a failure, never a clean verdict.
@@ -19,7 +19,7 @@ Set these as Cloud Run secrets/environment values; never commit them:
 - `SCANNER_API_TOKEN`: same value as Firebase secret `MAWDA_MEDIA_SCANNER_API_TOKEN`, at least 32 random bytes.
 - `SCANNER_HMAC_SECRET`: same value as Firebase secret `MAWDA_MEDIA_SCANNER_HMAC_SECRET`, at least 32 random bytes.
 - `SCANNER_CALLBACK_URL`: HTTPS URL of the deployed `receiveMediaScanVerdict` function.
-- `SCANNER_PROVIDER`: same as Firebase parameter `MAWDA_MEDIA_SCANNER_PROVIDER` (default `clamav-mawadda-gateway`).
+- `SCANNER_PROVIDER`: same as Firebase parameter `MAWDA_MEDIA_SCANNER_PROVIDER` (default `clamav-X-MOOD PLATFORM-gateway`).
 - `GCS_BUCKET`: exact quarantine bucket name.
 
 The Cloud Run runtime service account needs object-create permission for the `processed/` prefix (or a custom role scoped to the bucket). It does not need bucket-wide admin or permission to change bucket IAM. Firebase Functions needs to read the scanner URL/API token configuration and sign generation-pinned read URLs.
@@ -40,3 +40,11 @@ The Cloud Run runtime service account needs object-create permission for the `pr
 7. Keep non-image delivery fail-closed unless the exact derivative pipeline version, object generation, SHA-256 and callback approval all match. Run the scanner processor integration suite in the approved non-production runtime before any environment rollout.
 
 The service has not been deployed or connected in any Firebase environment merely by adding these source files. A green scanner image build/EICAR CI job is not proof of a live Cloud Run service or a configured bucket. Firestore PITR and scheduled backups/exports must also be disabled or proven to expire chat text within the seven-day limit. A successful CI build is not evidence that the malware signatures are current or that a live scanner is running.
+
+## Active scanner implementation boundary
+
+The supported container runtime is `start.sh` launching `server.js`; the Dockerfile packages this path and the CI tests the CommonJS scanner, its security helpers, and media processors. The active gateway uses the server-side JSON request contract, downloads the source object itself, verifies its hash, rejects stale signature databases at the 36-hour policy boundary, runs `clamscan`, creates safe derivatives, and sends the authenticated verdict callback. It does not use a clamd socket.
+
+The separate `server.mjs`, `entrypoint.sh`, `clamd.conf`, `freshclam.conf`, and `test/server.test.mjs` files belonged to the older clamd-based gateway rejected in the historical PR #25 integration review. That alternative used a looser signature-age default and was not wired into the current Dockerfile, package scripts, or validation workflow. Those unused files have been removed so there is one scanner implementation rather than two divergent paths.
+
+The CI image currently installs ClamAV 1.4.6, while FreshClam reports 1.4.7 as the recommended version. The scanner image build and EICAR detection test passed on Validate run 46462811423, but the engine patch upgrade remains open until a compatible pinned image/package is built and tested. This note does not authorize or imply a production deployment.
