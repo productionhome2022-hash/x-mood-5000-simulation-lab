@@ -23,6 +23,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: x-mood-media-emulator-regression-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   media-plane-rename:
     name: Compile Functions and verify renamed media-plane contract
