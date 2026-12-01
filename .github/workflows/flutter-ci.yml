@@ -1,4 +1,4 @@
-name: Flutter CI
+name: Retired lab Flutter CI (read-only guard)
 
 on:
   workflow_dispatch:
@@ -7,30 +7,13 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  retired:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.47.9"
-          channel: stable
-          cache: true
-
-      - name: Enable Flutter web
-        run: flutter config --enable-web
-
-      - name: Install dependencies
-        run: flutter pub get --enforce-lockfile
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Run tests
-        run: flutter test
-
-      - name: Build web release
-        run: flutter build web --release
+      - name: Confirm retirement
+        run: |
+          echo "The lab is a supporting verification and evidence repository, not a second application source."
+          echo "Canonical Flutter analysis, widget tests, and web builds run in x-mood-platform."
+          echo "The mirrored lab Flutter tree is intentionally incomplete; this duplicate workflow is retired to avoid false failures."
+          echo "No 5,000-persona engine, simulation test, simulation workflow, repository ref, or live resource is executed or modified."
