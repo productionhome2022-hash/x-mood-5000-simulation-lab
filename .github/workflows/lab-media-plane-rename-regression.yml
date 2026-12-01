@@ -1,0 +1,39 @@
+name: Lab media-plane rename regression
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "functions/src/index.ts"
+      - "functions/src/x_mood_media_plane.ts"
+      - "functions/test/x_mood_media_plane.test.js"
+      - ".github/workflows/lab-media-plane-rename-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  media-plane-rename:
+    name: Compile Functions and verify renamed media-plane contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - name: Checkout exact main revision
+        uses: actions/checkout@v5
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Compile Cloud Functions
+        run: npm run build
+      - name: Run focused media-plane contract regression
+        run: node --test test/x_mood_media_plane.test.js
