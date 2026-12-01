@@ -1,4 +1,4 @@
-name: Lab media-plane rename regression
+name: X-MOOD Platform media and emulator regression
 
 on:
   push:
@@ -7,6 +7,15 @@ on:
     paths:
       - "functions/src/index.ts"
       - "functions/src/x_mood_media_plane.ts"
+      - "functions/src/media.ts"
+      - "functions/src/privacy-acknowledgement.ts"
+      - "functions/test/integration/media-callables.integration.test.js"
+      - "functions/test/integration/guest-privacy.integration.test.js"
+      - "functions/test/media-emulator-contract.test.js"
+      - "functions/test/privacy-acknowledgement.test.js"
+      - "functions/package.json"
+      - "functions/package-lock.json"
+      - "firebase.json"
       - "functions/test/x_mood_media_plane.test.js"
       - ".github/workflows/lab-media-plane-rename-regression.yml"
   workflow_dispatch:
@@ -25,6 +34,11 @@ jobs:
     steps:
       - name: Checkout exact main revision
         uses: actions/checkout@v5
+      - name: Set up Java for Firebase Emulator
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
       - name: Set up Node.js 22
         uses: actions/setup-node@v5
         with:
@@ -35,5 +49,9 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Compile Cloud Functions
         run: npm run build
-      - name: Run focused media-plane contract regression
-        run: node --test test/x_mood_media_plane.test.js
+      - name: Run focused media, privacy and emulator contract regressions
+        run: node --test test/x_mood_media_plane.test.js test/privacy-acknowledgement.test.js test/media-emulator-contract.test.js
+      - name: Run media upload/import emulator integration
+        run: npm run test:media-integration
+      - name: Run privacy acknowledgement Firestore integration
+        run: npm run test:guest-privacy-integration
