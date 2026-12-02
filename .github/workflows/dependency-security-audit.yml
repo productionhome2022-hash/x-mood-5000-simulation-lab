@@ -38,6 +38,9 @@ jobs:
       - name: Validate the committed lockfile without running package scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Validate the committed lab lockfile without running package scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
       - name: Audit the lab dependency tree and enforce zero advisories
         shell: bash
         run: |
