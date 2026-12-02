@@ -24,3 +24,15 @@ The lab advanced from review HEAD f923878e2cd22150e61d304e49c57ec7b38de9a9 to 85
 - The platform repository is the canonical source for product implementation. This lab report records lab validation and must not be a copy of the platform implementation report.
 
 No deployment, production mutation, live Firebase operation, billing action, signing change, destructive operation, or simulation execution occurred.
+
+
+## Current source-baseline clarification — 2026-12-02T180200Z
+
+- Current lab `main` HEAD: `7e972673a16bcea13fcd14b19b5052f0dc19ade2` (documentation-only update).
+- Latest lab source baseline: `533f5a642f80b893ab878b7d664834044f5f2c26`.
+- The comparison from Flutter validation SHA `df924951e592ec42a78ea63db538f79a35798fa6` to the source baseline changed dependency/workflow/governance/report files only; no Flutter source, tests, web, or pubspec files changed.
+- The comparison from media/emulator validation SHA `798cf8eab11645541f38e3233543cd0df5e9a7c9` to the source baseline returned no changed files.
+- [Lab Flutter Safe Regression 46830974556](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/46830974556) passed 34 tests; [media/emulator regression 46876936991](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/46876936991) passed 39/39 media-callables and 23/23 focused media/privacy checks; [dependency audit 46877483168](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/46877483168) reported zero advisories.
+- No 5,000-persona simulation or simulation-specific test suite was executed.
+
+The canonical full cross-repository reconciliation is [2026-12-02T180200Z report](reports/2026-12-02T180200Z_cross-repo_actions_gmail-source-reconciliation.md).
