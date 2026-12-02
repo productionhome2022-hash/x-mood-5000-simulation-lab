@@ -13,7 +13,8 @@ jobs:
     steps:
       - name: Confirm duplicate dependency audit retirement
         run: |
-          echo "The lab Functions package.json and package-lock.json are byte-identical to x-mood-platform."
+          echo "The lab Functions package.json and package-lock.json are distinct from the canonical x-mood-platform manifests."
+          echo "The canonical platform audit does not validate the lab lockfile; this duplicate lab audit remains intentionally retired."
           echo "The canonical dependency security audit runs in x-mood-platform."
           echo "This duplicate lab audit is retired to avoid duplicate failures and notifications."
           echo "No npm install, audit, artifact upload, repository write, or resource mutation occurs."
