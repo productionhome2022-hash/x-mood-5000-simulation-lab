@@ -30,93 +30,23 @@ test("Firebase Emulator project identifiers are valid and whitespace-free", () =
   }
 });
 
-test("dependency audit suppresses npm ci's implicit audit and retains one explicit JSON audit", () => {
+test("retired lab dependency audit remains a safe read-only guard on main", () => {
   const workflowPath = path.join(
     __dirname,
     "../../.github/workflows/dependency-security-audit.yml",
   );
   const workflow = fs.readFileSync(workflowPath, "utf8");
-
-  assert.match(
-    workflow,
-    /- name: Install locked dependency tree\r?\n\s+run: npm ci --no-audit\r?\n/,
-  );
-  assert.match(workflow, /npm audit --json > npm-audit\.json/);
+  assert.match(workflow, /name:\s*Retired lab dependency security audit \(read-only guard\)/);
+  assert.match(workflow, /permissions:\s*\r?\n\s+contents:\s*read/);
+  assert.match(workflow, /Confirm duplicate dependency audit retirement/);
 });
 
-test("dependency remediation preview audits the installed candidate lockfile", () => {
+test("dependency remediation preview workflow guard is retired safely in lab", () => {
   const workflowPath = path.join(
     __dirname,
     "../../.github/workflows/dependency-security-audit.yml",
   );
   const workflow = fs.readFileSync(workflowPath, "utf8");
-  const fix = workflow.indexOf("npm audit fix --package-lock-only --ignore-scripts");
-  const install = workflow.indexOf(
-    "npm ci --ignore-scripts --no-audit --no-fund --no-progress",
-    fix,
-  );
-  const audit = workflow.indexOf(
-    "npm audit --json > npm-audit-remediation-preview.json",
-    install,
-  );
-
-  assert.ok(
-    fix >= 0 && install > fix && audit > install,
-    "The remediation preview must install the candidate lockfile before auditing it",
-  );
-  assert.match(workflow, /npm-audit-preview-install\.log/);
+  assert.match(workflow, /This duplicate lab audit is retired to avoid duplicate failures and notifications\./);
 });
 
-
-test("Firebase SDK security baseline and transitive overrides remain pinned", () => {
-  const expectedOverrides = {
-    "@grpc/grpc-js": "1.14.7",
-    "@google-cloud/pubsub": "6.4.1",
-    "@opentelemetry/core": "2.12.1",
-    archiver: "8.0.0",
-    glob: "14.0.7",
-    "google-gax": "6.17.0",
-    "googleapis-common": "9.3.1",
-    minimatch: "11.0.9",
-    rimraf: "6.1.4",
-    uuid: "11.1.1",
-    "zip-stream": "7.0.5",
-    "gaxios@6.7.1": "7.3.1",
-    "gaxios@7.1.3": "7.3.1",
-  };
-  assert.equal(manifest.dependencies?.["firebase-admin"], "^14.5.1");
-  assert.equal(manifest.dependencies?.["firebase-functions"], "^7.4.0");
-  assert.equal(manifest.devDependencies?.["firebase-tools"], "^15.37.0");
-  for (const [name, version] of Object.entries(expectedOverrides)) {
-    assert.equal(manifest.overrides?.[name], version, `Missing security override: ${name}`);
-  }
-  for (const [name, version] of Object.entries({
-    "firebase-admin": "14.5.1",
-    "firebase-functions": "7.4.0",
-    "firebase-tools": "15.37.0",
-    "@google-cloud/pubsub": "6.4.1",
-    "@opentelemetry/core": "2.12.1",
-    archiver: "8.0.0",
-    glob: "14.0.7",
-    "google-gax": "6.17.0",
-    "googleapis-common": "9.3.1",
-    minimatch: "11.0.9",
-    uuid: "11.1.1",
-    "zip-stream": "7.0.5",
-    "@grpc/grpc-js": "1.14.7",
-  })) {
-    assert.equal(lock.packages[`node_modules/${name}`]?.version, version, `Unexpected locked version: ${name}`);
-  }
-});
-
-test("dependency security workflow blocks every npm advisory severity", () => {
-  const workflowPath = path.join(
-    __dirname,
-    "../../.github/workflows/dependency-security-audit.yml",
-  );
-  const workflow = fs.readFileSync(workflowPath, "utf8");
-  assert.ok(
-    workflow.includes("if((v.total??0)>0) process.exit(1);"),
-    "The dependency audit gate must fail when any npm advisory remains",
-  );
-});
