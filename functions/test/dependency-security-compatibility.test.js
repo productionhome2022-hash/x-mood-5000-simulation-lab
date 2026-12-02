@@ -50,3 +50,44 @@ test("dependency remediation preview workflow guard is retired safely in lab", (
   assert.match(workflow, /This duplicate lab audit is retired to avoid duplicate failures and notifications\./);
 });
 
+test("Firebase SDK security baseline and transitive overrides remain pinned", () => {
+  const expectedOverrides = {
+    "@grpc/grpc-js": "1.14.7",
+    "@google-cloud/pubsub": "6.4.1",
+    "@opentelemetry/core": "2.12.1",
+    archiver: "8.0.0",
+    glob: "14.0.7",
+    "google-gax": "6.17.0",
+    "googleapis-common": "9.3.1",
+    minimatch: "11.0.9",
+    rimraf: "6.1.4",
+    uuid: "11.1.1",
+    "zip-stream": "7.0.5",
+    "gaxios@6.7.1": "7.3.1",
+    "gaxios@7.1.3": "7.3.1",
+  };
+  assert.equal(manifest.dependencies?.["firebase-admin"], "^14.5.1");
+  assert.equal(manifest.dependencies?.["firebase-functions"], "^7.4.0");
+  assert.equal(manifest.devDependencies?.["firebase-tools"], "^15.37.0");
+  for (const [name, version] of Object.entries(expectedOverrides)) {
+    assert.equal(manifest.overrides?.[name], version, `Missing security override: ${name}`);
+  }
+  for (const [name, version] of Object.entries({
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "firebase-tools": "15.37.0",
+    "@google-cloud/pubsub": "6.4.1",
+    "@opentelemetry/core": "2.12.1",
+    archiver: "8.0.0",
+    glob: "14.0.7",
+    "google-gax": "6.17.0",
+    "googleapis-common": "9.3.1",
+    minimatch: "11.0.9",
+    uuid: "11.1.1",
+    "zip-stream": "7.0.5",
+    "@grpc/grpc-js": "1.14.7",
+  })) {
+    assert.equal(lock.packages[`node_modules/${name}`]?.version, version, `Unexpected locked version: ${name}`);
+  }
+});
+
