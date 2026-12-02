@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Confirm duplicate candidate workflow retirement
         run: |
-          echo "The lab mirrors the canonical Functions dependency manifests."
-          echo "The same package.json and package-lock.json are byte-identical in x-mood-platform."
+          echo "The lab maintains a supporting Functions test harness with its own dependency manifest and lockfile."
+          echo "The lab package.json and package-lock.json are not byte-identical to the canonical platform files."
           echo "Dependency remediation candidate generation runs only in x-mood-platform."
           echo "This lab workflow is retired: no npm install, audit, candidate generation, artifact upload, commit, or ref mutation occurs."
