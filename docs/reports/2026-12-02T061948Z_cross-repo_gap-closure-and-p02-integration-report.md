@@ -1,6 +1,6 @@
 # Cross-Repository Gap Closure and P02 Integration Report
 
-- **Report ID:** 2026-12-02T061948Z_cross-repo-gap-closure-and-p02-integration-report
+- **Report ID:** 2026-12-02T061948Z_cross-repo_gap-closure-and-p02-integration-report
 - **Timestamp (UTC):** 2026-12-02T06:19:49.007124Z
 - **Scope:** cross-repo
 - **Status:** completed historical record; mirror reconciliation performed 2026-12-02
