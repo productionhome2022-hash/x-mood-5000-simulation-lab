@@ -2,7 +2,7 @@
 
 - Repository: productionhome2022-hash/x-mood-5000-simulation-lab
 - Branch: main
-- Latest observed lab commit: 858c7f60819196f0d22f7affad1b830f369062ed
+- Latest reviewed lab source baseline before this report-only update: 858c7f60819196f0d22f7affad1b830f369062ed
 - Review type: read-only repository, workflow, and test-evidence audit; this report update changes documentation only.
 - Guardrails: no 5,000-persona simulation, no simulation-specific load run, no production or live Firebase changes, no billing, and no destructive operation.
 
