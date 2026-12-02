@@ -1,20 +1,77 @@
-name: Retired lab dependency security audit (read-only guard)
+name: Lab Functions dependency security audit
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "functions/package.json"
+      - "functions/package-lock.json"
+      - ".github/workflows/dependency-security-audit.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: x-mood-lab-dependency-security-audit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  retired:
-    if: github.ref == 'refs/heads/main'
+  audit:
+    name: Audit the lab's own Functions lockfile (read-only)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions
     steps:
-      - name: Confirm duplicate dependency audit retirement
+      - name: Checkout exact lab revision
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22.23.4"
+
+      - name: Audit the lab lockfile without installing or executing package scripts
+        id: audit
+        shell: bash
         run: |
-          echo "The lab Functions package.json and package-lock.json are distinct from the canonical x-mood-platform manifests."
-          echo "The canonical platform audit does not validate the lab lockfile; this duplicate lab audit remains intentionally retired."
-          echo "The canonical dependency security audit runs in x-mood-platform."
-          echo "This duplicate lab audit is retired to avoid duplicate failures and notifications."
-          echo "No npm install, audit, artifact upload, repository write, or resource mutation occurs."
+          set +e
+          npm audit --json > npm-audit.json
+          audit_exit=$?
+          set -e
+          node - "$audit_exit" <<'NODE'
+          const fs = require("node:fs");
+          let report;
+          try {
+            report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+          } catch {
+            console.error("npm audit did not return valid JSON evidence");
+            process.exit(2);
+          }
+          if (report.error) {
+            console.error(JSON.stringify(report.error));
+            process.exit(2);
+          }
+          const vulnerabilities = report.metadata?.vulnerabilities ?? {};
+          const counts = Object.fromEntries(
+            ["critical", "high", "moderate", "low", "info", "total"]
+              .map((key) => [key, Number(vulnerabilities[key] ?? 0)])
+          );
+          console.log(JSON.stringify(counts, null, 2));
+          if (counts.total > 0) process.exit(1);
+          if (Number(process.argv[2]) !== 0) {
+            console.error("npm audit exited non-zero without a vulnerability summary");
+            process.exit(2);
+          }
+          NODE
+
+      - name: Upload lab dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: x-mood-lab-npm-audit-${{ github.sha }}
+          path: functions/npm-audit.json
+          if-no-files-found: warn
+          retention-days: 14
