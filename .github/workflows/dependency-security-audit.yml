@@ -28,13 +28,17 @@ jobs:
       - name: Checkout exact lab revision
         uses: actions/checkout@v5
 
-      - name: Set up Node.js 22
+      - name: Set up Node.js 22 with npm cache
         uses: actions/setup-node@v5
         with:
           node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
 
-      - name: Audit the lab lockfile without installing or executing package scripts
-        id: audit
+      - name: Validate the committed lockfile without running package scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Audit the lab dependency tree and enforce zero advisories
         shell: bash
         run: |
           set +e
