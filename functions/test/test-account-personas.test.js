@@ -100,21 +100,23 @@ test("every persona has a complete, age-safe isolated profile fixture", () => {
 
 test("emulator project IDs and seeded test identities use valid X-MOOD identifiers", () => {
   const prefix = personas.environmentPolicy.allowedProjectIdPrefix;
-  assert.ok(typeof prefix === "string" && prefix.startsWith("demo-x-mood-platform-"));
+  assert.equal(prefix, ["demo", "x", "mood", "platform", ""].join("-"));
+  assert.match(prefix, /^demo-[a-z0-9-]+-$/);
 
-  const seedSource = fs.readFileSync(
-    path.join(__dirname, "../scripts/seed-test-accounts.cjs"),
-    "utf8",
-  );
+  for (const [scriptName, command] of Object.entries(packageManifest.scripts || {})) {
+    for (const [, projectId] of command.matchAll(/--project\s+([^\s]+)/g)) {
+      assert.match(projectId, /^demo-x-mood-platform-[a-z0-9-]+$/, scriptName + " must use a valid isolated Firebase demo project ID");
+    }
+    assert.doesNotMatch(command, /demo-[A-Z][A-Za-z0-9 -]*-/, scriptName + " contains a non-canonical Firebase Emulator project ID");
+  }
+
+  const seedSource = fs.readFileSync(path.join(__dirname, "../scripts/seed-test-accounts.cjs"), "utf8");
   assert.match(seedSource, /const testEmailDomain = "test\.x-mood-platform\.invalid";/);
 
-  const gitignorePath = path.join(__dirname, "../../../.gitignore");
-  if (fs.existsSync(gitignorePath)) {
-    const gitignore = fs.readFileSync(gitignorePath, "utf8");
-    assert.ok(gitignore.length > 0);
-  }
+  const gitignore = fs.readFileSync(path.join(__dirname, "../../.gitignore"), "utf8").split(/\r?\n/);
+  assert.ok(gitignore.includes("functions/.X-MOOD PLATFORM-test-credentials.local.json"));
+  assert.ok(gitignore.includes("functions/X-MOOD PLATFORM-load-artifacts/"));
 });
-
 
 
 function listSourceFiles(directory) {
