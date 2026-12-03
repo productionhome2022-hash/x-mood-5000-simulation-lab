@@ -1,4 +1,4 @@
-# تقرير حالة المزامنة والنجاح (نسخة مستودع المختبر)
+# Repository Sync & Status Report (Simulation Lab Copy)
 
-- **مستودع المختبر (`x-mood-5000-simulation-lab`):** فرع `main` متزامن عند الالتزام `c24e59a` (مستبعد من فحوصات واختبارات المنصة)
-- **المستودع الرئيسي المرتبط (`x-mood-platform`):** فرع `main` متزامن عند الالتزام `5509f221`
+- **Simulation Lab Repository (`x-mood-5000-simulation-lab`):** `main` branch synced at commit `d2a7520` (excluded from platform test runs)
+- **Linked Platform Repository (`x-mood-platform`):** `main` branch synced at commit `1bc011a5`
