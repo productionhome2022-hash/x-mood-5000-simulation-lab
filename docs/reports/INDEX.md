@@ -137,3 +137,4 @@ This is the mirrored register of all reports in `docs/reports/`. Every report pa
 - [2026-12-03 P0 Verification & CI Closure Report](./2026-12-03-p0-ci-and-verification-closure.md)
 - [2026-12-03 P1 Security, Ledger & WebRTC Closure Report](./2026-12-03-p1-security-ledger-webrtc-closure.md)
 - [2026-12-03 P2 Governance & Release Readiness Summary](./2026-12-03-p2-governance-and-readiness-summary.md)
+- [2026-12-03 Dependency Audit JSON Path Repair](./2026-12-03T222500Z_cross-repo_ci_dependency-audit-json-path-repair.md) — Corrects the platform dependency-audit JSON evidence filename and strengthens its regression assertion; post-repair CI verification pending.
