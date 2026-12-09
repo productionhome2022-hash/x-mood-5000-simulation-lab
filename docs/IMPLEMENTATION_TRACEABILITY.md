@@ -847,3 +847,8 @@ Internal CI scope is expanded to all applicable GitHub-hosted checks on the plat
 - Keep server timestamps, atomic wallet writes, unique cycle/request IDs, idempotency, concurrency/replay protection and audit history. Keep email and biometric cycles independent.
 - Registration must show a localized notice explaining mandatory email verification, 90-day renewal, the 72-hour warning/grace and account-block consequence, both reward schedules, and optional biometric evidence/consent/privacy requirements.
 - This section records policy-to-delivery requirements, not proof that runtime behavior is implemented or enabled. Exact-head backend tests and CI evidence are required before release.
+
+
+### Current exact-source gap — 9 December 2026
+
+Read-only inspection confirms that `functions/src/verification-reward-policy.ts` still sets `EMAIL_VERIFICATION_CYCLE_MONTHS = 3`, `functions/src/email-verification-cycle.ts` uses calendar-month arithmetic, and the current unit tests assert three calendar months. This conflicts with the controlling fixed 90-day rule in Article 38. The 72-hour warning/block lifecycle was not established by the inspected source. Treat both as open P0 implementation gaps; do not claim the runtime policy is active. Correct source and tests, then record exact-head CI evidence before release.
