@@ -36,9 +36,10 @@ class x_moodPlatformApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'X-Mood-Platform | X-Mood-Platform 2026',
+        title: 'X-MOOD PLATFORM',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
+          fontFamily: 'IBM Plex Sans Arabic',
           colorScheme: ColorScheme.fromSeed(
             seedColor: const Color(0xFF56B4E9),
             brightness: Brightness.dark,
