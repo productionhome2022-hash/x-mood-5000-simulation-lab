@@ -835,3 +835,15 @@ Internal CI scope is expanded to all applicable GitHub-hosted checks on the plat
 - **Evidence:** Flutter CI run 46735817433 passed the contract test, Flutter Analyze, Flutter tests, and Web release build; CodeQL run 46735815405 passed JavaScript/TypeScript and Actions analysis.
 - **Status:** This PWA sub-scope is verified. Full PWA lifecycle, privacy/cache, offline/update, browser and physical-device acceptance remain open. Overall F23 remains `IMPLEMENTED_NOT_FULLY_VERIFIED`.
 - **Dual-repository evidence:** `docs/reports/2026-12-01T201624Z_platform_pwa-install-repair.md` is mirrored byte-for-byte in both repositories.
+
+
+## Email and biometric verification enforcement — approved policy; implementation evidence required
+
+- Account creation requires email verification. The first successful server-confirmed email verification credits exactly **500 BetaCoins** once.
+- Email verification expires after **90 complete days** from the latest server-confirmed success. At expiry, issue the account-block warning and start a **72-hour** grace period using trusted server time. If no renewal succeeds by the deadline, block the account server-side. A successful email renewal lifts this expiry block and credits another **500 BetaCoins** exactly once for that cycle.
+- Store server-owned verification status, verified-at/expiry timestamps, renewal history, warning/deadline timestamps, block reason/state and audit events. A provider's historical `emailVerified` flag or client clock must not bypass the platform lease.
+- During the block, allow only email verification, authentication/account recovery and support/approved appeal flows. Do not delete the account or its data under this rule. Enforce the block in every protected backend operation, not only Flutter UI.
+- Optional biometric verification remains available only after email verification and explicit consent. Super Owner alone accepts/rejects evidence. Each separately accepted initial or eligible **30-day** biometric renewal issues **1,500 BetaCoins** exactly once. Do not change this to first-time-only.
+- Keep server timestamps, atomic wallet writes, unique cycle/request IDs, idempotency, concurrency/replay protection and audit history. Keep email and biometric cycles independent.
+- Registration must show a localized notice explaining mandatory email verification, 90-day renewal, the 72-hour warning/grace and account-block consequence, both reward schedules, and optional biometric evidence/consent/privacy requirements.
+- This section records policy-to-delivery requirements, not proof that runtime behavior is implemented or enabled. Exact-head backend tests and CI evidence are required before release.
