@@ -130,7 +130,7 @@
 ## X-MOOD PLATFORM Living Constitution & Real-Time Status
 - **Authoritative Living Constitution:** [Open the complete constitution](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md) (75 articles; `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`)
 - **Last Synchronized Timestamp:** `2026-12-10 03:05:41 Asia/Damascus (+03:00)`
-- **Constitution Git Blob SHA:** `113f860f476949a1d832be810dad576ac52d9db1`
+- **Constitution Git Blob SHA:** `4d21e991f58f256a185e22eb014ffb324bbfdff1`
 - **Enforced Branch:** `main` only in both official repositories.
 - **Permanent Execution Rule:** Read the complete constitution before every task. After every task, build, test, policy change, or push, update the constitution seal and both root README files in both repositories, then inspect GitHub Actions.
 - **Automated Governance Gate:** `.github/workflows/constitution-governance.yml` validates the 75-article document, README metadata, main-only execution, and byte-for-byte parity with the counterpart repository.
