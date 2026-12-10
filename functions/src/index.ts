@@ -31,7 +31,7 @@ import { createDirectChatId } from "./direct-chat-id";
 import { encodeMemberMessagePageToken, validateMemberMessagePageRequest } from "./member-message-pagination";
 import { isMessageReadByPeer, shouldAdvanceReadReceipt } from "./direct-message-receipts";
 import { hasActiveBiometricVerification } from "./biometric-verification";
-import { createEmailVerificationCycle, emailVerificationRewardLedgerId, EMAIL_VERIFICATION_REWARD_COINS, canRewardEmailVerificationCycle, isEmailVerificationCycleDue } from "./email-verification-cycle";
+import { createEmailVerificationCycle, emailVerificationRewardLedgerId, EMAIL_VERIFICATION_REWARD_COINS, EMAIL_VERIFICATION_CYCLE_MS, canRewardEmailVerificationCycle, isEmailVerificationCycleDue } from "./email-verification-cycle";
 import { canEditMemberSocialLinks, canExposeMemberSocialLinks } from "./member-social-links-access";
 import { isMemberAccountInGoodStanding } from "./member-access";
 import { projectEconomicPaymentPolicy, validateEconomicPaymentPolicy } from "./economy-payment-policy";
@@ -40,6 +40,7 @@ import { validateFeaturedAdFinancialEvent, applyFeaturedAdFinancialEvent, featur
 import { defaultFeaturedAdRewardPolicy, validateFeaturedAdRewardPolicy, decideFeaturedAdReward, featuredAdCampaignRewardPolicy, featuredAdRewardBudgetAvailable, type FeaturedAdRewardPolicy } from "./featured-ad-rewards";
 import { assertMessageLinksAllowed, BIOMETRIC_APPROVED_HOSTS, canSendApprovedPlatformLinks } from "./link-policy";
 import { createHash, createHmac, randomUUID } from "node:crypto";
+import { creditMemberWalletInTransaction } from "./wallet-ledger";
 import { audienceForAge, canJoinRoom, canJoinGuestRoom, normalizeModeratorPermissions } from "./room-policy";
 import { isActiveRentedPrivateRoom, areRoomCallParticipantsMembers, areDirectCallParticipantsEligible, roomCallParticipantLimit } from "./room-call-policy";
 import { callMaxDurationEnd, validateCallUsagePolicy, callModeQuotaLimit } from "./call-usage-policy";
@@ -2411,39 +2412,60 @@ export const completeEmailVerificationRenewal = onCall(async (request) => {
       throw new HttpsError("already-exists", "مكافأة دورة البريد مسجلة مسبقاً.");
     }
 
-    const balance = Number.isSafeInteger(userData.coins) ? userData.coins as number : 0;
-    const newBalance = balance + EMAIL_VERIFICATION_REWARD_COINS;
-    if (!Number.isSafeInteger(newBalance)) {
-      throw new HttpsError("out-of-range", "الرصيد الناتج يتجاوز الحد الرقمي الآمن.");
-    }
     const verifiedAt = Timestamp.fromMillis(nowMs);
+    const nextRenewalAtMs = nowMs + EMAIL_VERIFICATION_CYCLE_MS;
+    if (!Number.isSafeInteger(nextRenewalAtMs)) {
+      throw new HttpsError("out-of-range", "تاريخ دورة التحقق التالية خارج النطاق الآمن.");
+    }
+
+    let walletCredit: { balanceBefore: number; balanceAfter: number };
+    try {
+      walletCredit = creditMemberWalletInTransaction({
+        transaction,
+        userRef,
+        ledgerRef,
+        userSnapshot,
+        ledgerSnapshot,
+        amount: EMAIL_VERIFICATION_REWARD_COINS,
+        type: "email_verification_reward",
+        reason: "verified_email_renewal_cycle",
+        requestId: cycleId,
+        createdAt: verifiedAt,
+        userUpdates: {
+          emailVerified: true,
+          emailVerifiedAt: verifiedAt,
+          emailVerificationCycleId: cycleId,
+          emailVerificationCycleStartedAt: verifiedAt,
+          emailVerificationCycleExpiresAt: Timestamp.fromMillis(nextRenewalAtMs),
+          emailVerificationEnforcementStatus: "active",
+          emailVerificationWarningIssuedAt: FieldValue.delete(),
+          emailVerificationGraceEndsAt: FieldValue.delete(),
+          emailVerificationBlockedAt: FieldValue.delete(),
+          emailVerificationRenewalPendingCycleId: FieldValue.delete(),
+          emailVerificationRenewalPendingEmail: FieldValue.delete(),
+          emailVerificationRenewalStartedAt: FieldValue.delete(),
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+      });
+    } catch (error) {
+      if (error instanceof Error && error.message === "WALLET_CREDIT_BALANCE_INVALID") {
+        throw new HttpsError("failed-precondition", "رصيد المحفظة غير صالح؛ أوقفنا منح مكافأة البريد حتى إصلاح السجل.");
+      }
+      if (error instanceof Error && error.message === "WALLET_CREDIT_AMOUNT_OUT_OF_RANGE") {
+        throw new HttpsError("out-of-range", "الرصيد الناتج يتجاوز الحد الرقمي الآمن.");
+      }
+      if (error instanceof Error && error.message === "WALLET_CREDIT_IDEMPOTENCY_CONFLICT") {
+        throw new HttpsError("already-exists", "مكافأة دورة البريد مسجلة مسبقاً.");
+      }
+      throw error;
+    }
+
     transaction.update(cycleRef, {
       status: "rewarded",
       verifiedAt,
       rewardedAt: verifiedAt,
+      renewalDueAt: Timestamp.fromMillis(nextRenewalAtMs),
       updatedAt: verifiedAt,
-    });
-    transaction.update(userRef, {
-      coins: newBalance,
-      emailVerified: true,
-      emailVerifiedAt: verifiedAt,
-      emailVerificationCycleId: cycleId,
-      emailVerificationCycleStartedAt: Timestamp.fromMillis(startedAtMs),
-      emailVerificationCycleExpiresAt: Timestamp.fromMillis(expiresAtMs),
-      emailVerificationRenewalPendingCycleId: FieldValue.delete(),
-      emailVerificationRenewalPendingEmail: FieldValue.delete(),
-      emailVerificationRenewalStartedAt: FieldValue.delete(),
-      updatedAt: FieldValue.serverTimestamp(),
-    });
-    transaction.create(ledgerRef, {
-      type: "email_verification_reward",
-      direction: "credit",
-      amount: EMAIL_VERIFICATION_REWARD_COINS,
-      reason: "verified_email_renewal_cycle",
-      cycleId,
-      cycleSequence: cycle.sequence,
-      idempotencyKey: cycleId,
-      createdAt: verifiedAt,
     });
     transaction.create(db.collection("verificationAuditLogs").doc(ledgerRef.id), {
       actorUid: uid,
@@ -2458,9 +2480,11 @@ export const completeEmailVerificationRenewal = onCall(async (request) => {
       verified: true,
       rewardGranted: true,
       rewardAmount: EMAIL_VERIFICATION_REWARD_COINS,
-      newBalance,
+      newBalance: walletCredit.balanceAfter,
       cycleId,
-      expiresAtMs,
+      verifiedAtMs: nowMs,
+      expiresAtMs: nextRenewalAtMs,
+      nextRenewalAtMs,
     };
   });
 });

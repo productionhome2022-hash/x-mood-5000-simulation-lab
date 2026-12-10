@@ -76,8 +76,13 @@ test("fresh email link renewal credits 500 BetaCoins once and starts the next 90
     assert.equal(member.emailVerificationSequence, 2);
     assert.equal(member.emailVerificationCycleId, started.cycleId);
     assert.equal(member.emailVerificationRenewalPendingCycleId, undefined);
-    assert.ok(member.emailVerificationCycleExpiresAt.toMillis() > Date.now());
-    assert.equal(completed.nextRenewalAtMs, completed.verifiedAtMs + 90 * 24 * 60 * 60 * 1000);
+    const verifiedAtMs = completed.verifiedAtMs;
+    const expectedNextRenewalAtMs = verifiedAtMs + 90 * 24 * 60 * 60 * 1000;
+    assert.equal(completed.nextRenewalAtMs, expectedNextRenewalAtMs);
+    assert.equal(completed.expiresAtMs, expectedNextRenewalAtMs);
+    assert.equal(member.emailVerificationCycleStartedAt.toMillis(), verifiedAtMs);
+    assert.equal(member.emailVerificationCycleExpiresAt.toMillis(), expectedNextRenewalAtMs);
+    assert.equal(member.emailVerificationEnforcementStatus, "active");
 
     const cycle = (await cycleRef.get()).data();
     assert.equal(cycle.status, "rewarded");
