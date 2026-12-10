@@ -25,7 +25,7 @@
 - معرف الإصدار: `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`.
 - الدستور المستقل الكامل: [دستور X-MOOD PLATFORM — 10 ديسمبر 2026](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md).
 - يتكون من 75 مادة مرقمة، وهو المرجع الأعلى الحالي؛ دستور 9 ديسمبر والقرارات السابقة محفوظة كسجلات تاريخية فقط ولا تحكم الأعمال الجديدة.
-- ختم التوثيق: `2026-12-10 05:13:50 Asia/Damascus (+03:00)`.
+- ختم التوثيق: `2026-12-10 05:26:27 Asia/Damascus (+03:00)`.
 
 ## الهوية التقنية وأصول العلامة المعتمدة
 
@@ -132,8 +132,8 @@
 <!-- XMOOD_LIVING_CONSTITUTION_SYNC_START -->
 ## X-MOOD PLATFORM Living Constitution & Real-Time Status
 - **Authoritative Living Constitution:** [Open the complete constitution](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md) (75 numbered articles plus Article 68 bis; `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`)
-- **Last Synchronized Timestamp:** `2026-12-10 05:13:50 Asia/Damascus (+03:00)`
-- **Constitution Git Blob SHA:** `90b878375c577e2bb0d876fba38da06501e7daae`
+- **Last Synchronized Timestamp:** `2026-12-10 05:26:27 Asia/Damascus (+03:00)`
+- **Constitution Git Blob SHA:** `f71170b316a8893a4e025801a768eed3b3fe9c72`
 - **Enforced Branch:** `main` only in both official repositories.
 - **Universal Test Rule:** Every action/change/addition/deletion/modification/fix/feature/section/decision/policy/documentation/configuration/build/push requires running every safe, available, applicable GitHub test and check in each affected repository, including all active Actions/CI tests, security/dependency audits, CodeQL, quality/static analysis, governance checks, and manual checks. No selective omission.
 - **Required Evidence:** Review every run, job, step, and relevant log; record commit SHA, links, and PASS/FAIL/PENDING/CANCELLED/SKIPPED/NOT RUN/BLOCKED. Fix failures and rerun the complete required suite. No task closes with an unrun safe available check.
