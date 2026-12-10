@@ -9,12 +9,20 @@
 - صاحب القرار النهائي: **Super Owner**
 - الدستور الحاكم الوحيد: [دستور X-MOOD PLATFORM — 10 ديسمبر 2026 (75 مادة)](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md)
 
+## إلزامية المرجعية أثناء التنفيذ
+
+- المرجع الأعلى الوحيد هو دستور 10 ديسمبر 2026 الكامل، معرف الإصدار `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`. يجب قراءته قبل أي تنفيذ أو مراجعة أو تعديل أو بناء أو اختبار أو توثيق.
+- تعليمات التنفيذ الملزمة موجودة في [AGENTS.md](AGENTS.md) و[سياسة الحوكمة والمزامنة](docs/governance/EXECUTION_GOVERNANCE_AND_SYNC_POLICY_2026-12-10.md).
+- بعد كل مهمة أو دفع أو بناء أو اختبار أو تغيير: حدّث ختم الدستور بتوقيت دمشق الفعلي، وحدّث Git Blob SHA في هذا README، وانشر الدستور وREADME في المستودعين على `main`، ثم افحص GitHub Actions وسجّل النتيجة الفعلية.
+- يجب أن تتطابق نسختا الدستور حرفياً وبصمة Git Blob SHA بين المستودعين. فحص الحوكمة الآلي يتحقق من تحديث الدستور وREADME ومن تطابق النسختين.
+- عند الخطأ أو التعارض أو الشك أو الحاجة إلى موافقة مستقلة، أوقف الإجراء المعني وارجع إلى Super Owner. لا تستخدم فرعاً آخر ولا تنفذ إجراءً محمياً دون موافقته المحددة.
+
 ## المرجعية الحاكمة الحالية
 
 - معرف الإصدار: `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`.
 - الدستور المستقل الكامل: [دستور X-MOOD PLATFORM — 10 ديسمبر 2026](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md).
 - يتكون من 75 مادة مرقمة، وهو المرجع الأعلى الحالي؛ دستور 9 ديسمبر والقرارات السابقة محفوظة كسجلات تاريخية فقط ولا تحكم الأعمال الجديدة.
-- ختم التوثيق: `2026-12-10 02:56:11 Asia/Damascus (+03:00)`.
+- ختم التوثيق: `2026-12-10 03:05:41 Asia/Damascus (+03:00)`.
 
 ## الهوية التقنية وأصول العلامة المعتمدة
 
@@ -39,7 +47,7 @@
 
 ## مكافآت التحقق — المرجع الحاكم
 
-تحكم مكافآت التحقق المادتان **50 و51** من الدستور الأعلى الكامل المرتبط أعلاه، ويكملهما [قرار Super Owner لتجديد البريد والبيومتري وإنفاذ الحظر](docs/governance/OWNER_DECISION_2026-12-09_EMAIL_AND_BIOMETRIC_VERIFICATION_ENFORCEMENT.md).
+تحكم مكافآت التحقق المادتان **50 و51** من الدستور الأعلى الكامل المرتبط أعلاه، وتُحفظ قرارات 9 ديسمبر ومذكرات 8 ديسمبر كسجلات تاريخية لمصدر القرار فقط؛ ولا تملك سلطة مستقلة أو تكمل الدستور الحالي، ويُرجع في جميع الأحوال إلى المادتين 50 و51 من دستور 10 ديسمبر.
 
 - البريد الإلكتروني إلزامي عند إنشاء الحساب: **500 BetaCoins** فور أول تحقق ناجح مؤكد خادمياً، ثم **500 BetaCoins** عند كل تجديد ناجح بعد **90 يوماً كاملة** من آخر تحقق ناجح. عند انتهاء الدورة دون تجديد يصدر إنذار وتبدأ مهلة **72 ساعة**؛ وبعدها يُحظر الحساب خادمياً حتى نجاح التحقق. هذا تعليق وصول وليس حذفاً للحساب.
 - التوثيق البيومتري اختياري بعد توثيق البريد، ويتطلب موافقة صريحة، وصوتاً لا يتجاوز **20 ثانية** بعبارة معتمدة بلغة التطبيق المختارة (العربية أو الإنجليزية أو الفرنسية أو الإسبانية)، وفيديو حياً مدته **3–5 ثوانٍ**.
@@ -72,16 +80,16 @@
 هذا README لا يعلن تشغيل محاكاة 5000 شخصية أو اكتمال اختبارات أو اعتماد إنتاجي. تُوثق النتائج الفعلية بأدلتها.
 
 
-## أحدث قرار للهوية وزر التثبيت — 9 ديسمبر 2026
+## السجل التاريخي لقرار الهوية وزر التثبيت — 9 ديسمبر 2026
 
-المرجع الملزم الأحدث: [قرار Super Owner بشأن استخدام الشعار الكامل الأصلي كأيقونة لجميع التطبيقات والواجهات، وإضافة زر مستقل «تثبيت المنصة على جهازي» أسفل خيارات Android APK وiOS وPWA في شاشة الدخول](docs/governance/OWNER_DECISION_2026-12-09_COMPLETE_LOGO_ICONS_AND_LOGIN_INSTALL_BUTTON.md). يحسم القرار أي تعارض سابق بشأن استخدام الرمز المنفرد، ويقتصر تكييف الشعار على المساحة والخلفية والمقاسات التقنية. توثيق القرار لا يثبت اكتمال التنفيذ أو الاختبارات.
+الوثيقة المرتبطة أدناه سجل تاريخي لمصدر القرار السابق. لا تُعامل كمرجع حاكم أو ملزم مستقل؛ المرجع الحالي هو دستور 10 ديسمبر 2026، وبالأخص مواده 16–22 و32–36. أي تعارض يُحسم حصراً وفق الدستور الحالي.
 
 
 ## المرجع التنفيذي النافذ — نقطة البدء الإلزامية
 
 قبل أي تعديل أو مراجعة أو استكمال مستقبلي، ابدأ بقراءة [دستور 10 ديسمبر 2026 الكامل](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md). تُستخدم [المرجعية التنفيذية السابقة](docs/governance/CURRENT_EXECUTIVE_BASELINE.md) و[سجل القرارات السابق](docs/governance/DECISION_REGISTER.md) كسجلات تاريخية فقط، ولا يملكان سلطة حاكمة مستقلة بعد الدستور الجديد. لا تستعد التعليمات من المحادثات القديمة أو من وثيقة تاريخية منفردة.
 
-- [القرار الملزم للشعار الكامل وتوزيع التطبيقات وزر التثبيت — 9 ديسمبر 2026](docs/governance/OWNER_DECISION_2026-12-09_COMPLETE_LOGO_ICONS_AND_LOGIN_INSTALL_BUTTON.md).
+- [السجل التاريخي لقرار الشعار والتثبيت — 9 ديسمبر 2026](docs/governance/OWNER_DECISION_2026-12-09_COMPLETE_LOGO_ICONS_AND_LOGIN_INSTALL_BUTTON.md) — محفوظ تاريخياً ولا يملك سلطة مستقلة بعد دستور 10 ديسمبر.
 - الموقع الرسمي هو المصدر الوحيد لتنزيل Android APK والوصول إلى PWA. يستخدم APK هوية التوقيع الأصلية التي اعتمدها Super Owner والمحفوظة في الإعداد الآمن؛ لا يُطلب مفتاح بديل ولا تُنشأ هوية جديدة. لا يُفعّل رابط APK العام إلا بعد إثبات سلامة الإصدار وتوقيعه وتوافقه.
 - خيار PWA يفتح تطبيق الويب مباشرة. خيار iOS يعرض رسالة قصيرة «قريباً» ويوجه إلى PWA أو تعليمات التثبيت الملائمة للمتصفح، بما فيها Safari على iPhone/iPad.
 - زر «تثبيت المنصة على جهازي» مستقل أسفل الخيارات الثلاثة، ويستدعي نافذة التثبيت الأصلية بعد نقرة المستخدم إذا كانت متاحة؛ وإلا يعرض تعليمات مناسبة. لا لوحة تثبيت تلقائية.
@@ -108,6 +116,8 @@
 
 ## سجل تاريخي لقرار Super Owner — 9 ديسمبر 2026 (OWNER_DECISION_2026-12-09_AUTO_INSTALL_PROMPT_AND_UNIFIED_DISTRIBUTION)
 
+> هذا القسم أرشيف تاريخي فقط؛ لا يمثل سياسة تشغيلية حالية ولا يتقدم على دستور 10 ديسمبر 2026.
+
 هذا القرار محفوظ كسجل تاريخي، وتُطبّق حالياً أحكام دستور 10 ديسمبر 2026 عند أي تعارض.
 
 - **المصدر الرسمي الموحد للتنزيل والتوزيع:** موقع **X-MOOD PLATFORM** الرسمي ونطاقه المعتمد هما المصدر الأساسي والرسمي لتنزيل **Android APK** والوصول إلى **PWA** ومسار **iOS**، مع السماح بالتحميل عبر الموقع الرسمي للمنصة وأي مصادر موثوقة يعتمدها ويسمح بها **Super Owner** من خلال الموقع الرسمي للمنصة.
@@ -118,9 +128,11 @@
 
 <!-- XMOOD_LIVING_CONSTITUTION_SYNC_START -->
 ## X-MOOD PLATFORM Living Constitution & Real-Time Status
-- **Authoritative Living Constitution:** [`docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md`](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md) (75-article constitution; identifier: `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`)
-- **Last Synchronized Timestamp:** `2026-12-10 02:56:11 Asia/Damascus (+03:00)`
-- **Constitution SHA-256:** `7ca3d4d80d95e53566cf900025005e61e854110ee3d7a54e8e6ba2d59d34a506`
-- **Enforced Branch:** `main` only across `x-mood-platform` and `x-mood-5000-simulation-lab`
-- **Active Sovereign Mandates:** Real-time synchronized updates across both repositories and both `README.md` files; immediate stop and return to Super Owner on any error or conflict; mandatory compliance by Gemini, ChatGPT, Codex, and all tools/developers; workflow log inspection after every push; manual + OS/browser auto-translation (`ar`, `en`, `fr`, `es`, `RTL/LTR`); official domain & approved sources distribution; auto-install banner + standalone install button + standalone PWA; signed Android APK release readiness with deferred Google Play; iOS coming-soon notice with smart PWA redirect; English-only Termux commands.
+- **Authoritative Living Constitution:** [Open the complete constitution](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md) (75 articles; `XMOOD-SUPREME-GOVERNANCE-20261210-75ARTICLES-FINAL`)
+- **Last Synchronized Timestamp:** `2026-12-10 03:05:41 Asia/Damascus (+03:00)`
+- **Constitution Git Blob SHA:** `113f860f476949a1d832be810dad576ac52d9db1`
+- **Enforced Branch:** `main` only in both official repositories.
+- **Permanent Execution Rule:** Read the complete constitution before every task. After every task, build, test, policy change, or push, update the constitution seal and both root README files in both repositories, then inspect GitHub Actions.
+- **Automated Governance Gate:** `.github/workflows/constitution-governance.yml` validates the 75-article document, README metadata, main-only execution, and byte-for-byte parity with the counterpart repository.
+- **Conflict Rule:** Stop immediately and return to Super Owner on any error, ambiguity, policy conflict, or missing independent approval.
 <!-- XMOOD_LIVING_CONSTITUTION_SYNC_END -->
