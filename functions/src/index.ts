@@ -2218,7 +2218,7 @@ export const reviewSafetyCase = onCall(async (request) => {
 
 
 /**
- * Starts a fresh email ownership challenge after three calendar months from the last successful verification.
+ * Starts a fresh email ownership challenge after 90 complete days from the last successful server verification.
  * Firebase Auth is temporarily marked unverified so the member must redeem a
  * fresh provider-issued email action link before the renewal reward is credited.
  */
