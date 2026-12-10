@@ -4,23 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "functions/src/index.ts"
-      - "functions/src/x_mood_media_plane.ts"
-      - "functions/src/media.ts"
-      - "functions/src/privacy-acknowledgement.ts"
-      - "functions/test/integration/media-callables.integration.test.js"
-      - "functions/test/integration/direct-message-deletion.integration.test.js"
-      - "functions/test/integration/media-legal-hold.integration.test.js"
-      - "functions/test/integration/member-profile-media.integration.test.js"
-      - "functions/test/integration/guest-privacy.integration.test.js"
-      - "functions/test/media-emulator-contract.test.js"
-      - "functions/test/privacy-acknowledgement.test.js"
-      - "functions/package.json"
-      - "functions/package-lock.json"
-      - "firebase.json"
-      - "functions/test/x_mood_media_plane.test.js"
-      - ".github/workflows/lab-media-plane-rename-regression.yml"
   workflow_dispatch:
 
 permissions:

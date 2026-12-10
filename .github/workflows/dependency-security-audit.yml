@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "functions/package.json"
-      - "functions/package-lock.json"
-      - ".github/workflows/dependency-security-audit.yml"
   workflow_dispatch:
 
 permissions:
