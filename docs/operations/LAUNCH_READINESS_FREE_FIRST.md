@@ -1,3 +1,7 @@
+> **HISTORICAL / SUBORDINATE DOCUMENT CONTROL — 11 DECEMBER 2026:** This launch-readiness report is historical only; its launch recommendations do not authorize deployment, production or live services. The current governing source is [the complete X-MOOD PLATFORM constitution](../governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md), identifier `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`, including Articles 1–81 and Article 68 bis. Historical text and past results are preserved as evidence only.
+
+---
+
 # X-MOOD PLATFORM launch readiness — free-first execution plan
 
 **Repository:** productionhome2022-hash/x-mood-platform  
@@ -91,8 +95,8 @@ Do not create duplicate authoritative data stores or move wallet, entitlement, p
 
 ### F. Mobile and release
 
-- Preserve Android package com.X-MOOD PLATFORM.platform.app and the established signing certificate.
-- Preserve iOS bundle ID com.X-MOOD PLATFORM.platform.app and its Firebase registration.
+- Preserve Android package com.mawdda.platform.app and the established signing certificate.
+- Preserve iOS bundle ID com.mawdda.platform.app and its Firebase registration.
 - Build release APK/AAB only with owner-provisioned signing material in protected CI secrets.
 - Verify package identity, Firebase environment, signatures, checksums, malware scan and artifact metadata.
 - Distinguish successful build from installation, real-device acceptance and store approval.
