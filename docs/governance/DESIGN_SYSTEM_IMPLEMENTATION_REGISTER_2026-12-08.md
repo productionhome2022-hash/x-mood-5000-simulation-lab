@@ -1,4 +1,4 @@
-> **HISTORICAL / SUPERSEDED — 11 DECEMBER 2026:** Its evidence remains historical. Current logo, symbol, cinematic scene, screen composition and navigation requirements are governed by Article 81; no older logo policy may override it. It is not an independent current authority. The sole governing source is [the complete X-MOOD PLATFORM constitution](../governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md), identifier `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`. Any conflict is resolved by the complete constitution and the latest explicit Super Owner order.
+> **HISTORICAL DESIGN IMPLEMENTATION REGISTER — CLAUSE-SPECIFIC SUPERSESSION — 11 DECEMBER 2026:** This 8 December register preserves dated design implementation evidence. Article 81 supersedes only conflicting logo, icon, cinematic-asset, screen-composition, navigation and identity provisions. Other previously approved non-conflicting design-system requirements remain supplemental where Article 81 is silent, have not been withdrawn or superseded by later explicit Super Owner decisions, and do not conflict with the Constitution. This register is not proof that a listed UI item is currently implemented.
 
 ---
 
@@ -336,3 +336,12 @@ The governance enforcement stage on `c77522471b7354064c06ed6cf3d1c84ff06c74be` f
 The four protected suites `test:media-signed-urls-http`, `test:signed-urls-http`, `test:retention-gcs` and `test:media-scanner-live-e2e` remain explicitly **NOT RUN**. Production, Firebase Live, physical-device, signing/release and 5,000-person simulation workflows were not invoked.
 
 Earlier failed governance/analysis attempts remain historical FAIL records; they were corrected in subsequent commits and are not reclassified. The final engineering source commit above is the validated PASS baseline. The final documentation reconciliation commit will itself receive a fresh workflow review.
+
+
+## 12. 12 December 2026 — Article 81 System-theme enforcement and legacy icon cleanup
+
+- Source review found that `ThemeMode.system` was passed directly to `MaterialApp.themeMode`, allowing OS-dependent appearance and potentially a light theme. This contradicted Article 81's fixed mapping: Light=day and Dark/System=night.
+- Added `AppThemeService.effectiveMode` and wired `MaterialApp` to it. The selected System option remains visible/persisted as System, while its effective ThemeData is always Dark. Explicit Light and Dark selections remain unchanged.
+- Added Flutter regression coverage for fresh System selection, persisted System selection, and explicit Light/Dark choices. Added source-contract coverage for canonical native labels, full-logo icon generator source, required day/night assets, and absence of obsolete public heart SVG assets.
+- Removed unused legacy heart-mark files from active `web/`: `web/mawdda-app-icon.svg`, `web/icons/mawdda-192.svg`, and `web/icons/mawdda-512.svg`. Historical records and protected technical identifiers are unchanged.
+- Exact-commit Flutter/CI results remain pending until triggered Workflows finish; no visual/device test or production action is claimed.
