@@ -1,3 +1,7 @@
+> **DOCUMENT CONTROL — 11 DECEMBER 2026:** This company identity document must keep Production Home Company separate from X-MOOD PLATFORM. Product naming and platform logo use are governed by Article 81; corporate identity remains separate and must use only verified company assets. The complete current governing reference is [X-MOOD PLATFORM Supreme Constitution](../governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md), identifier `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`. This file is subordinate and cannot override it.
+
+---
+
 # — 2026
 
 ** :** Super Owner .
@@ -6,7 +10,7 @@
 - : X-MOOD PLATFORM
 - / WhatsApp: +963 983 617 960
 - : productionhome2022@gmail.com
-- X-MOOD PLATFORM : admin@X-MOOD PLATFORM-app.com
+- X-MOOD PLATFORM : [platform mailbox not verified — do not use or publish]
 
 - : `231298.jpg`
 - : JPEG
@@ -40,3 +44,12 @@ Super Owner / .
 - Markdown `docs/`.
 - Git / Word PDF .
 - PDFs .
+
+## Current product/company identity control — 11 December 2026
+
+The legal company identity is `Production Home Company`. The platform/product identity is exactly `X-MOOD PLATFORM`. They are distinct legal and visual identities. Use the verified company logo only for company identity and the original complete X-MOOD PLATFORM logo only for product identity. This note does not change corporate legal details, executed agreements, or company-logo assets.
+
+
+## Current product/company identity control — 11 December 2026
+
+The legal company identity is `Production Home Company`. The product identity is exactly `X-MOOD PLATFORM`, English only. Keep the corporate identity and platform identity, logos, contracting parties and contact destinations separate. The platform email mailbox has not been verified in this record; do not invent or publish one. The complete constitution and Article 81 govern product naming and logo use.
