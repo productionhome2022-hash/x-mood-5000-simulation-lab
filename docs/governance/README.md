@@ -38,3 +38,22 @@
 ## أدلة التنفيذ
 
 التوثيق لا يثبت تنفيذ الميزة. يجب تسجيل نتائج Local وCI وEmulators وFirebase Emulator وLoad وPhysical وProduction بصورة منفصلة. لا يُعلن PASS دون دليل فعلي.
+
+
+## Current documentation and legal alignment — 11 December 2026
+
+- [Constitutional documentation and legal alignment audit](CONSTITUTIONAL_DOCUMENTATION_AND_LEGAL_ALIGNMENT_2026-12-11.md).
+- [Canonical nomenclature and role catalog](../MAWADDA_CANONICAL_NOMENCLATURE_AND_ROLE_CATALOG_2026.md).
+- [Contracts and governance register](../MAWADDA_CONTRACTS_AND_GOVERNANCE_REGISTER_2026.md).
+- [Contract access and lifecycle governance](../LEGAL_CONTRACT_ACCESS_AND_LIFECYCLE_GOVERNANCE_2026.md).
+
+Legacy filenames and archived report wording are evidence/path identifiers only, not current product identity or governing policy. The full constitution controls.
+
+
+## Current repository and approval policies
+
+- [Deployment Approval and Repository Scope Policy](DEPLOYMENT_APPROVAL_POLICY.md).
+- [Dual-Repository Documentation and Evidence Policy](DUAL_REPOSITORY_REPORTING_POLICY.md).
+- [Platform Identity and Service Guide](VISION_AND_PLATFORM_GUIDE.md).
+
+These policies are subordinate summaries. Article 76 makes the lab documentation-only; Articles 67, 70 and 77 govern protected operations and non-production test boundaries.
