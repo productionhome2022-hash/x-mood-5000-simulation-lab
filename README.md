@@ -17,6 +17,7 @@
 - [دليل الحوكمة وسجل المرجعيات التاريخية](docs/governance/README.md).
 - تعليمات التنفيذ الملزمة موجودة في [AGENTS.md](AGENTS.md) و[سياسة الحوكمة والمزامنة](docs/governance/EXECUTION_GOVERNANCE_AND_SYNC_POLICY_2026-12-10.md).
 - بعد كل مهمة أو دفع أو بناء أو اختبار أو تغيير: حدّث ختم الدستور بتوقيت دمشق الفعلي، وحدّث Git Blob SHA في هذا README، وانشر الدستور وREADME في المستودع الأساسي للأعمال الهندسية، وفي المختبر للتوثيق فقط على `main`، ثم افحص GitHub Actions وسجّل النتيجة الفعلية.
+- صلاحيات GitHub Actions وCI تُحدد لكل Workflow بحسب الحاجة؛ لا يوجد حظر عام على الكتابة الآلية أو Commit/Push، وتُمنح صلاحيات الكتابة المحدودة فقط للمهام المصرح بها، بينما تبقى بوابات التحقق وعمليات الفحص البحتة read-only.
 - يجب أن تتطابق نسختا الدستور حرفياً وبصمة Git Blob SHA بين المستودعين.
 - تحدد المادة 76 المستودع الأساسي وحده للبناء والتطوير وإصلاح الأكواد والثغرات والفجوات والاختبارات الهندسية. ويتوقف ذلك كله في مستودع المختبر حتى أمر جديد مستقل من Super Owner، مع استمرار تحديث الدستور والسياسات وREADME وسجلات الأعمال المنجزة في المستودعين.
 
@@ -24,12 +25,25 @@
 - **حظر البناء والتطوير:** يُمنع منعاً باتاً أثناء البناء والتطوير طلب اختبارات الأجهزة الفعلية أو النشر أو تشغيل الإنتاج/Firebase Live أو أي اختبار يستلزمها. تقتصر المرحلة على التطوير والاختبارات المحلية وCI والمحاكيات المصرح بها غير المرتبطة بتلك الإجراءات؛ ولا يبدأ انتقال لاحق إلا بمبادرة وقرار مستقل من Super Owner بعد انتهاء التطوير.
 - **محاكاة 5,000 شخصية:** يُحظر طلبها أو اقتراحها أو تهيئتها أو تشغيلها أو استئنافها أثناء التطوير. لا يُفتح هذا المسار إلا بعد الرجوع إلى Super Owner والحصول على موافقته المستقلة الصريحة والمسبقة والمحددة.
 
+
+## Current documentation, brand and legal alignment — 11 December 2026
+
+- Current alignment register: [Constitutional Documentation and Legal Alignment Audit](docs/governance/CONSTITUTIONAL_DOCUMENTATION_AND_LEGAL_ALIGNMENT_2026-12-11.md).
+- Canonical names and roles: [Nomenclature and Role Catalog](docs/MAWADDA_CANONICAL_NOMENCLATURE_AND_ROLE_CATALOG_2026.md).
+- Administrative terminology compatibility reference: [Canonical Administrative Terminology](docs/MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md).
+- Current deployment/repository boundary: [Deployment Approval Policy](docs/governance/DEPLOYMENT_APPROVAL_POLICY.md) and [Dual-Repository Reporting Policy](docs/governance/DUAL_REPOSITORY_REPORTING_POLICY.md).
+- Current product overview: [Platform Identity and Service Guide](docs/governance/VISION_AND_PLATFORM_GUIDE.md).
+- Contracts and governance: [Contracts Register](docs/MAWADDA_CONTRACTS_AND_GOVERNANCE_REGISTER_2026.md) and [Contract Access/Lifecycle Guide](docs/LEGAL_CONTRACT_ACCESS_AND_LIFECYCLE_GOVERNANCE_2026.md).
+- Product identity is exactly `X-MOOD PLATFORM`; `Production Home Company` remains a separate company identity. Use the original complete platform logo and the protected original cinematic assets under Article 81.
+- Legacy MAWADDA/MAWDDA filenames and historical report text are retained only as traceability identifiers; they are not current brand names or governing policies.
+- Executed agreements are not silently rewritten. Contract permissions and post-signature amendments follow Article 59; unverified platform contact addresses must not be published or used.
+
 ## المرجعية الحاكمة الحالية
 
 - معرف الإصدار: `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`.
 - الدستور المستقل الكامل: [دستور X-MOOD PLATFORM — 10 ديسمبر 2026](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md).
 - يتضمن المواد 1–81 والمادة 68 مكرر وجميع الأحكام والترويسات المعتمدة، وهو المرجع الأعلى الحالي؛ دستور 9 ديسمبر والقرارات السابقة محفوظة كسجلات تاريخية فقط ولا تحكم الأعمال الجديدة.
-- ختم التوثيق: `2026-12-11 13:15:57 Asia/Damascus (+03:00)`.
+- ختم التوثيق: `2026-12-11 18:00:51 Asia/Damascus (+03:00)`.
 
 ## المادة 77 — سياسة الاختبارات الإنتاجية وغير الإنتاجية
 
@@ -72,7 +86,7 @@
 
 الدستور الكامل المرتبط أعلاه هو المرجع الأعلى الحاكم للرؤية والهوية والسياسات والقرارات والصلاحيات والتنفيذ. يجب الرجوع إلى نصه الكامل، ولا يحل هذا README أو أي ملخص محله.
 
-المرجع المتخصص للمسميات والصلاحيات الإدارية: [MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md](docs/MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md).
+المرجع المتخصص للمسميات والصلاحيات الإدارية: [Canonical nomenclature and role catalog](docs/MAWADDA_CANONICAL_NOMENCLATURE_AND_ROLE_CATALOG_2026.md).
 
 الأدوار الرسمية: `Super Owner` و`Admin` و`Media Admin` والأعضاء وفق الاستحقاق. تُفرض الصلاحيات خادمياً، ويظل Super Owner صاحب القرار النهائي في السياسات والأسعار والمدد والقيم والصلاحيات والقبول.
 
@@ -223,7 +237,7 @@
 2. يُحظر أثناء التطوير تشغيل أي اختبار أو فحص يتصل بخدمات أو موارد إنتاجية حقيقية، بما في ذلك Firebase Production وGoogle Cloud Production وGoogle AI الفعلي وCloudflare Production وCloud Storage الإنتاجي أو أي مورد متصل ببيانات الأعضاء أو عمليات المنصة الحقيقية. يشمل الحظر القراءة والاستعلام والكتابة والتعديل والحذف والمعاملات واستهلاك الخدمات المدفوعة. عند الشك في عزل البيئة، لا يُشغّل الاختبار، وفق المادة 77.
 3. تُشغّل جميع الاختبارات والفحوص الآمنة والمتاحة والملائمة في المستودع الأساسي، بما فيها Unit وIntegration وWidget/Component وRegression وBuild وStatic Analysis وLint والأمان والاعتماديات وCodeQL والجودة والحوكمة وGitHub Checks والمحاكيات. تُصلح الإخفاقات ضمن الصلاحيات وتُعاد الفحوص المطلوبة كاملة، وفق المواد 68 و68 مكرر و70 و77.
 4. تُراجع جميع GitHub Actions Workflows التي أطلقها التغيير في المستودعين، مع فحص Runs وJobs وSteps والسجلات والأسباب الجذرية وربط كل نتيجة بـCommit SHA. تُصنف النتائج PASS/FAIL/PENDING/CANCELLED/SKIPPED/NOT RUN/BLOCKED، ولا يُعلن PASS دون دليل. في المختبر تُراجع التشغيلات التلقائية الناتجة عن التوثيق فقط، ولا تُشغّل فيه يدوياً اختبارات هندسية أو بنائية أو اختبارات كود أثناء التجميد، وفق المواد 68 و68 مكرر و76.
-5. GitHub Actions وCI للتحقق فقط؛ لا كتابة أو Commit أو Push أو تحديث مراجع Git آلياً، ولا نشر أو تعديل Firebase Live أو تغيير إعدادات محمية أو تحديث Lockfiles تلقائياً، وفق المادة 68 والترويسة التنفيذية.
+5. تُحدد صلاحيات GitHub Actions وCI بحسب وظيفة كل Workflow وحاجته الفعلية؛ ولا تفرض هذه المادة حظراً عاماً على الكتابة الآلية أو إنشاء Commit أو Push أو تحديث مراجع Git. يجوز للـWorkflow المصرح به صراحة، وفي حدود المهمة المعتمدة، تنفيذ كتابة آلية محدودة على `main` وإنشاء Commit وPush عند الحاجة، بأقل صلاحيات لازمة وعلى مستوى Job المحدد، مع حصر المسارات والتغييرات وتوثيق Commit SHA ومراجعة جميع النتائج. يُحظر Force Push وإعادة كتابة التاريخ، والتحديث الآلي لملفات Lock، والنشر أو تشغيل الإنتاج أو Firebase Live أو المساس بالإعدادات المحمية أو مفاتيح التوقيع أو البيانات والأرصدة الحقيقية. وتظل Workflows التحققية البحتة وبوابات الحوكمة التي لا تحتاج إلى الكتابة بصلاحية `contents: read` فقط، ولا يجوز لأي Workflow إخفاء الفشل أو تجاوز اختبارات المادة 68 مكرر.
 6. لا يُطلب أو يُقترح أو يُجدول أثناء التطوير اختبار أجهزة فعلية أو نشر أو تشغيل إنتاج أو Firebase Live أو خطوة تستلزم ذلك. لا تنشئ نتائج CI أو اكتمال البناء إذناً ضمنياً للانتقال؛ أي انتقال لاحق محكوم بمبادرة وقرار مستقل من Super Owner، وفق المواد 67 و70 و71 و77.
 7. يُحظر طلب أو اقتراح أو إعداد أو تهيئة أو تشغيل أو إعادة تشغيل أو استئناف محاكاة 5,000 شخصية أو مطالبة Super Owner بالموافقة عليها أثناء التطوير؛ ولا يفتح هذا المسار إلا وفق موافقة مستقلة صريحة ومسبقة ومحددة، مع بقاء الحظر التشغيلي أثناء التطوير نافذاً، وفق المواد 1 و67 و70 و76 و77.
 
@@ -1292,7 +1306,7 @@ Super Owner يملك الوصول الكامل.
 
 **واجب الصيانة الهندسية المستمرة:** يجب حصر المكونات البرمجية والوظائف والواجهات والاعتماديات والإعدادات والاختبارات والوثائق ذات الصلة بالتغيير، ومراجعة سلامتها وتوافقها مع الدستور والسياسات المعتمدة. تُسجل العيوب والتعارضات والتقادم والثغرات المكتشفة، وتُرتب حسب الخطورة والأثر، وتُعالج ضمن صلاحيات التطوير مع إضافة اختبارات منع التكرار. لا يجوز تجاهل عيب معروف أو إبقاء نتيجة متعارضة دون تفسير وخطة معالجة. ويجب أن تتضمن مراجعة العمل فحص الآثار الجانبية على الأقسام والميزات الأخرى والمستودع المقابل، لا الاقتصار على الملف المعدل وحده.
 
-**منع الكتابة الآلية إلى المستودعات:** تعمل جميع GitHub Actions وCI بوضع تحقق غير قادر على تعديل مستودع العمل؛ يمنع منحها صلاحية `contents: write` أو تنفيذ `git commit` أو `git push` أو تحديث أي مرجع Git. تقتصر خطوات توليد الأصول على التحقق من أن المخرجات مطابقة للأصول المعتمدة والملفات الملتزمة؛ وأي اختلاف يوقف الفحص ويُعالج ضمن Commit تطوير عادي يضم الدستور وREADME. كما يمنع تحديث ملفات lock تلقائياً أثناء CI، وتستخدم خطوات التثبيت أوامر فرض lockfile دون تغييره.
+**تنظيم الكتابة الآلية المصرح بها إلى المستودعات:** لا تفرض المادة حظراً عاماً على قدرة GitHub Actions أو CI أو أدوات الأتمتة المعتمدة على الكتابة أو إنشاء `git commit` أو تنفيذ `git push` أو تحديث مراجع Git. يجوز للـWorkflow الذي تتطلب مهمته المعتمدة ذلك أن ينفذ كتابة آلية محدودة على `main`، بشرط تحديد الغرض والمسارات مسبقاً، ومنح أقل صلاحية لازمة وعلى مستوى Job المحدد، ومنع Force Push وإعادة كتابة التاريخ، وإرفاق كل تغيير بـCommit قابل للمراجعة، وتضمين الدستور وREADME المتوافقين معاً في كل Commit وفق المواد 3 و79 و80. لا تمنح هذه الإجازة صلاحية عامة لكل Workflows؛ فالـWorkflows التي لا تحتاج إلى الكتابة، وبوابات الحوكمة والتحقق، تظل بصلاحية `contents: read` فقط. ويُحظر على أي Workflow تحديث ملفات Lock تلقائياً أو النشر أو تشغيل الإنتاج أو Firebase Live أو تغيير الإعدادات المحمية أو مفاتيح التوقيع أو المساس بالبيانات والأرصدة الحقيقية. وتظل جميع عمليات الكتابة خاضعة لأوامر Super Owner وحدود المواد 67 و70 و76 و77، وللمراجعة الإلزامية لجميع Runs وJobs وSteps بعد كل تغيير أو Push. وتقتصر خطوات توليد الأصول على التحقق من مطابقة المخرجات للأصول المعتمدة؛ وأي اختلاف يوقف الفحص ويُعالج ضمن تغيير موثق.
 
 بعد كل تغيير أو إضافة أو إصلاح أو تعديل سياسة أو توثيق أو بناء أو اختبار أو دفع، تُراجع جميع GitHub Actions Workflows التي شغّلها Commit التغيير في المستودعين. يجب فحص كل Run وJob وStep وحالته ونتيجته، وقراءة سجلات كل فشل أو إلغاء أو تعذر أو تخطٍّ غير متوقع، وتحديد السبب الجذري. تُصنف النتائج PASS وFAIL وPENDING وCANCELLED وSKIPPED وNOT RUN، ويُعاد فحص المعلق حتى ينتهي أو يوثق سبب تعطله. تُصلح الإخفاقات ضمن صلاحيات التطوير ثم يعاد الفحص، أو ترفع إلى Super Owner مع الدليل والإجراء المطلوب. لا يكفي نجاح Constitution Governance Gate وحده لإعلان نجاح التطبيق، ولا يُعلن إغلاق المهمة قبل مراجعة جميع Workflows وتوثيق روابطها وCommit SHA ونتائجها.
 
@@ -1666,8 +1680,8 @@ Super Owner يملك الوصول الكامل.
 - **حالة الوثيقة:** معتمدة ونافذة — الدستور الحي والمرجعية العليا الحاكمة (المواد 1–81 والمادة 68 مكرر، بكامل ترويساتها وأحكامها).
 - **معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`
 - **تاريخ الاعتماد والتثبيت (بتوقيت دمشق حصراً):** 10 ديسمبر 2026، 04:27:07 (`Asia/Damascus`).
-- **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-11 13:15:57 Asia/Damascus (+03:00) — توثيق نتائج الفحوص المرتبطة بعملية التصحيح وتثبيت بصمات النسخ المتزامنة.
-- **Commit SHA لعملية تصحيح الدستور والحوكمة — المستودع الأساسي:** `c76721249ae4a9047f83ab5fcb65f6cf145fd22c`.
+- **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-11 18:00:51 Asia/Damascus (+03:00) — مواءمة ختم README الجذري مع الدستور المضمن وسجل الحوكمة؛ تبقى مزامنة المستودع المختبري وصلاحيات المشرفين القانونيين ضمن الأعمال غير المكتملة.
+- **Commit SHA للتوضيح التنفيذي للمادة 68 — المستودع الأساسي:** `190798bae14bbdaaa5280a117f8d5d6358f74e5e` (التغيير الموضوعي؛ يتبعه Commit ختم ومزامنة).
 - **Commit SHA للمزامنة الوثائقية — المستودع المختبري:** `278184eb94922a86e89c5d65c33e8f900fb6e523`.
 - **نتائج GitHub Actions المرتبطة بعملية التصحيح — المستودع الأساسي:** PASS — Constitution Governance Gate [48761270161](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270161)، Flutter CI [48761270364](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270364)، Economy Regression [48761270183](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270183)، Dependency Security Audit [48761270222](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270222)، Media Scanner Regression [48761270335](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270335)، CodeQL JS/TS وActions [48761270257](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270257)، Domain Regression [48761270209](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270209). PENDING — Full Safe Functions Emulator Regression [48761270261](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48761270261) عند إعداد هذا الختم؛ لا يُحسب PASS قبل اكتماله.
 - **نتائج GitHub Actions المرتبطة بالمزامنة الوثائقية — المستودع المختبري:** PASS — Constitution Governance Gate [48761277227](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48761277227)، Dependency Security Audit [48761277100](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48761277100)، Email Verification Regression [48761277200](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48761277200)، Flutter Safe Regression [48761277047](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48761277047)، Media and Emulator Regression [48761277143](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48761277143). 5/5 تشغيلات مكتملة وناجحة.
@@ -1678,7 +1692,7 @@ Super Owner يملك الوصول الكامل.
 - **فجوة تنفيذية مفتوحة — Featured Ads:** لا يوجد مزود إثبات موثوق للرؤية والتشغيل يملأ `serverValidatedVisibility` أو `serverValidatedPlayback`؛ لذلك تبقى التسوية fail-closed ولا تُصرف BetaCoins من نبضات العميل. اجتازت اختبارات الانحدار العدائية على commit المصدر `9b9959f07f1bcf33a114977fb6b6dd2bdf9bbd80`، وأثبتت أن heartbeat لا يستطيع كتابة حقول الإثبات الخادمي وأن إكمال الجلسة لا ينشئ قيد محفظة دون الإثبات. كما اجتازت اختبارات حدود الفيديو التي ترفض القيم غير المحدودة أو الخارجة عن النطاق 0–100%. هذا يغلق فجوة قبول بيانات الإكمال غير الصالحة، لكنه لا يوفر مزود الإثبات الخارجي؛ تبقى ميزة المكافآت BLOCKED حتى توفر دليل موثوق قابل للتحقق خادمياً.
 - **المستودع الأساسي والفرع:** `productionhome2022-hash/x-mood-platform` — `main`.
 - **مستودع المختبر والفرع:** `productionhome2022-hash/x-mood-5000-simulation-lab` — `main`.
-- **نتيجة مطابقة نسختي الدستور:** PASS — تطابق Git Blob SHA والمحتوى الكامل بين المستودعين.
+- **نتيجة مطابقة نسختي الدستور لهذا التحديث:** BLOCKED — اكتمل تحديث المستودع الأساسي؛ تنتظر مطابقة المستودع المختبري الوثائقية في المرحلة الثانية وفق المادة 76، ولا يُدّعى اكتمال المزامنة قبل فحص الملفات الأربعة.
 
 **المرجعية العليا الحاكمة الوحيدة: X-MOOD PLATFORM — دستور 10 ديسمبر 2026 (المواد 1–81 والمادة 68 مكرر، بتوقيت دمشق).**
 
@@ -1686,11 +1700,11 @@ Super Owner يملك الوصول الكامل.
 
 - **Constitution path:** `docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md`
 - **Release identifier:** `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`
-- **Last governance seal:** `2026-12-11 13:15:57 Asia/Damascus (+03:00)`
+- **Last governance seal:** `2026-12-11 18:00:51 Asia/Damascus (+03:00)`
 
 
 
-- **Constitution Git Blob SHA:** `1bd119779a1892796c0ad42434dde4655f8c5660`
+- **Constitution Git Blob SHA:** `d83ca625e18aaaead646fa5224874bd043f11cd1`
 
 
 ## Governance verifier reliability correction — 2026-12-10 14:52:00 Asia/Damascus (+03:00)
