@@ -1,3 +1,7 @@
+> **HISTORICAL / SUBORDINATE DOCUMENT CONTROL — 11 DECEMBER 2026:** This execution plan is historical evidence only. It cannot authorize current branches, lab engineering, production access or 5,000-persona simulation. The current governing source is [the complete X-MOOD PLATFORM constitution](governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md), identifier `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`, including Articles 1–81 and Article 68 bis. Historical text and past results are preserved as evidence only.
+
+---
+
 # X-MOOD PLATFORM —
 : 2026-11-13
 : `codex/X-MOOD PLATFORM-full-platform-implementation`
@@ -169,7 +173,7 @@ Simulation Lab 48 . : Super Owner Android/Web/iOS/ .
 - Emulator Firebase/Google Cloud .
 - Google Cloud : IAM least privilege Cloud Run scanner Secret Manager logging/monitoring backup/restore Firebase. .
 
-** :** 48 . / / Firebase/Google Cloud IAM/Storage/Cloud Run Billing/Blaze / . iOS `com.X-MOOD PLATFORM.platform.app` . iOS .
+** :** 48 . / / Firebase/Google Cloud IAM/Storage/Cloud Run Billing/Blaze / . iOS `com.mawdda.platform.app` . iOS .
 
 ### 5. 48
 - UI .
@@ -202,7 +206,7 @@ Super Owner . :
 - non-production Auth/App Check/IAM/Firestore/Storage/Cloud Run/Secrets/Monitoring/Backup/Restore .
 - main / .
 
-** :** main Firebase/Google Cloud Billing/Blaze iOS `com.X-MOOD PLATFORM.platform.app` Super Owner . .
+** :** main Firebase/Google Cloud Billing/Blaze iOS `com.mawdda.platform.app` Super Owner . .
 
 - 48 : 5000 .
 - . commit SHA CI .
