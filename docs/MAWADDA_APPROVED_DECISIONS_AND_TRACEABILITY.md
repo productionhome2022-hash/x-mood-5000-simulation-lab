@@ -1,4 +1,21 @@
-> **HISTORICAL / SUPERSEDED — 11 DECEMBER 2026:** This document is retained for traceability only. Historical decisions are evidence only. A decision is current only if it remains approved and compatible with the current constitution. It is not a current governing policy or implementation instruction. The sole current source is [the complete X-MOOD PLATFORM constitution](governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md), identifier `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`, including Articles 1–81 and Article 68 bis. Any conflict is resolved by the complete constitution and the latest explicit Super Owner order.
+> **HISTORICAL APPROVED-DECISION REGISTER — CLAUSE-SPECIFIC RETENTION — 11 DECEMBER 2026:** This file records prior approved decisions and is not a parallel constitution. A decision expressly approved by Super Owner and recorded here remains supplemental and effective where the current Constitution is silent, it has not been withdrawn or superseded by a later explicit decision, and it does not conflict with the Constitution. Where the Constitution changes a decision, only the conflicting scope is superseded. Historical role names and branding in the entries are not current labels; current identity is `X-MOOD PLATFORM` and current formal roles are `Super Owner`, `Admin`, and `Media Admin`.
+
+---
+
+## Current Super Owner amendment — group-call limits and independent direct-call access (12 ديسمبر 2026 07:04:04, Asia/Damascus)
+
+This decision supersedes the conflicting scope of the 2026-11-18 owner amendment below and all earlier records that derive the group-audio maximum from rented-room capacity.
+
+- Group audio: maximum **five participants total**, including the initiator.
+- Group video: maximum **four participants total**, including the initiator.
+- These are fixed call maxima and are independent of `room.capacity`. Room membership and active rental remain separate eligibility checks; room capacity is not used to calculate or reduce the call maximum.
+- A member may be attached to only one active group call at a time. Being the creator, invited/added, or accepted participant establishes the group-call lock. While that lock is active, the member cannot start or be added to another group call.
+- The group-call lock does not prevent the member from initiating or accepting a direct one-to-one audio/video call with a friend in an eligible private chat.
+- Direct-call and group-call locks are independent, are stored in separate server-side namespaces, and must never overwrite or clear one another.
+- Direct calls remain exactly two participants. Group calls remain restricted to active rented private rooms; Public Rooms and Public Chats have no calls.
+- The provider remains X-MOOD PLATFORM; no external calling or media provider is introduced.
+- Existing owner-configured prices, durations, entitlements, consent, trusted media evidence, and settlement rules are unchanged. This decision changes only participant maxima, their independence from room capacity, and concurrency/lock semantics.
+- Documentation is not proof of implementation. Runtime, emulator and CI results must be recorded against exact commit SHAs.
 
 ---
 
