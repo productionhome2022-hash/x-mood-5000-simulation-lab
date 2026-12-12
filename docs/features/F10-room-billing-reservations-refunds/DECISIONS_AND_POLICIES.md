@@ -7,7 +7,7 @@
 - The authorized branch is `main` only. Do not create or use another branch; do not force-push or rewrite history.
 - All engineering, code, build, repair, security remediation and engineering tests occur only in `productionhome2022-hash/x-mood-platform`.
 - `productionhome2022-hash/x-mood-5000-simulation-lab` is documentation/synchronization-only under Article 76. No lab code, Workflow, configuration, build or engineering-test changes.
-- GitHub Actions/CI are read-only with respect to repository writes and lockfile changes. Review every triggered run, job, step and log against the exact commit SHA.
+- GitHub Actions/CI permissions are scoped per Workflow and Job under Article 68. There is no blanket prohibition on authorized automated writes, commits or pushes: a Workflow may write to `main` only when its approved task requires it, with predefined paths and least-privilege permissions at the Job level. Governance and validation gates, CodeQL and checks that do not need writes remain `contents: read`. No Force Push or history rewrite; no automatic Lockfile updates, deployment, production/Firebase Live, protected-setting changes or real-member/real-balance effects. Review every triggered run, job, step and log against the exact commit SHA.
 
 ## Protected technical identity and environments
 - Preserve Android/iOS package and bundle identity exactly as `com.mawdda.platform.app`; iOS test target: `com.mawdda.platform.app.RunnerTests`.
@@ -18,6 +18,10 @@
 
 ## Feature-policy precedence
 Feature-specific decisions remain applicable only to the extent that they are compatible with the complete constitution and current explicit Super Owner orders. This file does not independently authorize a permission, price, role, production operation, simulation, or implementation status. Server-side authorization and evidence-based verification remain mandatory.
+
+## Explicit policy and feature-history precedence
+
+Apply an explicit, current, governing text for the feature/service first. If no explicit governing text resolves the point, apply the latest approved and documented update in the records used to build that feature/service; never revive a superseded earlier implementation record. This rule cannot override the Constitution or a newer explicit Super Owner order. Price exception: every price is experimental under Article 44, even if an older feature document or catalog lists a numeric price. Duration exception: explicit governing durations remain unchanged; only durations without an explicit governing rule may be configured experimentally by Super Owner.
 
 ## Identity and terminology
 The product name is exactly `X-MOOD PLATFORM`, English only. Use the original complete platform logo and protected cinematic assets under Article 81. `Production Home Company` is a separate company identity. The only internal currency is `BetaCoins`.
