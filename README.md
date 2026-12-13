@@ -1,387 +1,20 @@
-> **Super Owner-approved identifiers verified against Termux CLI report — 13 December 2026:** Project Name=X-MOOD PLATFORM; Project ID=mawda-app-2026; Project Number=697303475139; lifecycleState=ACTIVE. Firebase Android App ID=1:697303475139:android:0aad1a52d2276f273ed376; Firebase iOS App ID=1:697303475139:ios:7be58cfe1ac9c4c23ed376; Firebase Web App ID=1:697303475139:web:8869603bda6f1a3c3ed376. Hosting Site ID=mawda-app-2026; default URL=https://mawda-app-2026.web.app; Hosting App ID=1:697303475139:web:8869603bda6f1a3c3ed376. Firebase Admin SA=firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com; Disabled=False; Unique ID=114820384974768871442. GitHub Actions deployer SA=github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com; Disabled=False; Unique ID=109189557268140644928. هذه القيم من تقرير Termux المباشر: gcloud projects describe وgcloud iam service-accounts list وfirebase apps:list وfirebase hosting:sites:list. رقم المشروع وأرقام App IDs متطابقة هنا جميعاً: 697303475139. لا تُعدّل أو تُطبّع أي جزء من App IDs.
+# X-MOOD PLATFORM
+**Constitution Git Blob SHA:** `6f1f24c27c56267c1beac20d1d9417b917e86423`.
 
-# X-MOOD Platform
+**المرجعية الدستورية الحالية:** النص الكامل أدناه هو النسخة المعتمدة الوحيدة، ومطابق لملف الدستور في `docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md` حرفياً وبايتياً.
 
-**الرؤية:** عالمك للتعارف والتواصل الاجتماعي وبوابتك للإعلان والاقتصاد والتكنولوجيا الرقمية.
+**مصدر المعرفات السحابية:** تقرير Termux الشامل `docs/technical-evidence/XMOOD-CONSOLIDATED-CLOUD-EVIDENCE-20261213-185012.md`، المستخرج بتاريخ `2026-12-13T18:50:12.599572+03:00` بتوقيت دمشق. المعرفات السحابية مدعومة بمخرجات مباشرة من منصاتها الأصلية مع Evidence item لكل قيمة. يتضمن ذلك Cloudflare Account ID المستخرج مباشرة في Evidence item 99؛ ولم يُجر أي تعديل على إعدادات Cloudflare.
 
-- الاسم الظاهر المعتمد بأمر Super Owner الأحدث: **X-MOOD Platform**
-- المستودع الأساسي: `productionhome2022-hash/x-mood-platform`
-- نطاق العمل: التطوير والبناء والإصلاح والاختبارات الهندسية في المستودع الأساسي فقط؛ مستودع المختبر للتوثيق ومزامنة الوثائق وسجلات الأعمال المنجزة فقط حتى أمر جديد من Super Owner.
-- فرع العمل المعتمد: `main`
-- صاحب القرار النهائي: **Super Owner**
-- هوية المالك الأعلى المعتمدة: حساب GitHub `productionhome2022-hash` والبريد `productionhome2022@gmail.com` والاسم المرتبط بـGmail `Production Home 2022`؛ وتشمل الحوكمة جميع المستودعات الحالية والمستقبلية ذات الصلة.
-- آخر ختم مزامنة وتنفيذ توثيقي: 2026-12-13 19:13:39 Asia/Damascus (+03:00).
-- ختم التوثيق: `2026-12-13 19:13:39 Asia/Damascus (+03:00)`.
-- **Last governance seal:** `2026-12-13 19:13:39 Asia/Damascus (+03:00)`
-- Constitution Git Blob SHA: `3b919487909129fd38defce4c48d8a1eabc9813f`
-- الدستور الحاكم الوحيد: [دستور X-MOOD PLATFORM — 10 ديسمبر 2026 (المواد 1–82 والمادة 68 مكرر)](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md)
+**Storage:** لم يقدم تقرير Termux اسم Bucket موثقاً؛ لذلك تبقى إعدادات وقيم Cloud Storage/Firebase Storage السابقة كما هي دون حذف أو استبدال أو إعادة تهيئة أو اختراع قيمة جديدة.
 
-## إلزامية المرجعية أثناء التنفيذ
-
-- **Call media provider emulator contract:** Server-side signed provider events, exact provider/deployment binding, replay protection, and connection intervals are exercised only in the Firestore Emulator. No production SFU/TURN deployment or production secret is configured.
-
-**مبدأ وحدة الجسم الدستوري وعدم الانتقاص:** الدستور جسم واحد كامل ومترابط من أول حرف في الترويسة إلى آخر حرف في آخر مادة؛ لا يجوز حذف أي جزء أو إسقاطه أو تجاهله أو اختصاره أو تجزئته أو الانتقاص من قوته. جميع المواد والأحكام والقرارات والسياسات المعتمدة تُقرأ وتُطبق كوحدة واحدة.
-
-- المرجع الأعلى الوحيد هو دستور 10 ديسمبر 2026 الكامل، معرف الإصدار `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`. يجب قراءته قبل أي تنفيذ أو مراجعة أو تعديل أو بناء أو اختبار أو توثيق.
-- [دليل الحوكمة وسجل المرجعيات التاريخية](docs/governance/README.md).
-- تعليمات التنفيذ الملزمة موجودة في [AGENTS.md](AGENTS.md) و[سياسة الحوكمة والمزامنة](docs/governance/EXECUTION_GOVERNANCE_AND_SYNC_POLICY_2026-12-10.md).
-- بعد كل مهمة أو دفع أو بناء أو اختبار أو تغيير: حدّث ختم الدستور بتوقيت دمشق الفعلي، وحدّث Git Blob SHA في هذا README، وانشر الدستور وREADME في المستودع الأساسي للأعمال الهندسية، وفي المختبر للتوثيق فقط على `main`، ثم افحص GitHub Actions وسجّل النتيجة الفعلية.
-- صلاحيات GitHub Actions وCI تُحدد لكل Workflow بحسب الحاجة؛ لا يوجد حظر عام على الكتابة الآلية أو Commit/Push، وتُمنح صلاحيات الكتابة المحدودة فقط للمهام المصرح بها، بينما تبقى بوابات التحقق وعمليات الفحص البحتة read-only.
-- يجب أن تتطابق نسختا الدستور حرفياً وبصمة Git Blob SHA بين المستودعين.
-- تحدد المادة 76 المستودع الأساسي وحده للبناء والتطوير وإصلاح الأكواد والثغرات والفجوات والاختبارات الهندسية. ويتوقف ذلك كله في مستودع المختبر حتى أمر جديد مستقل من Super Owner، مع استمرار تحديث الدستور والسياسات وREADME وسجلات الأعمال المنجزة في المستودعين.
-
-- عند الخطأ أو التعارض أو الشك أو الحاجة إلى موافقة مستقلة، أوقف الإجراء المعني وارجع إلى Super Owner. لا تستخدم فرعاً آخر ولا تنفذ إجراءً محمياً دون موافقته المحددة.
-- **حظر البناء والتطوير:** يُمنع منعاً باتاً أثناء البناء والتطوير طلب اختبارات الأجهزة الفعلية أو النشر أو تشغيل الإنتاج/Firebase Live أو أي اختبار يستلزمها. تقتصر المرحلة على التطوير والاختبارات المحلية وCI والمحاكيات المصرح بها غير المرتبطة بتلك الإجراءات؛ ولا يبدأ انتقال لاحق إلا بمبادرة وقرار مستقل من Super Owner بعد انتهاء التطوير.
-- **محاكاة 5,000 شخصية:** يُحظر طلبها أو اقتراحها أو تهيئتها أو تشغيلها أو استئنافها أثناء التطوير. لا يُفتح هذا المسار إلا بعد الرجوع إلى Super Owner والحصول على موافقته المستقلة الصريحة والمسبقة والمحددة.
-
-
-## Current documentation, brand and legal alignment — 12 December 2026
-
-- Current alignment register: [Constitutional Documentation and Legal Alignment Audit](docs/governance/CONSTITUTIONAL_DOCUMENTATION_AND_LEGAL_ALIGNMENT_2026-12-11.md).
-- Canonical names and roles: [Nomenclature and Role Catalog](docs/MAWADDA_CANONICAL_NOMENCLATURE_AND_ROLE_CATALOG_2026.md).
-- Administrative terminology compatibility reference: [Canonical Administrative Terminology](docs/MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md).
-- Current deployment/repository boundary: [Deployment Approval Policy](docs/governance/DEPLOYMENT_APPROVAL_POLICY.md) and [Dual-Repository Reporting Policy](docs/governance/DUAL_REPOSITORY_REPORTING_POLICY.md).
-- Current product overview: [Platform Identity and Service Guide](docs/governance/VISION_AND_PLATFORM_GUIDE.md).
-- سياسة مزود المكالمات: [CALLS_PROVIDER_AND_LIFECYCLE_POLICY_2026.md](docs/CALLS_PROVIDER_AND_LIFECYCLE_POLICY_2026.md) — خمسة للصوت وأربعة للفيديو.
-- سياسة مزود الإعلانات: [PLATFORM_ADVERTISING_PROVIDER_AND_SERVING_POLICY_2026.md](docs/PLATFORM_ADVERTISING_PROVIDER_AND_SERVING_POLICY_2026.md) — X-MOOD PLATFORM هي المزود الرئيسي والوحيد.
-- Contracts and governance: [Contracts Register](docs/MAWADDA_CONTRACTS_AND_GOVERNANCE_REGISTER_2026.md) and [Contract Access/Lifecycle Guide](docs/LEGAL_CONTRACT_ACCESS_AND_LIFECYCLE_GOVERNANCE_2026.md).
-- Product identity is exactly `X-MOOD PLATFORM`; `Production Home Company` remains a separate company identity. Use the original complete platform logo and the protected original cinematic assets under Article 81. Light uses the approved day scene; Dark and System always use the approved night scene. The native icon generator uses the complete original logo as its sole artwork source.
-- Legacy MAWADDA/MAWDDA filenames and archived historical brand wording are retained as traceability evidence, not current product identity. Earlier owner-approved decisions recorded in historical documents remain supplemental where the current Constitution is silent and they have not been withdrawn, superseded, or contradicted; a historical file is never a parallel constitution.
-- Executed agreements are not silently rewritten. Contract permissions and post-signature amendments follow Article 59; unverified platform contact addresses must not be published or used.
-
-## المرجعية الحاكمة الحالية
-
-- معرف الإصدار: `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
-- الدستور المستقل الكامل: [دستور X-MOOD PLATFORM — 10 ديسمبر 2026](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md).
-- يتضمن المواد 1–82 والمادة 68 مكرر وجميع الأحكام والترويسات المعتمدة، وهو المرجع الأعلى الحالي؛ دستور 9 ديسمبر والقرارات السابقة محفوظة كسجلات تاريخية فقط ولا تحكم الأعمال الجديدة.
-- ختم التوثيق: `2026-12-13 19:13:39 Asia/Damascus (+03:00)`.
-## المادة 77 — سياسة الاختبارات الإنتاجية وغير الإنتاجية
-
-يُحظر تشغيل أي اختبار أو فحص يتصل بخدمات أو موارد الإنتاج الحقيقية التي تستخدمها المنصة أو أعضاؤها، بما فيها Firebase Production وGoogle Cloud Production وGoogle AI الفعلي وCloudflare Production وCloud Storage الإنتاجي وأي خادم أو API أو قاعدة بيانات أو خدمة خلفية حقيقية. يشمل الحظر القراءة والكتابة والتعديل والحذف والمعاملات واستخدام بيانات الأعضاء أو أسرار الإنتاج.
-
-تظل الاختبارات المحلية والمحاكية والاختبارية المعزولة مسموحة، بما فيها Firebase Emulator ومحاكيات Google Cloud وGoogle AI وCloudflare وStorage وMock/Stub/Fake Services وبيئات Sandbox أو Non-production المعزولة التي لا تتصل بالإنتاج ولا تستخدم بياناته أو أسراره ولا تؤثر في المستخدمين أو الموارد الحقيقية. عند الشك في طبيعة البيئة أو عزلها، لا يُشغّل الاختبار حتى يتم التحقق من ذلك.
-
-عند كل تعديل برمجي أو تغيير في الأكواد أو بناء أو تطوير أو إصلاح، يجب تشغيل جميع الاختبارات والفحوص المسموحة والمتاحة والملائمة، بما فيها Unit وIntegration وWidget/Component وRegression وBuild وStatic Analysis وLint والأمان والاعتماديات والجودة والحوكمة وCodeQL واختبارات المحاكيات والبيئات غير الإنتاجية، إضافة إلى فحوص CI وGitHub Actions التي لا تتصل بالإنتاج. تُصلح الإخفاقات ويعاد الاختبار، وتوثق النتائج بدليل مرتبط بـCommit SHA.
-
-أي اختبار يتطلب خدمة أو مورداً إنتاجياً حقيقياً يُصنف BLOCKED أو NOT RUN ولا يُشغّل ولا يُسجل PASS. استخدام GitHub Actions أو CI مسموح فقط ما دامت خطواته لا تستدعي أسرار الإنتاج أو عناوينه أو بياناته أو خدماته الحقيقية. تظل المادة 76 نافذة: التطوير والاختبارات الهندسية في المستودع الأساسي فقط، والمختبر للتوثيق والمزامنة الوثائقية فقط.
-
-النص الكامل الملزم للمادة 77 موجود في نسخة الدستور الكاملة المضمنة أدناه، ويعلو على أي صياغة سابقة عامة قد تتعارض معه.
-
-## المادة 78 — الشمولية الدستورية وآلية إدماج السياسات والتعديلات
-
-الدستور بكامل أبوابه ومواده وبنوده وفقراته وعباراته وكلماته وحروفه هو المرجعية العليا الملزمة لجميع شؤون المنصة. ويُدمج كل تعديل معتمد في موضع الحكم القائم ليحل محله في نطاقه، أو يُنشأ له باب ورقم مادة جديدان إذا كان حكماً جديداً لا يقابله نص سابق. ولا ينفذ أي تعديل أو سياسة جديدة إلا بعد اعتماد صريح من Super Owner وإدماجها وتوثيقها ومزامنة النسخ والوثائق ذات الصلة. وعند التعارض، يوقف تطبيق الجزء المتعارض ويُحال إلى Super Owner للحسم. النص الكامل للمادة 78 وارد في نسخة الدستور الكاملة أدناه.
-
-## الهوية التقنية وأصول العلامة المعتمدة
-
-- معرف Android `namespace` و`applicationId` وحزمة Kotlin لـ`MainActivity` ومعرف iOS `PRODUCT_BUNDLE_IDENTIFIER` لهدف Runner: `com.mawdda.platform.app`.
-- معرف iOS للاختبارات فقط: `com.mawdda.platform.app.RunnerTests`.
-- معرف الحزمة ليس Firebase App ID؛ يجب الحفاظ على تسجيلات Firebase ومشروعات Production وNon-production منفصلة كما يلي:
-
-| البيئة | المنصة | Firebase Project | Firebase App ID |
-|---|---|---|---|
-| Production | Android | `mawda-app-2026` | `1:697303675139:android:0aa01a52d2276f273ed376` |
-| Production | iOS | `mawda-app-2026` | `1:697303675139:ios:7be58cfe1ac9c4c23ed376` |
-| Non-production | Android | `mawda-app-2026` | `1:12102454568:android:5f8907b71af845cfa2141d` |
-| Non-production | iOS | `mawda-app-2026` | `1:12102454568:ios:c03ae42bbcfca114a2141d` |
-
-- أصل الشعار الكامل: `assets/Xmodule platform logo web.webp` — Git Blob SHA: `18d4df6c72c1f9a4c8fc6bf3ebdf74d3abffff33`.
-- ملف الرمز المرفق `assets/Xmodule platform symbol web.webp` محفوظ ضمن الأصول، ولا ينشئ هوية أو أيقونة بديلة؛ أيقونة المنصة والتطبيقات تستخدم الشعار الكامل نفسه `assets/Xmodule platform logo web.webp` وفق المادة 81.
-- أصل Light: `assets/landing_cinematic_hero.webp` — Git Blob SHA: `d6e1cbc99cc54cdcbc27ae6f6291d5d1c1640f15`.
-- أصل Dark وSystem: `assets/file_000000006c9c8210a6de5d8d15df75c3.png` — Git Blob SHA: `0dde9d0b4ac663b7e31853804b0d3573333dff94`.
-- الأصول الأربعة أعلاه متحققة الوجود ومتطابقة بين المستودعين على `main`. يمنع استبدالها أو إعادة إنشائها دون قرار Super Owner.
-- يحظر ظهور المعرف الخاطئ `com.mawdda.platform.app` في الإعدادات الفعالة أو سكربتات التهيئة أو اختبارات العقود أو وثائق الإطلاق الحالية. تحفظ السجلات التاريخية دون تعديل.
-- المرجع الحاكم التفصيلي: **المادة 21** من [دستور X-MOOD PLATFORM الكامل](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md).
-
-## المرجعية والحوكمة
-
-الدستور الكامل المرتبط أعلاه هو المرجع الأعلى الحاكم للرؤية والهوية والسياسات والقرارات والصلاحيات والتنفيذ. يجب الرجوع إلى نصه الكامل، ولا يحل هذا README أو أي ملخص محله.
-
-المرجع المتخصص للمسميات والصلاحيات الإدارية: [Canonical nomenclature and role catalog](docs/MAWADDA_CANONICAL_NOMENCLATURE_AND_ROLE_CATALOG_2026.md).
-
-الأدوار الرسمية: `Super Owner` و`Admin` و`Media Admin` والأعضاء وفق الاستحقاق. تُفرض الصلاحيات خادمياً، ويظل Super Owner صاحب القرار النهائي في السياسات والأسعار والمدد والقيم والصلاحيات والقبول.
-
-## الهوية والمنتج
-
-العملة الداخلية الوحيدة هي `BetaCoins` (بيتاكوينز). لا تتضمن `Public Rooms` مكالمات صوتية أو مرئية؛ وتقتصر المكالمات على `Private Chats` و`Rented Private Rooms` وفق الاستحقاق والسياسات.
-
-تعتمد الهوية الأصل البصري المعتمد وتكوين Infinity لحرفي OO، وخط `IBM Plex Sans Arabic`، وأنظمة المظهر المحددة في الدستور.
-
-## سياسة الشعار والهوية البصرية
-تستخدم واجهات Flutter المكوّن المشترك `lib/widgets/platform_brand_lockup.dart`، والشعار الكامل الأصلي `assets/Xmodule platform logo web.webp` هو نفسه رمز المنصة وأيقونة جميع التطبيقات التابعة وفق المادة 81، وخط `IBM Plex Sans Arabic` المرخّص ضمن `assets/fonts/` مع الاحتفاظ بملف الترخيص `assets/fonts/OFL-1.1.txt`.
-
-تخضع استخدامات الشعار للسياسة التاريخية [سياسة الشعار الرسمي والاستخدام البصري — 8 ديسمبر 2026](docs/governance/OFFICIAL_LOGO_AND_BRAND_USAGE_POLICY_2026-12-08.md)، مع تطبيق قرار Super Owner الأحدث بتاريخ 9 ديسمبر 2026: [الشعار الكامل الأصلي لأيقونات جميع التطبيقات والواجهات، وزر التثبيت المستقل في شاشة الدخول](docs/governance/OWNER_DECISION_2026-12-09_COMPLETE_LOGO_ICONS_AND_LOGIN_INSTALL_BUTTON.md). يُحفظ هذا القرار كسجل تاريخي لمصدر الاعتماد؛ والمرجع الحاكم الحالي هو دستور 10 ديسمبر 2026، ولا ينشئ هذا القرار مرجعية مستقلة موازية. وتبقى شاشة الدخول على تصميمها الأصلي، مع خيارات Android APK وiOS وPWA، ثم زر مستقل «تثبيت المنصة على جهازي» أسفلها مباشرة. هذا المرجع يوثق القرار ولا يثبت وحده اكتمال التنفيذ أو الاختبارات.
-
-## مكافآت التحقق — المرجع الحاكم
-
-تحكم مكافآت التحقق المادتان **50 و51** من الدستور الأعلى الكامل المرتبط أعلاه؛ وهما المرجع الحاكم لأي ملخص أو شرح تنفيذي. ويُقرأ [قرار Super Owner لتجديد البريد والبيومتري وإنفاذ الحظر](docs/governance/OWNER_DECISION_2026-12-09_EMAIL_AND_BIOMETRIC_VERIFICATION_ENFORCEMENT.md) مع الدستور. أما مذكرة 8 ديسمبر وقرارات 9 ديسمبر فهي سجلات تاريخية تُقرأ بما لا يتعارض مع دستور 10 ديسمبر 2026.
-
-- البريد الإلكتروني إلزامي عند إنشاء الحساب: **500 BetaCoins** فور أول تحقق ناجح مؤكد خادمياً، ثم **500 BetaCoins** عند كل تجديد ناجح بعد **90 يوماً كاملة** من آخر تحقق ناجح. عند انتهاء الدورة دون تجديد يصدر إنذار وتبدأ مهلة **72 ساعة**؛ وبعدها يُحظر الحساب خادمياً حتى نجاح التحقق. هذا تعليق وصول وليس حذفاً للحساب.
-- التوثيق البيومتري اختياري بعد توثيق البريد، ويتطلب موافقة صريحة، وصوتاً لا يتجاوز **20 ثانية** بالعبارة المعتمدة للغة التطبيق المختارة (العربية أو الإنجليزية أو الفرنسية أو الإسبانية)، وفيديو حياً مدته **3–5 ثوانٍ**.
-- **Super Owner وحده** يراجع الأدلة ويقبلها يدوياً. بعد كل قبول أول أو تجديد بيومتري مستقل مستحق كل **30 يوماً**، تُصرف **1,500 BetaCoins** فوراً؛ المكافأة متكررة عند كل قبول، وليست لمرة واحدة فقط.
-- لا مكافأة على الإرسال أو الانتظار أو الفشل أو الرفض. الصرف خادمي ذري، مرة واحدة لكل دورة، مع سجل مركزي ومنع التكرار.
-- مسارا البريد والبيومتري مستقلان في التوقيت والاستحقاق وسجلات المحفظة.
-
-**حالة التنفيذ البرمجي بعد مراجعة المصدر ونتائج CI:** الكود الحالي يحدد دورة البريد بـ90 يوماً كاملة (90×24 ساعة) من آخر تحقق خادمي ناجح، وليس ثلاثة أشهر تقويمية. تنفذ `functions/src/verification-reward-policy.ts` ثوابت المدة والمكافأة، ويحسب `functions/src/email-verification-cycle.ts` الانتهاء بمدة ثابتة، كما تنفذ `functions/src/email-verification-enforcement.ts` مهلة 72 ساعة؛ ويشغّل `enforceEmailVerificationRenewal` في `functions/src/index.ts` فحصاً خادمياً كل 15 دقيقة لإصدار التنبيه ثم تعليق صلاحيات العضوية بعد انتهاء المهلة. اجتازت خطوة `Run email verification reward-cycle regressions` في تشغيل الاقتصاد [48522618180](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48522618180) على commit `5ec830fc5f2c395653f5411a1406735c720f30b4`. هذا إثبات CI/Emulator على ذلك SHA، وليس إثبات نشر أو تشغيل إنتاجي.
-
-## ضوابط العمل والنشر
-
-- العمل والتطوير والاختبار والتوثيق على `main` في هذا المستودع والمختبر فقط؛ أي فرع آخر يتطلب موافقة مسبقة وصريحة ومحددة من Super Owner.
-- لا تُشغّل محاكاة 5000 شخصية أو ما يعادلها دون موافقة مستقلة مسبقة وصريحة ومحددة للتشغيل.
-- يجب إكمال البناء والتطوير والإصلاح والمراجعة والاختبارات التقنية المتاحة وتوثيق نتائجها قبل طلب اختبار الأجهزة الفعلية.
-- النشر والإنتاج والاختبارات على الأجهزة الفعلية من اختصاص Super Owner وحده، وبعد موافقته الصريحة.
-- النشر الإنتاجي وFirebase الحي والفوترة وBlaze والبيانات الحقيقية والاحتفاظ ومفاتيح توقيع iOS والخدمات المدفوعة وأي أثر على الأعضاء أو الأرصدة تتطلب موافقة مستقلة.
-- لا تُعرض نتائج المحاكيات على أنها نتائج أجهزة فعلية، ولا يُدعى نجاح اختبار لم ينفذ.
-
-## حالة التنفيذ والاختبارات
-
-هذا README يثبت المرجعية والضوابط، ولا يعلن اكتمال ميزات أو نجاح اختبارات لمجرد نشر الدستور. تُسجل نتائج التنفيذ والاختبارات الفعلية بأدلتها وسجلاتها.
-
-## المرجع التنفيذي النافذ — نقطة البدء الإلزامية
-
-قبل أي تعديل أو مراجعة أو استكمال مستقبلي، ابدأ بقراءة [دستور 10 ديسمبر 2026 الكامل](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md). تُستخدم [المرجعية التنفيذية السابقة](docs/governance/CURRENT_EXECUTIVE_BASELINE.md) و[سجل القرارات السابق](docs/governance/DECISION_REGISTER.md) كسجلات تاريخية فقط، ولا يملكان سلطة حاكمة مستقلة بعد الدستور الجديد. لا تستعد التعليمات من المحادثات القديمة أو من وثيقة تاريخية منفردة.
-
-- [السجل التاريخي لقرار الشعار والتثبيت — 9 ديسمبر 2026](docs/governance/OWNER_DECISION_2026-12-09_COMPLETE_LOGO_ICONS_AND_LOGIN_INSTALL_BUTTON.md) — محفوظ تاريخياً ولا يملك سلطة مستقلة بعد دستور 10 ديسمبر.
-- الموقع الرسمي هو المصدر الوحيد لتنزيل Android APK والوصول إلى PWA. يستخدم APK هوية التوقيع الأصلية التي اعتمدها Super Owner والمحفوظة في الإعداد الآمن؛ لا يُطلب مفتاح بديل ولا تُنشأ هوية جديدة. لا يُفعّل رابط APK العام إلا بعد إثبات سلامة الإصدار وتوقيعه وتوافقه.
-- خيار PWA يفتح تطبيق الويب مباشرة. خيار iOS يعرض رسالة قصيرة «قريباً» ويوجه إلى PWA أو تعليمات التثبيت الملائمة للمتصفح، بما فيها Safari على iPhone/iPad.
-- زر «تثبيت المنصة على جهازي» مستقل أسفل الخيارات الثلاثة، ويستدعي نافذة التثبيت الأصلية بعد نقرة المستخدم إذا كانت متاحة؛ وإلا يعرض تعليمات مناسبة. لا لوحة تثبيت تلقائية.
-- الشعار الكامل الأصلي نفسه هو أيقونة المنصة وجميع التطبيقات التابعة؛ التكييف تقني للوضوح فقط، ولا يجوز إنشاء رمز أو شعار بديل.
-- هذه السياسة لا تثبت اكتمال التنفيذ. حالة التنفيذ والاختبارات موثقة في المرجع التنفيذي، ولا تُعلن ميزة مكتملة دون دليل.
-
-## التوزيع الرسمي والتثبيت — المواد 32–36
-
-النطاق الرسمي لموقع **X-MOOD PLATFORM** هو المصدر المركزي الوحيد لتنزيل Android APK والوصول إلى PWA ومسار iOS البديل. جميع الأزرار والمسارات تبقى على الموقع والنطاق الرسمي نفسيهما؛ لا مواقع تنزيل خارجية ولا نطاقات بديلة.
-
-- Android APK: تنزيل مباشر لملف الإصدار الكامل والموقّع من الموقع الرسمي، باستخدام مفتاح التوقيع الأصلي المعتمد والمحفوظ في الأسرار الآمنة. لا يُطلب المفتاح مجدداً ولا يُستبدل. لا يُفعّل الرابط إلا بعد التحقق من شهادة التوقيع ومعرف الحزمة وسلامة الملف وSHA-256 والتوافق مع التحديث.
-- PWA: فتح نسخة الويب الرسمية مباشرة، واستدعاء تثبيت المتصفح عند دعم ذلك من نقرة المستخدم.
-- زر مستقل «تثبيت المنصة على جهازي» أسفل خيارات Android وiOS وPWA؛ يثبت نسخة مستقلة على سطح المكتب أو الشاشة الرئيسية وفق دعم النظام، ويفتح المنصة مباشرة دون إعادة كتابة العنوان. لا تظهر لوحة تثبيت تلقائية.
-- iOS: رسالة قصيرة «قريباً»، ثم إحالة إلى PWA وتعليمات المتصفح المناسبة، ومنها Safari ← مشاركة ← إضافة إلى الشاشة الرئيسية.
-- لا يمكن ضمان إزالة كل تحذيرات Android/Play Protect؛ تعالج الأسباب القابلة للتحكم ولا تُخفى تحذيرات النظام.
-
-**حالة APK:** لا يُدّعى أن التنزيل العام يعمل حتى يتم التحقق من النطاق الرسمي الفعلي ووجود ملف APK إصدار كامل موقّع بالمفتاح الأصلي ومسار تنزيله على النطاق نفسه. لا يُختلق نطاق أو رابط أو ملف. المرجع الملزم: [مواد التوزيع والتثبيت 32–36 في الدستور الأعلى](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md).
-
-**قيد التوزيع الحالي:** يفرض كود Android أن يطابق نطاق رابط APK نطاق الموقع الرسمي نفسه، بالإضافة إلى HTTPS وقائمة النطاقات الدقيقة. معرّف موقع Firebase المسجل هو `mawda-app-2026`، لكنه ليس بحد ذاته إثباتاً لاسم النطاق العام أو النطاق المخصص. لم يُعثر في الإعدادات المفحوصة على اسم النطاق الرسمي الحرفي أو نقطة تنزيل APK مؤكدة، ولم يُنتج بعد ملف APK إصدار موقع ومتحقق منه. لذلك يبقى زر APK مغلقاً بأمان حتى تهيئة النطاق الرسمي الفعلي ونقطة التنزيل وملف الإصدار الموقع والتحقق منها؛ لا يُخمن نطاق أو مسار.
+**المستودع والفرع:** `productionhome2022-hash/x-mood-platform` — `main`.
+**نطاق التطوير:** المستودع الأساسي فقط. مستودع المختبر مجمّد وفق المادة 76.
+- ختم التوثيق: `2026-12-13 21:33:00 Asia/Damascus (+03:00)`.
+- **Last governance seal:** `2026-12-13 21:33:00 Asia/Damascus (+03:00)`
+**الدليل الإداري المعتمد:** `docs/MAWADDA_CANONICAL_ADMIN_TERMINOLOGY.md`.
+**مزود الإعلانات والمكالمات:** X-MOOD PLATFORM هي المزود والمالك؛ معرفات Featured Ads وCall Media المذكورة في المواد 39 و55–58 و82 هي معرفات TEST/Emulator داخلية محفوظة كما اعتمدها Super Owner.
 
 ---
-
-## سجل تاريخي لقرار Super Owner — 9 ديسمبر 2026 (OWNER_DECISION_2026-12-09_AUTO_INSTALL_PROMPT_AND_UNIFIED_DISTRIBUTION)
-
-> هذا القسم أرشيف تاريخي فقط؛ لا يمثل سياسة تشغيلية حالية ولا يتقدم على دستور 10 ديسمبر 2026.
-
-هذا القرار محفوظ كسجل تاريخي، وتُطبّق حالياً أحكام دستور 10 ديسمبر 2026 عند أي تعارض.
-
-- **المصدر الرسمي الموحد للتنزيل والتوزيع:** موقع **X-MOOD PLATFORM** الرسمي ونطاقه المعتمد هما المصدر الأساسي والرسمي لتنزيل **Android APK** والوصول إلى **PWA** ومسار **iOS**، مع السماح بالتحميل عبر الموقع الرسمي للمنصة وأي مصادر موثوقة يعتمدها ويسمح بها **Super Owner** من خلال الموقع الرسمي للمنصة.
-- **Android APK وتأجيل Google Play:** تجهيز ملف **Android APK Release** موقعاً بالهوية الأصلية المحمية (عبر الأسرار المحمية دون طلبها أو كشفها أو تدويرها) ليكون جاهزاً للتنزيل والتنصيب المباشر على أجهزة المستخدمين بلا مشاكل، وتأجيل خطوة النشر على **Google Play** لما بعد الإطلاق الرسمي والاستخدام الفعلي.
-- **النافذة التلقائية للتثبيت وزر التثبيت المستقل وتجربة PWA:** تفعيل **النافذة التلقائية المنبثقة للتثبيت** عند دخول المستخدم إلى موقع المنصة في المتصفح (على الهاتف أو سطح المكتب) جنباً إلى جنب مع **زر التثبيت المستقل (`تثبيت المنصة على جهازي` / `Install the platform on my device`)** لتنصيب المنصة كاملة بوضع `Standalone` دون الحاجة لإعادة فتح المتصفح وكتابة العنوان وتحميل الموقع في كل مرة. يُلغى أي حظر سابق على النافذة التلقائية للتثبيت.
-- **مسار iOS والتوجيه الذكي إلى PWA:** تجهيز مسار **iOS** برمجياً وعرض إشعار «قريباً» مع التحويل التلقائي إلى **PWA** وإرشادات التثبيت المناسبة لمتصفح وجهاز المستخدم (`Safari -> Share -> Add to Home Screen`) لحين التسجيل الرسمي لدى Apple والحصول على مفتاح التوقيع.
-- **بروتوكول منع الرجوع للماضي:** إلزامية قراءة هذه الوثائق المحدّثة على فرع `main` قبل أي عمل أو تعديل.
-
-<!-- XMOOD_LIVING_CONSTITUTION_SYNC_START -->
-## X-MOOD PLATFORM Living Constitution & Real-Time Status
-- **Authoritative Living Constitution:** [Open the complete constitution](docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md) (Articles 1–82, including Article 68 bis and all approved integrated provisions; `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`)
-- **Last Synchronized Timestamp:** `2026-12-10 19:50:31 Asia/Damascus (+03:00)`
-
-- **Enforced Branch:** `main` only in both official repositories.
-- **Universal Test Rule:** Every action/change/addition/deletion/modification/fix/feature/section/decision/policy/documentation/configuration/build/push requires running every safe, available, applicable GitHub test and check in each affected repository, including all active Actions/CI tests, security/dependency audits, CodeQL, quality/static analysis, governance checks, and manual checks. No selective omission.
-- **Required Evidence:** Review every run, job, step, and relevant log; record commit SHA, links, and PASS/FAIL/PENDING/CANCELLED/SKIPPED/NOT RUN/BLOCKED. Fix failures and rerun the complete required suite. No task closes with an unrun safe available check.
-- **Full Safe Functions Emulator Regression:** Runs every command in the canonical `functions/package.json` `test:all` manifest plus `test:store-catalog-integration`, continues after individual failures, and records live GCS, signed-URL and live-scanner suites as NOT RUN pending separate authorization.
-- **Protected Restrictions:** Physical-device tests, deployment/production/Firebase Live and any step requiring them remain prohibited during development; the 5,000-persona simulation remains prohibited without separate prior explicit specific Super Owner approval. These restrictions do not exempt any other safe available test.
-- **Verification reward policy:** `docs/governance/VERIFICATION_REWARD_POLICY_2026-12-08.md`.
-- **Automated Governance Gate:** `.github/workflows/constitution-governance.yml` is one check only; it never replaces the full test/check suite.
-- **Conflict Rule:** Stop the affected action and return to Super Owner on any error, ambiguity, policy conflict, missing evidence, or approval boundary.
-- **Email renewal implementation:** exactly 90 complete UTC days from the last successful server verification; 500 BetaCoins per successful eligible cycle. Lab source and boundary tests aligned in commit `805942a1a297808f5c6ae3140617a3736b6d42a7`; successful renewal now resets the 90-day anchor to the server verification timestamp and uses atomic wallet settlement.
-- **Lab email CI regression:** `.github/workflows/lab-email-verification-regression.yml` compiles Functions, runs exact 90-day unit tests, and exercises Auth/Firestore renewal integration using emulators only.
-- **Email renewal settlement:** successful verification time is the new cycle anchor; the next due time is exactly 90 complete days later. The 500 BetaCoins credit, member cycle update and immutable ledger entry are committed atomically through the shared wallet-credit primitive.
-- **Full Safe Functions Emulator Regression:** `.github/workflows/full-safe-functions-emulator-regression.yml` runs the canonical `test:all` manifest plus safe store-catalog integration suites on `functions/**` changes; live-only suites remain excluded and NOT RUN.
-<!-- XMOOD_LIVING_CONSTITUTION_SYNC_END -->
-
----
-
-## بصمة الدستور الحي المعتمدة
-
-- **Constitution path:** `docs/governance/X-MOOD_PLATFORM_SUPREME_GOVERNANCE_CONSTITUTION_2026-12-10.md`
-- **Release identifier:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`
-- **Last governance seal:** `2026-12-13 19:13:39 Asia/Damascus (+03:00)`
-- **Constitution Git Blob SHA:** `3b919487909129fd38defce4c48d8a1eabc9813f`
-
-The primary governance gate now resolves the counterpart `main` branch to one immutable Git commit, reads that commit's recursive Git tree through the GitHub REST API, and compares the Git Blob SHA for the constitution, root README, `AGENTS.md`, and execution-governance policy. This replaces raw-content CDN byte downloads, which were observed returning stale content after the counterpart repository already contained the matching Git objects. The gate remains fail-closed: a missing path, truncated tree, API error, or mismatched Blob SHA is not a pass.
-
-The source commit's previous governance failure is retained as a failed historical run. Current repository file parity was independently rechecked before this correction; the updated verifier still requires a new exact-HEAD CI result before its repair can be marked PASS. An emulator-only signed internal Featured Ads evidence receiver is implemented in the primary repository. It accepts exact raw-body HMAC events only when both the Functions and Firestore Emulators are active, binds events to the session, member, campaign version, nonce, deployment and credential version, enforces monotonic sequence and exact-payload idempotency, and writes trusted visibility/playback fields only server-side. It is not a production provider or proof of human viewing; production reward eligibility remains fail-closed, and reward requirements and evidence readiness remain false until a separately approved production provider exists. Exact-HEAD emulator verification is pending; broader member-facing advertising UI-to-backend acceptance remains open. Broader member-facing advertising UI-to-backend acceptance remains open.
-
-
-## CodeQL static security analysis — read-only
-
-The primary `main` branch runs CodeQL analysis for JavaScript/TypeScript and GitHub Actions on pushes and the scheduled security cycle. The workflow retains `contents: read`, sets CodeQL SARIF upload to `never`, disables database upload, and stores local SARIF evidence as a workflow artifact. It does not request `security-events: write`, modify repository files, create commits, update lockfiles, or publish deployments. A CodeQL result is PASS only when both language-matrix jobs complete and their SARIF artifacts are produced; otherwise the result is FAIL, PENDING, or NOT RUN as evidenced.
-
-
-## Governance gate hardening — 2026-12-10 15:20:34 Asia/Damascus (+03:00)
-
-The verifier rejects every push whose commit omits either the complete constitution or the root README; report-only and other documentation-only pushes receive no exemption. Missing push metadata and initial-push path discovery fail closed. It verifies both the Arabic documentation seal and the English Last governance seal: 2026-12-12 05:44:00 Asia/Damascus (+03:00)nst the exact latest constitutional seal, and verifies numbered Articles 76–81 and the constitutional-unity principle. The read-only CI self-test covers paired-file rejection and acceptance, report-only rejection, missing seals, and stale or mismatched Arabic/English seal values. The cross-repository Git Blob comparison remains mandatory and fail-closed.
-
-
-## Constitutional Article 78 restoration — 2026-12-10 15:23:12 Asia/Damascus (+03:00)
-
-The complete previously approved text of Article 78, “Constitutional comprehensiveness and integration of policies and amendments,” was restored from its preserved approved Git history and inserted between Articles 77 and 79. This repairs a missing constitutional section; it does not create a new policy or alter the recovered approved wording. The governance verifier now checks the presence of numbered Articles 76–81 and the constitutional-unity principle, requires the constitution and README in every pushed commit without a report-only exception, and validates both Arabic and English README seals against the constitutional seal.
-
-
-## Full safe Functions emulator regression — every main push
-
-The complete safe Functions/Firebase Emulator regression workflow is now triggered on every push to `main`, without a path filter, so governance, documentation, tooling and application changes all receive the available safe backend regression coverage. The workflow uses only local Firebase Emulators, has read-only repository permissions, and does not connect to production or live Firebase. Its result must be reviewed on the exact commit SHA; if it is still running, classify it as PENDING rather than PASS.
-
-
-## Responsive member-shell correction — 10 December 2026
-
-- Source commit: `b790c993680d9d824b14e1fa25212474b99a2c69`.
-- The authenticated member AppBar now switches to a single overflow menu at widths of 720 logical pixels or less. Language selection (Arabic, English, Spanish and French), Light/Dark/System appearance, notifications, safety and privacy, and sign-out remain available in that compact menu.
-- At widths below 420 logical pixels, the bottom navigation shows only the selected destination label to reduce four-label crowding while retaining all four destinations.
-- The first source-push governance check failed because the source-only commit did not include the constitution and root README in the same commit. This is recorded as FAIL, not hidden or reclassified. A paired-document correction is being committed with the unchanged constitutional provisions and refreshed Damascus seal.
-- All other exact-source workflow results are to be classified from their actual run records. No visual/device/browser acceptance is claimed by this source-level change.
-
-
-## Current verified baseline — 10 December 2026
-
-- Baseline commit: `c2eb4a58431809f0ae9a4594aa798d4b92567695`.
-- All eight push-triggered workflows completed PASS on that exact SHA: Governance [48587852752](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852752), Flutter CI [48587852707](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852707), CodeQL [48587852802](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852802), Domain Regression [48587852808](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852808), Economy Regression [48587853020](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587853020), Media Scanner [48587852828](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852828), Dependency Security Audit [48587852650](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852650), and Full Safe Functions Emulator Regression [48587852875](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48587852875).
-- The full safe emulator suite reported 35 passed and 0 failed. Four protected suites (signed-URL HTTP, GCS retention, and live media scanner E2E) were NOT RUN under the non-production boundary; they are not reported as PASS.
-- The Watch Ads four-locale/responsive source patch is recorded in the Design System Implementation Register. Its exact-commit validation is recorded in the evidence section below.
-- No browser installation/runtime, screenshot visual acceptance, physical-device, native release/signing, production or Firebase Live validation is claimed.
-
-
-## Watch Ads source patch — exact commit validation
-
-- Source commit: `f42d2878987b270e8f4b121e43fcfc7455f02435`.
-- All eight push-triggered workflows completed PASS on that exact SHA: Governance [48592437948](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437948); Flutter CI [48592437739](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437739); CodeQL [48592437805](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437805); Domain Regression [48592437900](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437900); Economy Regression [48592438004](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592438004); Media Scanner [48592437508](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437508); Dependency Audit [48592437584](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437584); Full Safe Emulator [48592437638](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48592437638).
-- Flutter CI evidence: Watch Ads contract test passed; contract failures 0; Dart Analyze reported no issues; 50 Flutter tests passed; Web release build completed.
-- Full Safe Emulator evidence: 35 passed, 0 failed. Protected NOT RUN suites: `test:media-signed-urls-http`, `test:signed-urls-http`, `test:retention-gcs`, `test:media-scanner-live-e2e`.
-- Media scanner evidence: 24 tests passed, 0 failed; scanner npm audit critical/high/moderate/low/total all 0. Functions dependency audit also reported critical/high/moderate/low/total all 0.
-- Domain Regression and Economy Regression completed successfully. Expected negative-path log messages and Node deprecation/metadata warnings did not cause workflow failures; all corresponding steps concluded successfully.
-- Documentation-only lab sync commit `a449299277949179fa2961871560d2bbbe927e72` completed all five automatic workflows PASS: Governance [48592614522](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48592614522), Email Regression [48592614543](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48592614543), Flutter Safe Regression [48592614585](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48592614585), Media/Emulator Regression [48592614571](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48592614571), Dependency Audit [48592614500](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48592614500).
-- This is automated source/CI/emulator evidence only. No screenshot-based visual acceptance, browser installation/runtime acceptance, physical-device acceptance, native release/signing, production deployment or Firebase Live acceptance is claimed.
-
-
-## 28. 10 December 2026 — Contracts, shop, Media Workspace and administration audit backlog
-
-A read-only source audit after the Watch Ads tranche identified additional four-locale and responsive-layout gaps. The following screens do not currently call the shared `AppLanguageService.tr` helper and contain member-facing Arabic-only copy or labels requiring a complete locale review:
-
-- `lib/screens/my_contracts_screen.dart` — contract status labels, loading/error states, contract detail dialog, signature action and metadata labels.
-- `lib/screens/owner_contract_center_screen.dart` — contract types/statuses, form labels, legal data fields, validation and owner workflow actions.
-- `lib/screens/shop_screen.dart` — purchase confirmation/receipt, store categories, descriptions, prices/durations, purchase and gifting guidance.
-- `lib/screens/media_workspace_screen.dart` — workspace entry descriptions, advertising/production actions, application and submission forms.
-- `lib/screens/super_admin_screen.dart` — extensive administrative labels, status mappings, error feedback and owner control surfaces; requires a segmented audit preserving Super Owner-only authorization and existing server-side controls.
-
-The first source scan found 37 Arabic-containing lines in the member contracts screen, 91 in the owner contract center, 41 in the shop, 59 in Media Workspace and 290 in the Super Admin screen. These are triage indicators, not a count of unique untranslated strings; each visible string must be reviewed in context before modification. None of these five files currently imports the shared language service or uses `LayoutBuilder`/`MediaQuery` for explicit responsive adaptation.
-
-These items remain OPEN for the next engineering tranches. Preserve callable names, role authorization, contract signatures, wallet/reward rules, store entitlements, legal constraints and existing navigation semantics. Add source-contract coverage and run the full safe GitHub suite for every tranche. No visual screenshot acceptance is implied by this static source audit.
-
-
-## Contracts and Shop UI tranche — source prepared, exact-SHA validation pending
-
-- `lib/screens/my_contracts_screen.dart`: four-language labels and status mapping (Arabic, English, Spanish, French), loading/error/empty states, contract detail and signature confirmation copy, and bounded responsive content width. Preserved `listMyContracts`, `signContractAsCounterparty`, expected contract version, content hash and acceptance arguments.
-- `lib/screens/shop_screen.dart`: four-language category/store labels, purchase confirmation, receipt, errors, empty/catalog explanations, price/duration labels and gifting guidance. Moved the language switcher into the catalog view and constrained wide layouts. Preserved `getStoreCatalog`, `purchaseStoreItem`, request IDs, expected price/catalog version and server-side atomic wallet/entitlement flow.
-- Added source-contract tests for four-locale coverage, responsive constraints, and preservation of the existing callable contracts. Source and test blobs: contracts `438061b5652abe17d8a0dee75a93083ba811f0c0`; shop `81667825ffd25f05ce6447e358b972c0d057998e`; contract tests `c6a24f0fb134197e8dbd946841164f27384f5f91`.
-- No backend, callable, pricing, wallet, entitlement, contract-signature, authorization or reward logic was changed. Exact-commit CI validation remains pending until the source commit's workflows finish.
-- Prior documentation commit `357c086ce2ab889d20dc0595b7218c2bc42d6277` had all eight main-repository workflows PASS; documentation-only lab sync `458637edd32ebdd338c4515824afec0697acab9e` had all five lab workflows PASS. All jobs and steps completed successfully.
-- Visual screenshot acceptance, browser/PWA runtime acceptance, physical-device acceptance, native release/signing, production deployment and Firebase Live acceptance remain unclaimed.
-
-
-## 29. 10 December 2026 — Contracts and Shop localization/responsive implementation
-
-The member-facing Contracts and Shop screens now have prepared four-locale UI source changes. The member Contracts screen translates visible status labels, signature confirmation, detail dialog, metadata labels, errors and empty states, and constrains wide layouts while preserving the server-issued contract content and signature preconditions. The Shop screen translates all static user-facing purchase/catalog/category copy, exposes the language selector in the catalog, and constrains wide layouts while retaining the server as the authority for catalog data, pricing, purchase validation, wallet debit, receipt and entitlement fulfillment.
-
-Exact source commit validation is pending. The implementation register will be updated with the final run IDs and PASS/FAIL classifications after the new source commit's GitHub workflows complete. Server-provided item names/descriptions and contract body text remain data supplied by their respective services; this UI tranche does not mutate or fabricate them.
-
-
-## Contracts and Shop UI tranche — exact commit validation
-
-- Source commit: `03279eb29398406b9656002239520844e5e6510e`.
-- All eight push-triggered main workflows completed PASS on that exact SHA: CodeQL [48595335869](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335869); Economy Regression [48595335776](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335776); Full Safe Emulator [48595335857](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335857); Dependency Audit [48595335858](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335858); Governance [48595335822](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335822); Flutter CI [48595335881](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335881); Media Scanner [48595335863](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335863); Domain Regression [48595335831](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48595335831).
-- Flutter CI: member Contracts and Shop localization/responsive contract tests both passed; contract failures 0; Dart Analyze clean; 50 Flutter tests passed; Web build completed.
-- Full Safe Emulator: 35 passed, 0 failed. Protected NOT RUN suites remained `test:media-signed-urls-http`, `test:signed-urls-http`, `test:retention-gcs`, `test:media-scanner-live-e2e`.
-- Documentation-only lab sync commit `ba42800c45d84c5664233acc869a6f88671f1ebb` completed all five automatic workflows PASS: Media/Emulator [48595421820](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48595421820); Flutter Safe [48595421847](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48595421847); Governance [48595421867](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48595421867); Email Regression [48595421882](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48595421882); Dependency Audit [48595421838](https://github.com/productionhome2022-hash/x-mood-5000-simulation-lab/actions/runs/48595421838).
-- All jobs and steps completed successfully. No production, Firebase Live, physical-device or native release validation is claimed.
-
-
-## Media Workspace UI tranche — source prepared, exact-SHA validation pending
-
-- `lib/screens/media_workspace_screen.dart` now has prepared four-locale copy for the workspace entry cards, creator proposal flow, field labels, geography selector, validation, rights acknowledgement, submission status and errors. The language switcher is visible in the workspace and proposal form.
-- The root workspace and creator form are bounded to maximum widths of 1040 and 840 logical pixels respectively. Geographic identifiers remain unchanged: `all_arab_countries`, `syria`, `lebanon_palestine`, `iraq_jordan`, `gcc`, `egypt`, `tunisia_libya_sudan`, `algeria_morocco`, `europe_turkey`, `asia_middle_east`.
-- Preserved `submitCreatorProposal`, sorted `targetGeographies`, `idempotencyKey`, `rightsConfirmed`, quote-request semantics and existing server-side validation. No campaign creation, booking, publication, pricing, or backend behavior was added or changed.
-- Added a source-contract test for four-locale copy and the existing submission/geography contract. Source/test blobs: `9bedc05612af74a9ef3b74bfc84138101e746cbf` and `fa598caaa84fe83e3bd78ab8226c3835beb43579`.
-- The initial exact-SHA run and its FAIL classification are recorded below; a correction commit is being validated.
-
-
-## Media Workspace CI failure and correction record
-
-- Initial source commit: `3cb3758261c9a07ea49e68cd5d97972738594f85`.
-- Flutter CI run [48596640096](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640096) failed in `tool/brand_lockup_contract.test.cjs`: 47/48 contract tests passed. The failing existing test was `conversations list empty, loading and retry states are localized`; three Media Workspace layout assertions had been inserted into that unrelated test instead of the Media Workspace contract test. Because this gate failed, Analyze, Flutter tests and Web build were SKIPPED in that run.
-- The failure was isolated to test assertion placement. The source-contract checks for Watch Ads, member Contracts and Shop passed in the same test execution. No backend or product behavior failure was observed in this run.
-- The correction moves `BoxConstraints(maxWidth: 1040)`, `BoxConstraints(maxWidth: 840)` and `_geographyKeys` assertions into the Media Workspace contract test and restores the Conversations test to its original assertions. Corrected test blob: `29592d1fd0e1be48d3b5d6683f854b50e7b51b59`.
-- The other seven main workflows on the initial Media Workspace commit passed: scanner [48596640169](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640169), CodeQL [48596640141](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640141), dependency audit [48596640367](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640367), full safe emulator [48596640237](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640237), economy [48596639971](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596639971), governance [48596640012](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640012), and domain [48596640036](https://github.com/productionhome2022-hash/x-mood-platform/actions/runs/48596640036). Full safe emulator reported 35 passed, 0 failed; four protected live/signed-URL suites remained NOT RUN.
-- All five documentation-only lab workflows passed on `2d115218e750e1b5c6604b458cdd4560d43630a0`. The correction commit's exact-SHA validation is pending and will be recorded separately; the initial Flutter CI failure remains permanently classified as FAIL.
-
-
-## Owner Contract Center and Article 68 bis validator remediation — exact-SHA validation pending
-
-- Owner Contract Center: four-locale interface, locale-change rebuilds, bounded responsive layout, viewport-aware dialogs and narrow-screen currency/amount stacking. Server-issued contract body remains verbatim.
-- Preserved all existing owner contract callable names, idempotency, version/content-hash preconditions, signature acceptance and MFA requirements. No backend or legal contract content was changed.
-- Governance validator: explicit fail-closed verification of the unique Article 68 bis heading and required clauses, with valid/missing/duplicate/incomplete self-tests.
-- Source-contract tests were added. Exact-SHA GitHub workflow validation is pending; previous baseline workflow results are not evidence for this commit.
-
-
-## Article 68 bis validator self-test correction — previous FAIL retained
-
-- The governance gate on `738ba4b2f3de3e8ecf1f4340308431de60138b8a` failed in the self-test because the duplicate-heading fixture encoded escaped backslash characters instead of real line breaks; the article-boundary regular expression also had an over-escaped digit token.
-- Corrected the boundary expression and rebuilt the self-test fixture with explicit line joining. The valid, missing-clause, duplicate-heading and missing-heading cases are retained as fail-closed checks. The original run remains classified FAIL; the correction commit requires its own complete exact-SHA workflow review.
-
-
-## Follow-up correction — owner-contract translation lookup and Article 68 bis fixture
-
-- Flutter Analyze on `738ba4b2f3de3e8ecf1f4340308431de60138b8a` failed because the locale translation table was list-valued while the helper indexed it by string keys. The helper now uses the three explicit locale indexes.
-- Governance self-test on `21875a74f05e00194c1ac77666bf4ac21d944a76` failed because the duplicate-heading test still used literal escaped newline text. The fixture now constructs real line separators with `chr(10)`.
-- Both original failures remain classified FAIL; the current correction SHA must independently pass all workflows before the tranche can be closed.
-
-
-## Article 68 bis enforcement normalization correction
-
-- The governance enforcement run on `c77522471b7354064c06ed6cf3d1c84ff06c74be` reached the validator enforcement step but failed a required-clause comparison: Markdown bold markers interrupted the literal phrase, and the repository-scope phrase did not exactly match the constitutional wording.
-- The validator now normalizes Markdown emphasis/code delimiters before checking the required clauses and verifies the exact text `المستودع الأساسي ومستودع المختبر`. Its self-test includes the bold-marked valid clause and exact repository wording. Earlier failures remain classified FAIL.
-
-
-## Final Owner Contract Center and Article 68 bis remediation — exact-SHA PASS
-
-The latest verified engineering baseline before this change is `c713c97af52de70f340265e6786beaa025a37c27`. Main repository validation is 8/8 PASS with every Job/Step completed. Flutter CI: 49 source-contract checks passed, Dart Analyze clean, 50 Flutter tests passed and Web release build succeeded. Full Safe Functions Emulator Regression: 35/35 passed, 0 failed. CodeQL, governance, dependency audit, media scanner, economy and domain regressions all passed. Exact workflow run links and the five lab PASS results are recorded in Section 36 of the design implementation register.
-
-The lab documentation sync is maintained on `main`; the previous sync commit is `8e356a85e4ec566dc5344e6d6f7a09910821a673`. all five documentation-triggered workflows passed. Constitution, README, AGENTS and execution governance policy blobs are identical across both repositories. The four protected live/GCS suites remain NOT RUN under governance; no production, Firebase Live, physical-device, signing/release or 5,000-person simulation operation was performed. Historical FAIL attempts are retained as audit evidence; the final source SHA is the validated PASS baseline.
-
-
-## Article 81 identity and legacy-document reconciliation
-- [Identity and legacy-document reconciliation register](docs/governance/IDENTITY_AND_LEGACY_DOCUMENT_RECONCILIATION_REGISTER_2026-12-12.md) — binding identity rules, protected technical identifiers, first verified findings, and remaining per-file audit scope.
-
-<!-- XMOOD_SEALED_SYNC_REPORT_START -->
-# X-Mood Platform — Sealed Sync, Test/Emulator & Parity Report (mawda-app-2026)
-
-- **Target Repo & Branch Context:** `x-mood-platform` (`main` + test/emulator paths in primary repo)
-- **Project ID / Number:** `mawda-app-2026` / `697303675139`
-- **Android App ID:** `1:697303675139:android:0aa01a52d2276f273ed376` (`com.mawdda.platform.app`)
-- **iOS App ID:** `1:697303675139:ios:7be58cfe1ac9c4c23ed376`
-- **Web App ID:** `1:697303675139:web:8869603bda6f1a3c3e0376`
-- **Storage / Auth Domains:** `mawda-app-2026.firebasestorage.app` / `mawda-app-2026.firebaseapp.com`
-- **Updated Files Count (All Scanned Paths):** 73
-- **Updated Test/Emulator-Related Files:** 3
-- **README Two-Version Indicators:** v1/first=False, v2/second=False
-- **Constitution File Check:** FOUND (.github/workflows/constitution-governance.yml, docs/MAWADDA_CONSTITUTION_VISION_CHANGE_REGISTER_2026.md, docs/MAWADDA_DOCUMENTATION_GOVERNANCE_CONTRACTS_CONSTITUTION_VISION/REPOSITORY_DOCS_ARCHIVE/MAWADDA_CONSTITUTION_VISION_CHANGE_REGISTER_2026.md, docs/MAWADDA_DOCUMENTATION_GOVERNANCE_CONTRACTS_CONSTITUTION_VISION/REPOSITORY_DOCS_ARCHIVE/MAWADDA_PRODUCT_CONSTITUTION.md, docs/MAWADDA_DOCUMENTATION_GOVERNANCE_CONTRACTS_CONSTITUTION_VISION/REPOSITORY_DOCS_ARCHIVE/MAWADDA_UNIFIED_CONSTITUTION_2026.md)
-- **Secrets Policy:** Raw secret keys/tokens/signing keys are excluded and masked.
-- **Governance Note:** Production deployment/device/release actions remain subject to explicit prior Super Owner approval.
-
-## Seal
-- **SEAL_STATUS:** SEALED_TERMUX_UBUNTU_TEST_EMU_SYNC_COMPLETE
-- **SEAL_SHA256:** `3e1003a34d134423419b6177a9521380ac202b82418dc2c68b5df45c23db00f0`
-<!-- XMOOD_SEALED_SYNC_REPORT_END -->
-
-
-
-# النص الكامل للدستور الأعلى — نسخة حرفية
-
-**استثناء مزامنة وثائقية واحدة بأمر Super Owner:** أُدرج نص المادة 82 والدستور الكامل المطابق لهذه المزامنة فقط؛ يعود تجميد المختبر الكامل فور إتمامها. Constitution Git Blob SHA: `b6deefae32f33e2bb21b16dfed77062bf8725948`.
 
 # X-MOOD PLATFORM
 
@@ -389,7 +22,7 @@ The lab documentation sync is maintained on `main`; the previous sync commit is 
 
 **التاريخ الدستوري:** 10 ديسمبر 2026 — بتوقيت دمشق الفعلي `Asia/Damascus`.
 **الحالة:** دستور معتمد ونافذ وحي؛ المرجعية العليا الحاكمة.
-**آخر ختم مزامنة وتنفيذ توثيقي:** 2026-12-13 19:13:39 — بتوقيت دمشق الفعلي `Asia/Damascus`. لا يغير هذا الختم الأحكام الموضوعية أو الصلاحيات.
+**آخر تحديث لمعرفات البيئات والمصادر:** 2026-12-13 — تقرير Termux الشامل، وقت الاستخراج `2026-12-13T18:50:12.599572+03:00` (Asia/Damascus).
 **صاحب السلطة السيادية والقرار النهائي:** Super Owner.
 **معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
 **نطاق السريان:** جميع المنصة وتطبيقاتها وأنظمتها وبرمجياتها ومستودعاتها وخدماتها وبياناتها وواجهاتها وسياساتها وقراراتها وأعمالها التقنية والتشغيلية والاقتصادية، في الحاضر والمستقبل.
@@ -463,18 +96,26 @@ The lab documentation sync is maintained on `main`; the previous sync commit is 
 
 ## ثامناً — سجل الهوية السحابية والمعرفات التقنية النافذة
 
-تتطابق هوية Google Cloud وFirebase المعتمدة للمنصة مع سجل المادة 82:
-- حساب CLI النشط وقت الاستخراج: `productionhome2022@gmail.com`.
-- Project Name: `X-MOOD PLATFORM`؛ Project ID: `mawda-app-2026`؛ Project Number: `697303475139`؛ الحالة المبلغ عنها: `ACTIVE`.
-- Android Firebase App ID: `1:697303475139:android:0aad1a52d2276f273ed376`.
-- iOS Firebase App ID: `1:697303475139:ios:7be58cfe1ac9c4c23ed376`.
-- Web Firebase App ID: `1:697303475139:web:8869603bda6f1a3c3ed376`.
-- Hosting Site ID: `mawda-app-2026`؛ URL: `https://mawda-app-2026.web.app`.
-- Firebase Admin SA: `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com`؛ Disabled=False؛ Unique ID: `114820384974768871442`.
-- GitHub Actions deployer SA: `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com`؛ Disabled=False؛ Unique ID: `109189557268140644928`.
+تُعتمد معرفات Google Cloud وFirebase وIAM التالية حصراً وفق المخرجات المباشرة التي جمعها تقرير Termux الشامل بتاريخ 13 ديسمبر 2026، الساعة 18:50:12.599572 بتوقيت دمشق (Asia/Damascus، UTC+03:00). مصدر كل قيمة هو Evidence item المحدد في التقرير الموحد.
 
-لا يثبت نشاط المشروع أو حالة `Disabled=False` منح صلاحية أو إذناً بالاتصال أو الاستخدام أو impersonation أو تعديل IAM. معرفات مزودي الإعلانات والمكالمات في المادة 82 تظل معرفات اختبار/Emulator فقط. إعدادات Cloudflare السابقة التي أعدها Super Owner محفوظة دون تغيير أو إعادة ضبط؛ عدم نجاح الاستعلام المباشر الأخير لا يجيز استبدالها أو محوها ولا يثبت معرفات جديدة. المرجع التفصيلي هو المادة 82، مع الإحالات في المواد 32–39 و55–58 و67 و70 و77 و79 و80.
+- Google Cloud/Firebase Project Name: `X-MOOD PLATFORM` — Evidence item 19.
+- Production Project ID: `mawda-app-2026` — Evidence items 13 و19.
+- Production Project Number: `697303475139` — Evidence items 13 و14 و19.
+- Production lifecycleState: `ACTIVE` — Evidence item 19.
+- Android Firebase App ID: `1:697303475139:android:0aad1a52d2276f273ed376` — Evidence item 14.
+- iOS Firebase App ID: `1:697303475139:ios:7be58cfe1ac9c4c23ed376` — Evidence item 14.
+- Web Firebase App ID: `1:697303475139:web:8869603bda6f1a3c3ed376` — Evidence item 14.
+- Firebase Hosting Site ID: `mawda-app-2026`؛ Default URL: `https://mawda-app-2026.web.app` — Evidence item 17.
+- Firebase Admin service account: `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com`؛ Disabled: `False`؛ Unique ID: `114820384974768871442` — Evidence item 19.
+- GitHub Actions deployer service account: `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com`؛ Disabled: `False`؛ Unique ID: `109189557268140644928` — Evidence item 19.
+- Non-production Project ID: `mawda-platform-nonprod-2026`؛ Project Number: `12102454568`.
+- Non-production Android Firebase App ID: `1:12102454568:android:5f8907b71af845cfa2141d`.
+- Non-production iOS Firebase App ID: `1:12102454568:ios:c03ae42bbcfca114a2141d`.
+- Non-production Web Firebase App ID: `1:12102454568:web:e5b292ae20b9a55ca2141d`.
 
+تثبت هذه القيم هوية المشروع والتسجيلات والحسابات كما أعادتها مصادر Google Cloud وFirebase وIAM في جلسة Termux. لا تمنح حالة المشروع أو حالة Disabled أي صلاحية اتصال أو استخدام أو impersonation أو تعديل IAM. تبقى إعدادات Cloudflare وCloud Storage/Firebase Storage القائمة في المستودع كما هي تماماً وفق توجيه Super Owner؛ لا تُعدّل ولا يعاد تهيئتها ولا تستبدل بمعرفات مستنتجة من هذا التقرير.
+
+معرفات مزودي الإعلانات والمكالمات موضحة في المادتين 39 و55–58 وفي المادة 82 بوصفها معرفات داخلية/اختبارية ثابتة؛ لا تُعرض كمعرفات صادرة عن مزود خارجي أو كدليل على نشر خدمة إنتاجية. المرجع المصدر التفصيلي لجميع القيم أعلاه هو تقرير Termux الموحد المشار إليه في المادة 82.
 ## تاسعاً — إدماج السياسة التنفيذية لصلاحيات المشرفين القانونيين ومركز العقود
 
 اعتمد Super Owner إدماج السياسة التنفيذية لصلاحيات المشرفين القانونيين ومركز العقود بنصها الحرفي داخل مواضعها الموضوعية القائمة، دون إنشاء مادة أو باب جديد. مواضع الإدماج والإحالة الدستورية هي **المادة 13** (الأدوار والصلاحيات) و**المادة 59** (مركز العقود)، وتُقرأ مع المواد **61 و65 و78 و79**. يجب تطبيق النص كاملاً لا الاكتفاء بهذا البيان أو بملخصه.
@@ -813,28 +454,24 @@ Legal supervisors may not edit, amend, delete, approve commercial terms or count
 | Non-production | iOS | `mawda-platform-nonprod-2026` | `1:12102454568:ios:c03ae42bbcfca114a2141d` |
 | Non-production | Web | `mawda-platform-nonprod-2026` | `1:12102454568:web:e5b292ae20b9a55ca2141d` |
 
-### Super Owner-approved final Firebase / Google Cloud identifiers — 13 December 2026
+### معرفات Firebase وGoogle Cloud المعتمدة من مخرجات Termux المباشرة — 13 ديسمبر 2026
 
-**Approval status:** Approved by Super Owner in this conversation. This register supersedes every earlier Production Project Number, Firebase App ID, and Firebase Admin service-account Unique ID recorded as current. Preserve older sealed artifacts as historical evidence only; do not copy their values into active configuration.
+هذه هي القيم الفعلية المعتمدة للمشروع وبيئتيه وفق مخرجات Firebase وGoogle Cloud وIAM الواردة في تقرير Termux الشامل. رقم مشروع Production الصحيح هو `697303475139`، وتُطابقه بادئات Firebase App IDs الواردة أدناه. لا تستخدم أي رقم أو App ID مخالف لهذه القيم في الإعدادات الفعالة.
 
-**Google Cloud Production project:** lifecycleState `ACTIVE`; project name `X-MOOD PLATFORM`; Project ID `mawda-app-2026`; Project Number `697303675139`.
+| البيئة | الحقل | القيمة المصدرية |
+|---|---|---|
+| Production | Project ID | `mawda-app-2026` |
+| Production | Project Number | `697303475139` |
+| Production | Android App ID | `1:697303475139:android:0aad1a52d2276f273ed376` |
+| Production | iOS App ID | `1:697303475139:ios:7be58cfe1ac9c4c23ed376` |
+| Production | Web App ID | `1:697303475139:web:8869603bda6f1a3c3ed376` |
+| Non-production | Project ID | `mawda-platform-nonprod-2026` |
+| Non-production | Project Number | `12102454568` |
+| Non-production | Android App ID | `1:12102454568:android:5f8907b71af845cfa2141d` |
+| Non-production | iOS App ID | `1:12102454568:ios:c03ae42bbcfca114a2141d` |
+| Non-production | Web App ID | `1:12102454568:web:e5b292ae20b9a55ca2141d` |
 
-**Firebase app registrations (verbatim terminal labels and IDs):**
-- Android — display name `Mawdda Platform Android`; App ID `1:697303475139:android:0aad1a52d2276f273ed376`.
-- iOS — display name `Mawdda Platform iOS`; App ID `1:697303475139:ios:7be58cfe1ac9c4c23ed376`.
-- Web — display name `Mawda Platform`; App ID `1:697303475139:web:8869603bda6f1a3c3ed376`.
-
-**Firebase Hosting:** Site ID `mawda-app-2026`; default URL `https://mawda-app-2026.web.app`; Hosting App ID equals the Web App ID above.
-
-**Production IAM service accounts (identifiers only):**
-- `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com` — Disabled: `False`; Unique ID `114820384974768671442`.
-- `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com` — Disabled: `False`; Unique ID `109189557266140644928`.
-
-**Non-production remains separate and unchanged:** Project `mawda-platform-nonprod-2026`, Number `12102454568`; Android `1:12102454568:android:5f8907b71af845cfa2141d`; iOS `1:12102454568:ios:c03ae42bbcfca114a2141d`; Web `1:12102454568:web:e5b292ae20b9a55ca2141d`.
-
-**Storage:** No Production or Non-production Storage bucket identifier is authorized by the supplied evidence. Do not infer, configure, or reuse a bucket name. **Desktop:** no desktop Firebase App IDs were supplied; desktop initialization remains fail-closed.
-
-**Evidence boundary:** These identifiers are transcribed from the Super Owner-supplied terminal output. This approval does not authorize live Production access, IAM changes, credential use, billing, service activation, resource creation, deployment, or release operations. Secret values remain excluded; record names only.
+تُحفظ إعدادات Cloudflare وCloud Storage/Firebase Storage الحالية كما هي دون أي تعديل، وفق توجيه Super Owner. لا يستنتج هذا السجل معرفات غير ظاهرة في تقرير Termux ولا يجيز إنشاء موارد أو تعديل خدمات سحابية.
 ### التصحيح الإلزامي ومنع عودة انحراف المعرفات
 
 أي ظهور للمعرف القديم غير المعتمد `com.X-MOOD PLATFORM.platform.app` في إعدادات البناء الفعالة أو ملفات Firebase الفعالة أو سكربتات إنشاء المنصات أو اختبارات العقود أو وثائق الإطلاق الحالية يعد انحرافاً يجب تصحيحه إلى `com.mawdda.platform.app`. لا تُعدّل السجلات التاريخية المؤرشفة لمجرد احتفاظها بوصف ما حدث في الماضي؛ تحفظ كسجلات تاريخية ولا تستخدم كإعدادات بناء أو مرجع تنفيذي حالي.
@@ -1070,7 +707,7 @@ Legal supervisors may not edit, amend, delete, approve commercial terms or count
 
 **الاستثناء الثنائي الصريح:** قفل المشاركة الجماعية لا يمنع العضو المرتبط بمكالمة جماعية من بدء مكالمة صوتية أو مرئية ثنائية، ولا من قبول أو الرد على مكالمة ثنائية واردة، مع أصدقائه ضمن محادثاته الخاصة الثنائية المؤهلة. تُدار أقفال المكالمات الثنائية والجماعية في نطاقين مستقلين؛ فلا يستبدل أحدهما الآخر ولا يحرره، ولا يستهلك الاتصال الثنائي مقعداً من الحد الجماعي.
 
-جميع أسعار المكالمات الصوتية والمرئية، بما فيها أسعار الدقيقة والباقات والاستحقاقات، أسعار تجريبية في مرحلة البناء والتطوير، ويحدد Super Owner وحده القيم النهائية أو يعدل القيم التجريبية من لوحة التحكم السيادية. وتبقى المدد الحاكمة للمكالمات الجماعية كما هي دون أي تعديل: خمس دقائق للصوت وثلاث دقائق للفيديو، ولا يغيرها إعداد سعري أو توجيه عام بشأن قابلية ضبط المدد. أما أي مدة أخرى لا يحسمها نص صريح مختص فتخضع لقاعدة المادة 44. لا يثبت الخصم أو المكافأة إلا بدليل اتصال موثوق وموافقة مالية وتسوية ذرية. وتظل معرفات تنفيذ الوسائط المسجلة في المادة 82 معرفات اختبار/Emulator فقط؛ ولا تثبت وجود SFU أو TURN إنتاجي أو اتصال حي.
+جميع أسعار المكالمات الصوتية والمرئية، بما فيها أسعار الدقيقة والباقات والاستحقاقات، أسعار تجريبية في مرحلة البناء والتطوير، ويحدد Super Owner وحده القيم النهائية أو يعدل القيم التجريبية من لوحة التحكم السيادية. وتبقى المدد الحاكمة للمكالمات الجماعية كما هي دون أي تعديل: خمس دقائق للصوت وثلاث دقائق للفيديو، ولا يغيرها إعداد سعري أو توجيه عام بشأن قابلية ضبط المدد. أما أي مدة أخرى لا يحسمها نص صريح مختص فتخضع لقاعدة المادة 44. لا يثبت الخصم أو المكافأة إلا بدليل اتصال موثوق وموافقة مالية وتسوية ذرية. وتُستخدم معرفات تنفيذ الوسائط الداخلية للاختبار كما يلي: `CALL_MEDIA_PROVIDER_ID = "x_mood_platform_sfu_v1"` و`CALL_MEDIA_EMULATOR_DEPLOYMENT_ID = "x_mood_sfu_emulator_2026"`. وهي معرفات TEST/Emulator محفوظة كما اعتمدها Super Owner، ولا تثبت وجود SFU أو TURN إنتاجي أو اتصال حي؛ وتُسجل كذلك في المادة 82.
 
 ### السياسة التنفيذية الحرفية لمزود المكالمات
 **الوثيقة المطابقة:** `docs/CALLS_PROVIDER_AND_LIFECYCLE_POLICY_2026.md`
@@ -1500,7 +1137,7 @@ Legal supervisors may not edit, amend, delete, approve commercial terms or count
 
 ## المادة 55 — Media Workspace ومزود الإعلانات الرئيسي
 
-X-MOOD PLATFORM هي مزود الإعلانات الرئيسي والوحيد داخل المنصة، وتملك إنشاء الحملات وإدارتها ومراجعتها واعتمادها ونشرها وتشغيلها وعرضها وقياسها ومحاسبتها وإيقافها. لا تعتمد على شبكة إعلانات أو مزود عرض أو SDK إعلاني خارجي. Media Workspace مساحة عمل مستقلة للتعاون والإعلانات والعقود ومقترحات صناع المحتوى، وتربط طلبات المعلنين بمحرك الإعلانات الداخلي. الصلاحيات وفق تفويض Super Owner الخادمي ولا تنشأ سلطة مالية بمجرد ظهور واجهة. معرفات مزود الإعلانات التجريبية وبيئة Emulator موثقة حصراً في المادة 82؛ ولا تمثل معرف مزود إعلاني حي أو دليلاً على اكتمال النشر أو العرض أو التسوية.
+X-MOOD PLATFORM هي مزود الإعلانات الرئيسي والوحيد داخل المنصة. وتُستخدم معرفات الاختبار الداخلية كما يلي: `FEATURED_AD_PROVIDER_ID = "x_mood_platform_featured_ad_v1"` و`FEATURED_AD_PROVIDER_DEPLOYMENT_ID = "x_mood_featured_ad_emulator_2026"` و`FEATURED_AD_PROVIDER_ENVIRONMENT = "emulator"` و`FEATURED_AD_PROVIDER_CREDENTIAL_VERSION = "emulator-hmac-v1"`. هذه معرفات TEST/Emulator داخلية وليست معرفات مزود خارجي أو دليلاً على نشر إنتاجي. وتملك إنشاء الحملات وإدارتها ومراجعتها واعتمادها ونشرها وتشغيلها وعرضها وقياسها ومحاسبتها وإيقافها. لا تعتمد على شبكة إعلانات أو مزود عرض أو SDK إعلاني خارجي. Media Workspace مساحة عمل مستقلة للتعاون والإعلانات والعقود ومقترحات صناع المحتوى، وتربط طلبات المعلنين بمحرك الإعلانات الداخلي. الصلاحيات وفق تفويض Super Owner الخادمي ولا تنشأ سلطة مالية بمجرد ظهور واجهة. معرفات مزود الإعلانات التجريبية وبيئة Emulator موثقة حصراً في المادة 82؛ ولا تمثل معرف مزود إعلاني حي أو دليلاً على اكتمال النشر أو العرض أو التسوية.
 
 ### السياسة التنفيذية الحرفية لمزود الإعلانات
 **الوثيقة المطابقة:** `docs/PLATFORM_ADVERTISING_PROVIDER_AND_SERVING_POLICY_2026.md`
@@ -1610,7 +1247,7 @@ Super Owner يملك الوصول الكامل.
 # X-MOOD PLATFORM — Legal Contract Access and Lifecycle Governance
 
 **Status:** Current subordinate operating guide.
-**Governing constitution:** `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`.
+**Governing constitution:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
 **Company identity:** Production Home Company.
 **Product identity:** X-MOOD PLATFORM.
 
@@ -2313,9 +1950,9 @@ The constitution controls over this guide and all templates. This guide does not
 
 - **صاحب الاعتماد النهائي:** المالك — Super Owner.
 - **حالة الوثيقة:** معتمدة ونافذة — الدستور الحي والمرجعية العليا الحاكمة (المواد 1–82 والمادة 68 مكرر، بكامل ترويساتها وأحكامها).
-- **معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`
+- **معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`
 - **تاريخ الاعتماد والتثبيت (بتوقيت دمشق حصراً):** 10 ديسمبر 2026، 04:27:07 (`Asia/Damascus`).
-- **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-13 12:22:46 Asia/Damascus (+03:00) — اعتماد قاعدة النص الصريح أولاً، والرجوع إلى آخر تحديث معتمد في وثائق بناء الميزة عند غياب النص الصريح؛ تعميم الأسعار التجريبية على جميع المنتجات والخدمات والمتاجر، مع إبقاء المدد الحاكمة الصريحة كما هي وتقييد ضبط المدد بما لا يتعارض معها.
+- **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-13 21:33:00 Asia/Damascus (+03:00) — إصلاح اختبار عقد إصدار Android ليعتمد ملفات البيئة غير الإنتاجية الفعلية في المستودع بدلاً من مسار Bootstrap غير الموجود؛ دون تغيير مواد الدستور أو قيمها.
 - **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-12 21:24:58 Asia/Damascus (+03:00) — اعتماد قاعدة النص الصريح أولاً، والرجوع إلى آخر تحديث معتمد في وثائق بناء الميزة عند غياب النص الصريح؛ تعميم الأسعار التجريبية على جميع المنتجات والخدمات والمتاجر، مع إبقاء المدد الحاكمة الصريحة كما هي وتقييد ضبط المدد بما لا يتعارض معها.
 - **Commit SHA للتوضيح التنفيذي للمادة 68 — المستودع الأساسي:** `190798bae14bbdaaa5280a117f8d5d6358f74e5e` (التغيير الموضوعي؛ يتبعه Commit ختم ومزامنة).
 - **Commit SHA للمزامنة الوثائقية — المستودع المختبري:** `278184eb94922a86e89c5d65c33e8f900fb6e523`.
@@ -2336,186 +1973,102 @@ The constitution controls over this guide and all templates. This guide does not
 
 ## المادة 82 — المرجع الدستوري الملزم لمعرفات المنصة والبيئات والتطبيقات والخدمات والمطابقة
 
-**تاريخ الإدماج والاعتماد:** 13 ديسمبر 2026 — 2026-12-13T13:47:43 Asia/Damascus (+03:00).
-**آخر مطابقة توثيقية لمخرجات التقرير الموحد:** 2026-12-13T18:50:12+03:00 — Asia/Damascus؛ المصدر: `docs/technical-evidence/XMOOD-CONSOLIDATED-CLOUD-EVIDENCE-20261213-185012.md`؛ Git Blob SHA: `4d3af0110f50f433df8f186f712bddb643d12bc9`؛ المستودع الأساسي على Commit `8a3e0567df65f874d70bcc9d50c8dd6c28b776d0`.
-**معرف الإصدار الدستوري بعد الإدماج:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
+**تاريخ اعتماد هذا التحديث:** 13 ديسمبر 2026 — بتوقيت دمشق (Asia/Damascus).
+**مصدر المعرفات السحابية:** تقرير Termux الشامل الموحد `docs/technical-evidence/XMOOD-CONSOLIDATED-CLOUD-EVIDENCE-20261213-185012.md`.
+**وقت الاستخراج المثبت في التقرير:** `2026-12-13T18:50:12.599572+03:00` — Asia/Damascus.
+**مصدر القيم:** مخرجات مباشرة من Google Cloud وFirebase وGoogle IAM كما سجلها Termux، مع ربط كل قيمة برقم Evidence item ومصدرها الأصلي في التقرير.
+**معرف الإصدار الدستوري:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
 **صاحب الاعتماد والقرار النهائي:** Super Owner.
-**الصفة:** هذه المادة أصل دستوري نافذ داخل متن الدستور، وليست ملحقاً أو مرفقاً أو وثيقة مكملة أو سجلاً خارجياً. وهي جزء من الوحدة الدستورية نفسها، وتُقرأ مع الترويسة والمواد 1–81 والمادة 68 مكرر وجميع القرارات والأحكام والسياسات المدمجة.
 
-### أولاً — الترويسة والإحالة الدستورية العليا
-1. تُعد الترويسة الدستورية معدلة ومقروءة على أن هذا الدستور يتكون من المواد 1–82 والمادة 68 مكرر، وأن المادة 82 هي المرجع الدستوري الوحيد والملزم للمعرفات التقنية غير السرية الواردة أدناه.
-2. تُحظر الإحالة إلى أي ملحق أو مكمل أو تقرير منفصل باعتباره مصدراً موازياً للمعرفات. إذا وردت قيمة تقنية في موضع آخر، فيجب مطابقتها مع المادة 82؛ وعند التعارض تكون قيمة المادة 82 هي المعتمدة، مع بقاء السجلات التاريخية المختومة محفوظة بوصفها تاريخية لا إعدادات نافذة.
-3. لا تنشئ هذه المادة صلاحية وصول أو تفويضاً تقنياً، ولا تغيّر صلاحيات Super Owner أو حدود الموافقات المستقلة أو فصل البيئات أو المحظورات المنصوص عليها في المواد الأخرى.
+### أولاً — قاعدة المصدر والنقل الحرفي
 
-### ثانياً — سجل المعرفات المعتمد لبيئة Production
-1. Google Cloud / Firebase Project Name: `X-MOOD PLATFORM`.
-2. Firebase Project ID: `mawda-app-2026`.
-3. Firebase Project Number: `697303475139`.
-4. الحالة المبلغ عنها في تقرير Super Owner: `ACTIVE`؛ ولا تعني هذه الحالة إذناً بالاتصال أو الاستخدام.
-5. Android Firebase App Display Name: `Mawdda Platform Android`؛ App ID: `1:697303475139:android:0aad1a52d2276f273ed376`.
-6. iOS Firebase App Display Name: `Mawdda Platform iOS`؛ App ID: `1:697303475139:ios:7be58cfe1ac9c4c23ed376`.
-7. Web Firebase App Display Name: `Mawda Platform`؛ App ID: `1:697303475139:web:8869603bda6f1a3c3ed376`.
-8. Firebase Hosting Site ID: `mawda-app-2026`.
-9. Firebase Hosting default URL: `https://mawda-app-2026.web.app`.
-10. Hosting App ID هو Web App ID نفسه: `1:697303475139:web:8869603bda6f1a3c3ed376`.
-11. Firebase Admin service account email: `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com`؛ الحالة المبلغ عنها `Disabled=False`؛ Unique ID: `114820384974768871442`.
-12. GitHub Actions service account email: `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com`؛ الحالة المبلغ عنها `Disabled=False`؛ Unique ID: `109189557268140644928`.
-13. حالة Disabled لا تثبت الأذونات الفعلية ولا تمنح حق استخدام حساب الخدمة أو impersonation أو تعديل IAM.
+1. هذه المادة هي السجل الدستوري المعياري الوحيد للمعرفات التقنية غير السرية الخاصة ببيئات X-MOOD PLATFORM وتطبيقاتها وخدماتها.
+2. تقرير Termux الشامل المذكور أعلاه هو مرجع المصدر والأدلة لهذه القيم. يجب أن يطابق كل معرّف ورقم ورمز منقول هنا مخرج المصدر الأصلي كما ورد في التقرير، حرفاً ورقماً وشرطة ونقطة وبادئة ولاحقة وحالة أحرف.
+3. وقت استخراج المعرفات الذي يُشار إليه في هذه المادة هو `2026-12-13T18:50:12.599572+03:00`، ولا يُستبدل بتاريخ إنشاء ملف أو Commit لاحق.
+4. لا يُدرج في هذا السجل أي رقم مشروع أو Firebase App ID أو Service Account ID لا يثبته مخرج مباشر من المنصة المالكة. ولا تُستخدم نتائج مسح النصوص المحلية بديلاً عن مخرجات Google Cloud أو Firebase أو IAM.
+5. README الجذري يعرض نص الدستور الكامل نفسه، ويشير إلى تقرير Termux نفسه ووقت استخراجه. يجب أن تتطابق نسخة الدستور المضمنة فيه مع هذا الملف بايتياً.
+6. لا تُدرج كلمات مرور أو مفاتيح API أو Tokens أو أسرار أو مفاتيح توقيع أو قيم اعتماد حساسة في الدستور أو README.
+7. إعدادات Cloudflare وCloud Storage/Firebase Storage القائمة تبقى كما هي تماماً وفق توجيه Super Owner؛ لا تعديل ولا إعادة تهيئة ولا استبدال ولا إعادة فحص تشغيلي للإعدادات. هذا الحظر لا يمنع تسجيل معرّف حساب Cloudflare الذي أعاده مصدره مباشرة في Evidence item 99، دون إجراء أي تغيير على الحساب أو إعداداته.
 
-### ثالثاً — سجل المعرفات المعتمد لبيئة Non-production
-1. Firebase Project ID: `mawda-platform-nonprod-2026`.
-2. Firebase Project Number: `12102454568`.
-3. Android Firebase App ID: `1:12102454568:android:5f8907b71af845cfa2141d`.
-4. iOS Firebase App ID: `1:12102454568:ios:c03ae42bbcfca114a2141d`.
-5. Web Firebase App ID: `1:12102454568:web:e5b292ae20b9a55ca2141d`.
-6. تبقى ملفات Android `google-services.json` وiOS `GoogleService-Info.plist` الملتزمة في المستودع مخصصة لبيئة Non-production، ولا يجوز استبدالها بمعرفات Production.
-7. لا يجوز خلط Project ID أو Project Number أو App ID بين البيئتين؛ ويجب أن تفشل اختبارات التحقق مغلقة عند أي عدم تطابق.
+### ثانياً — معرفات Google Cloud وFirebase لبيئة Production
 
-### رابعاً — معرفات الحزم والقيود التقنية غير الممنوحة
-1. Android applicationId: `com.mawdda.platform.app`.
-2. iOS Bundle ID: `com.mawdda.platform.app`.
-3. iOS RunnerTests Bundle ID: `com.mawdda.platform.app.RunnerTests`.
-4. معرفات الحزم السابقة ليست Firebase App IDs ولا يجوز الخلط بينها.
-5. أسماء Storage Bucket الدقيقة لكلتا البيئتين: `NOT VERIFIED / NOT PROVIDED`. أظهر جرد `gcloud storage buckets list --project=mawda-app-2026` عدم وجود عناصر معروضة، ولم يعرض `gsutil ls` أسماء Buckets؛ ولا يثبت ذلك عدم وجود موارد خارج نطاق الاستعلام أو نقص الصلاحيات. يُحظر استنتاج اسم Bucket من Project ID أو نطاق Firebase أو إنشاء Bucket أو إعادة استخدام Bucket إنتاجي في Non-production.
-6. Auth domain `mawda-app-2026.firebaseapp.com` ورد في إعداد عميل سابق، لكنه غير مثبت بصورة مستقلة في تقرير الاعتماد؛ لذلك حالته `REPORTED / NOT INDEPENDENTLY VERIFIED` ولا يُعامل كتأكيد مستقل.
-7. إعدادات Cloudflare السابقة التي أعدها Super Owner تبقى محفوظة كما هي دون تعديل أو حذف أو إعادة ضبط. التقرير الموحد الأخير لم يتمكن من إعادة التحقق المباشر من Account ID أو Zone ID أو Tunnel ID بسبب عدم توفر متغير الاعتماد في جلسة shell؛ لذلك لا يعتمد أي معرف جديد ولا يُستنتج من أسماء الملفات أو البيئة. حالة التحقق في هذا التقرير `NOT REVERIFIED`; ولا تعني غياب الإعدادات السابقة أو إلغاءها.
-8. لا يتضمن التقرير بصمات شهادات التوقيع أو قيم API Keys أو Tokens أو الأسرار أو مفاتيح التوقيع. تظل `NOT PROVIDED / PROTECTED`؛ لا تُخترع ولا تُستنتج ولا تُطبع ولا تُودع في المستودع. توثق أسماء متغيرات الإعداد فقط.
+| الحقل | القيمة المعتمدة | المصدر في تقرير Termux |
+|---|---|---|
+| Project Name | `X-MOOD PLATFORM` | Evidence item 19 — gcloud project description |
+| Project ID | `mawda-app-2026` | Evidence items 13 و19 |
+| Project Number | `697303475139` | Evidence items 13 و14 و19 |
+| lifecycleState | `ACTIVE` | Evidence item 19 |
+| Android Firebase App ID | `1:697303475139:android:0aad1a52d2276f273ed376` | Evidence item 14 |
+| iOS Firebase App ID | `1:697303475139:ios:7be58cfe1ac9c4c23ed376` | Evidence item 14 |
+| Web Firebase App ID | `1:697303475139:web:8869603bda6f1a3c3ed376` | Evidence item 14 |
+| Firebase Hosting Site ID | `mawda-app-2026` | Evidence item 17 |
+| Firebase Hosting Default URL | `https://mawda-app-2026.web.app` | Evidence item 17 |
+| Firebase Admin service account | `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com` | Evidence item 19 |
+| Firebase Admin Disabled | `False` | Evidence item 19 |
+| Firebase Admin Unique ID | `114820384974768871442` | Evidence item 19 |
+| GitHub Actions deployer service account | `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com` | Evidence item 19 |
+| GitHub Actions deployer Disabled | `False` | Evidence item 19 |
+| GitHub Actions deployer Unique ID | `109189557268140644928` | Evidence item 19 |
 
-9. الحساب النشط في استعلامات Google Cloud وFirebase CLI وقت الاستخراج: `productionhome2022@gmail.com`. يثبت ذلك هوية جلسة CLI فقط، ولا يضيف صلاحية أو يثبت ملكية GitHub أو أذونات IAM.
+### ثالثاً — معرفات Firebase لبيئة Non-production
 
-10. ظهرت القيمة النصية `697303675139` في مسح محلي لأسماء/معرفات المستودع، لكنها لا تطابق نتيجة `gcloud projects describe` وجدول IAM المباشرين اللذين أعادا Project Number `697303475139`. تعتمد القيمة المباشرة `697303475139` وحدها؛ وتُحفظ القيمة الأخرى كتعارض نصي في أثر المسح ولا تُستخدم كمعرف مشروع أو إعداد.
+| الحقل | القيمة المعتمدة | المصدر في تقرير Termux |
+|---|---|---|
+| Project ID | `mawda-platform-nonprod-2026` | Evidence items 13 و19 |
+| Project Number | `12102454568` | Evidence items 13 و19 |
+| Android Firebase App ID | `1:12102454568:android:5f8907b71af845cfa2141d` | تقرير Termux — Firebase app registrations |
+| iOS Firebase App ID | `1:12102454568:ios:c03ae42bbcfca114a2141d` | تقرير Termux — Firebase app registrations |
+| Web Firebase App ID | `1:12102454568:web:e5b292ae20b9a55ca2141d` | تقرير Termux — Firebase app registrations |
 
-11. حالة Cloud Run: لم يعرض الجرد أي Cloud Run Services، ولم تكن `run.googleapis.com` ضمن الخدمات المفعلة في نتيجة الفحص. فشل طلب تفعيل APIs ذات الصلة برسالة `UREQ_PROJECT_BILLING_NOT_FOUND` التي تفيد بعدم العثور على Billing Account للمشروع. لا يثبت ذلك عدم وجود خدمات خارج نطاق صلاحية الاستعلام، ولا يمنح إذناً بتفعيل Billing أو APIs.
+### رابعاً — هوية حساب Cloudflare المثبتة مباشرة مع حفظ الإعدادات
 
-12. Firebase Cloud Functions: فشل استعلام القائمة برسالة `Failed to list functions for mawda-app-2026`; وهذه نتيجة استعلام فاشل وليست دليلاً على عدم وجود Functions منشورة.
+| الحقل | القيمة المصدرية | دليل Termux |
+|---|---|---|
+| Cloudflare Account ID | `69cb2c74e4f02e4b3addb134a5ad3a63` | Evidence item 99 — Cloudflare API accounts، HTTP 200 |
+| Cloudflare Account Name | `Productionhome2022@gmail.com's Account` | Evidence item 99 — Cloudflare API accounts، HTTP 200 |
+| Cloudflare Account Type | `standard` | Evidence item 99 — Cloudflare API accounts، HTTP 200 |
 
-13. Storj: أعاد `uplink access list` و`uplink ls` رسالة `No accesses configured`. لا يوجد Access مهيأ في جلسة Termux التي جرى فحصها؛ ولا يثبت ذلك عدم وجود حساب أو إعداد آخر خارج تلك الجلسة.
+أعاد طلب Cloudflare zones في Evidence item 100 الحالة HTTP 200، لكن المخرجات المحفوظة لا تتضمن Zone ID أو أسماء Zones؛ لذلك لا يُختلق Zone ID أو Tunnel ID. تبقى إعدادات Cloudflare التي أعدها Super Owner كما هي دون أي تعديل أو إعادة تهيئة أو استبدال أو فحص تشغيلي. إدراج Account ID أعلاه تسجيل توثيقي للقيمة التي استخرجها Termux من مصدر Cloudflare مباشرة، وليس إذناً للمساس بالإعدادات.
 
-14. لم تُجرَ أي تغييرات على Cloud APIs أو Billing أو IAM أو Firebase أو Cloudflare أو Storage أثناء الفحص.
+### خامساً — حالة Google Cloud Storage وFirebase Storage القائمة
 
-### خامساً — معرفات الاختبار وحالة مزودي الإعلانات والمكالمات
+لم يستخرج تقرير Termux الشامل اسماً أو معرفاً موثقاً لأي Storage Bucket في Production أو Non-production. سجل Evidence item 106 نتيجة `gsutil ls` دون أسماء Buckets، وسجل Evidence items 78 و1515 و3603 و4655 و4931 و5599 و5753 نتائج استعلامات لا تثبت أسماء Bucket؛ كما أن بعض أوامر `gcloud storage buckets list` انتهت بـHTTP 403 بسبب تقييد الموقع. لذلك لا تُستبدل أي قيمة Storage قديمة موجودة في إعدادات المشروع، ولا يُحذف أو يُعاد تسمية أو يُنشأ Bucket، ولا تُعامل أي قيمة اختبارية أو Placeholder كمعرف فعلي. تبقى إعدادات Cloud Storage/Firebase Storage السابقة كما هي تماماً دون تعديل. ولا يثبت هذا التقرير اسم Bucket جديداً أو ينفي وجود Bucket قائم خارج نطاق المخرجات المتاحة.
 
-**قاعدة التصنيف:** X-MOOD PLATFORM هي مالك ومزود خدمة الإعلانات والمكالمات وفق المادتين 39 و55–58. المعرفات التالية معرفات داخلية/اختبارية ظهرت في الاستخراج السابق وفهرسة أسماء المصدر في تقرير Termux الموحد؛ ولا تُعامل بوصفها معرفات خدمة إنتاجية أو دليلاً على وجود مزود حي متصل.
+### سادساً — معرفات مزودي المنصة للاختبار
 
-**أولاً — الإعلانات**
-1. `FEATURED_AD_PROVIDER_ID = "x_mood_platform_featured_ad_v1"`.
-2. `FEATURED_AD_PROVIDER_DEPLOYMENT_ID = "x_mood_featured_ad_emulator_2026"`.
-3. `FEATURED_AD_PROVIDER_ENVIRONMENT = "emulator"`.
-4. `FEATURED_AD_PROVIDER_CREDENTIAL_VERSION = "emulator-hmac-v1"`.
-5. الأسماء `x_mood_platform_featured_ad_v1` و`x_mood_featured_ad_emulator_2026` ظهرت في مسح معرفات المستودع؛ لا تثبت تشغيل المزود أو نشره.
+تظل X-MOOD PLATFORM هي مالك ومزود الإعلانات والمكالمات وفق المادتين 39 و55–58. المعرفات التالية معرفات داخلية للاختبار وEmulator، محفوظة كما اعتمدها Super Owner، وليست معرفات مزود خارجي ولا تثبت نشر خدمة إنتاجية.
 
-**ثانياً — المكالمات**
-1. `CALL_MEDIA_PROVIDER_ID = "x_mood_platform_sfu_v1"`.
-2. `CALL_MEDIA_EMULATOR_DEPLOYMENT_ID = "x_mood_sfu_emulator_2026"`.
-3. الأسماء `x_mood_platform_sfu_v1` و`x_mood_sfu_emulator_2026` ظهرت في مسح معرفات المستودع؛ لا تثبت اتصال SFU أو TURN حقيقي أو نشره.
+**الإعلانات المميزة:**
+- `FEATURED_AD_PROVIDER_ID = "x_mood_platform_featured_ad_v1"`.
+- `FEATURED_AD_PROVIDER_DEPLOYMENT_ID = "x_mood_featured_ad_emulator_2026"`.
+- `FEATURED_AD_PROVIDER_ENVIRONMENT = "emulator"`.
+- `FEATURED_AD_PROVIDER_CREDENTIAL_VERSION = "emulator-hmac-v1"`.
 
-**ثالثاً — ثوابت واختبارات التنفيذ السابقة**
-1. `GROUP_AUDIO_CALL_DURATION_MS = 5 * 60 * 1000`.
-2. `GROUP_VIDEO_CALL_DURATION_MS = 3 * 60 * 1000`.
-3. `GROUP_CALL_BILLING_COLLECTION_ENABLED = false as const`.
-4. `CALL_RING_TIMEOUT_MS = 45_000`.
-5. `CALL_SIGNAL_MAX_AGE_MS = 2 * 60_000`.
-6. `CALL_SIGNAL_MAX_PER_CALLER = 256`.
-7. ورد اسما الدالتين `receiveFeaturedAdProviderEvent` و`receiveCallMediaProviderEvent` كدوال HTTP `onRequest` في استخراج سابق للمصدر؛ لا يثبت تصدير الدالة وحده نشرها أو تفعيل Endpoint حي.
+**المكالمات والوسائط:**
+- `CALL_MEDIA_PROVIDER_ID = "x_mood_platform_sfu_v1"`.
+- `CALL_MEDIA_EMULATOR_DEPLOYMENT_ID = "x_mood_sfu_emulator_2026"`.
 
-**رابعاً — استمرار وضع الاختبار وعدم الاستبدال**
-تبقى جميع معرفات الاختبار وEmulator أعلاه كما هي حتى اكتمال بناء مزود الإعلانات ومزود المكالمات واعتماد Super Owner. لا يُستبدل أي منها بمعرف مزود حقيقي إلا عند وجود دليل مباشر من منصة المزود نفسها يثبت هوية المورد وربطه فعلياً بمشروع X-MOOD والبيئة المقصودة، مع توثيق المصدر ووقت الاستخراج وCommit/Blob SHA. أحدث تقرير Termux الموحد لم يقدم دليلاً على مزود إعلانات أو مكالمات حي؛ كما أن أمر البحث المباشر عن ثوابت المزودين في التقرير انتهى برمز خروج 2 بسبب مسارات غير موجودة في جلسة الفحص. لذلك تبقى الحالة `TEST/EMULATOR — NOT PRODUCTION VERIFIED`.
+**ثوابت الاختبار المعتمدة:**
+- `GROUP_AUDIO_CALL_DURATION_MS = 5 * 60 * 1000`.
+- `GROUP_VIDEO_CALL_DURATION_MS = 3 * 60 * 1000`.
+- `GROUP_CALL_BILLING_COLLECTION_ENABLED = false as const`.
+- `CALL_RING_TIMEOUT_MS = 45_000`.
+- `CALL_SIGNAL_MAX_AGE_MS = 2 * 60_000`.
+- `CALL_SIGNAL_MAX_PER_CALLER = 256`.
 
-### سادساً — الإحالات الملزمة إلى المواد الدستورية 1–81 والمادة 68 مكرر
-تُقرأ كل مادة من المواد التالية مع سجل المعرفات في هذه المادة، وتُطابق التهيئات والوثائق والاختبارات ذات الصلة معه؛ ولا يُنشأ معرف غير وارد أو صلاحية غير ممنوحة:
-1. المادة 1: سلطة Super Owner وحدها تعتمد تغيير سجل المعرفات أو استبداله.
-2. المادة 2: عند اختلاف أي معرف أو غموضه أو فشل مطابقته، يوقف الإجراء المتأثر ويُرفع إلى Super Owner.
-3. المادة 3: تلزم الأدوات والمطورين بقراءة المادة 82 كاملة والتحقق من المعرفات قبل التنفيذ وبعده.
-4. المادة 4: أختام هذه المادة والوثائق بتوقيت Asia/Damascus؛ ودورات الخادم وحدها تستخدم UTC وفق أحكامها.
-5. المادة 5: كل تحديث لاحق للمعرفات يجب أن يدمج داخل متن الدستور ويحدّث الترويسة والنسخ المطابقة، ولا يُنشئ ملحقاً.
-6. المادة 6: كل عمل يعتمد معرفاً تقنياً يوثق مصدره وSHA وCommit والدليل، دون أسرار.
-7. المادة 7: تُواءم الوثائق والسياسات السابقة مع هذه المادة دون محو السجلات التاريخية المختومة.
-8. المادة 8: تسري المعرفات على جميع تطبيقات المنصة وأنظمتها وخدماتها ومستودعاتها ضمن حدود التفويض.
-9. المادة 9: المعرفات التقنية لا تغيّر الاسم الرسمي X-MOOD PLATFORM ولا تجيز تعريبه أو اختصاره.
-10. المادة 10: المادة 82 هي المرجع الحالي للمعرفات؛ السجلات الأقدم تاريخية عند التعارض.
-11. المادة 11: لا يملك تغيير المعرفات أو صلاحيات حسابات الخدمة إلا Super Owner وفق موافقة محددة.
-12. المادة 12: لا استخدام لحسابات الخدمة ولا اتصال إنتاجي ولا تغيير IAM أو Billing أو مفاتيح دون موافقة مستقلة مسبقة.
-13. المادة 13: معرفات المشاريع والحسابات لا تمنح Admin أو Media Admin أو أي دور صلاحيات خادمية.
-14. المادة 14: مرجع 4 ديسمبر تاريخي ويُقرأ في نطاقه، ولا يستبدل المعرفات الحالية في المادة 82.
-15. المادة 15: وثائق 6 و7 ديسمبر تاريخية؛ لا تُستخدم قيمها المتعارضة كتهيئة حالية.
-16. المادة 16: لا يغيّر أي Project ID أو App ID وحدة الاسم والشعار.
-17. المادة 17: لا تمس المعرفات التقنية تكوين Infinity الأصلي داخل MOOD.
-18. المادة 18: تُطبق الهوية نفسها على تطبيقات Android وiOS والويب دون إنشاء هوية مختلفة لكل App ID.
-19. المادة 19: لا تمس المعرفات المشهد السينمائي أو أصوله المحمية.
-20. المادة 20: يحدد App ID بيئة التطبيق تقنياً ولا يغير قواعد Light/Dark/System.
-21. المادة 21: لا تعد المعرفات بديلاً عن سجل الأصول أو بصماتها.
-22. المادة 22: لا تؤثر المعرفات في الخطوط والألوان والمؤثرات المعتمدة.
-23. المادة 23: تهيئة شاشة الدخول تستخدم معرف التطبيق الموافق للبيئة ولا تتصل تلقائياً بـProduction.
-24. المادة 24: التحقق من البريد ومكافآته يظل خادمياً؛ ولا يجيز Firebase App ID تجاوز قواعد التحقق.
-25. المادة 25: الانتقال بعد الدخول لا يغير فصل بيئات التطبيق أو معرفاتها.
-26. المادة 26: Top Bar لا يحمل أو يعرض أسراراً أو معرفات داخلية غير لازمة.
-27. المادة 27: Bottom Bar لا يمنح رابط Hosting أو APK صلاحية نشر غير معتمدة.
-28. المادة 28: Side Navigation تخضع لصلاحيات الخادم ولا تستمد الدور من معرف المشروع.
-29. المادة 29: المسرح المركزي يستهلك خدمات البيئة المهيأة فقط وبحدود التفويض.
-30. المادة 30: AR/EN/FR/ES وتوجيه RTL/LTR لا يغير أي معرف تقني.
-31. المادة 31: كل منصة جهاز تستخدم App ID الصحيح المسجل لها؛ ولا يُخترع Desktop App ID.
-32. المادة 32: Hosting Site ID والرابط المعتمدان هما `mawda-app-2026` و`https://mawda-app-2026.web.app`؛ ولا يثبتان وحدهما نجاح النشر أو ملكية نطاق مخصص.
-33. المادة 33: Android Firebase App ID هو `1:697303475139:android:0aad1a52d2276f273ed376` في Production؛ وapplicationId يبقى `com.mawdda.platform.app`، بينما ملفات البناء الملتزمة تبقى Non-production.
-34. المادة 34: Web Firebase App ID هو `1:697303475139:web:8869603bda6f1a3c3ed376` في Production؛ وHosting Site ID والرابط كما في القسم الثاني؛ ولا تُعلن PWA منشورة دون دليل.
-35. المادة 35: iOS Firebase App ID هو `1:697303475139:ios:7be58cfe1ac9c4c23ed376` في Production؛ وBundle ID يبقى `com.mawdda.platform.app` وRunnerTests يبقى `com.mawdda.platform.app.RunnerTests`.
-36. المادة 36: أي اختبار توزيع أو تثبيت يتحقق من App ID والبيئة والرابط والتوقيع دون نشر أو اختبار جهاز فعلي غير مأذون.
-37. المادة 37: Guest Login محدود خادمياً ولا تمنحه معرفات Production صلاحية إضافية.
-38. المادة 38: المحادثات والغرف ترتبط بالخدمات الصحيحة مع الفصل بين Non-production وProduction.
-39. المادة 39: المكالمات الصوتية والمرئية تخضع لمزودها وسياساتها وصلاحياتها؛ ولا تنشئ معرفات Firebase تفويض نشر أو تشغيل SFU/TURN إنتاجي.
-40. المادة 40: قنوات الدعم والإدارة لا تكشف معرفات أو أسراراً خارج الحاجة والصلاحية.
-41. المادة 41: BetaCoins هي العملة الداخلية الوحيدة؛ لا يغير Project Number أو App ID سجل العملة.
-42. المادة 42: العملات المحلية للدفع الخارجي ولا تختلط بمعرفات المشاريع.
-43. المادة 43: جدول الدول والعملات مركزي ولا يستمد من Firebase IDs.
-44. المادة 44: الأسعار والمدد التجريبية مركزية؛ لا تمنح المعرفات صلاحية تعديلها.
-45. المادة 45: المحفظة وسجلها خادميان ذريّان؛ لا وصول إلى أرصدة إنتاجية أثناء التطوير.
-46. المادة 46: مبادئ المكافآت والأهلية ومنع التكرار لا تتغير بالمعرفات.
-47. المادة 47: الحضور ودوراته UTC خادمية ولا تعتمد ساعة الجهاز أو معرف العميل.
-48. المادة 48: مطالبات الإعلانات العادية تسجل خادمياً ضمن المشروع والبيئة الصحيحين.
-49. المادة 49: مكافآت Featured Ads لا تصرف دون إثبات خادمي موثوق؛ لا تمنح المعرفات دليلاً على المشاهدة.
-50. المادة 50: تحقق البريد وتجديده خادميان، ولا يكفي App ID لإثبات البريد.
-51. المادة 51: التوثيق البيومتري اختياري وخاضع لمراجعة Super Owner؛ ولا تحفظ أدلته في بيئة غير مخولة.
-52. المادة 52: المنح والهدايا والمكافآت تخضع لسجل خادمي ومنع التكرار.
-53. المادة 53: المتاجر والأسعار مركزية ولا تُنشأ منتجات إنتاجية بهذه المعرفات دون موافقة.
-54. المادة 54: الهدايا لا تُمنح للزوار وتخضع لأهلية الخادم.
-55. المادة 55: Media Workspace ومزود الإعلانات يربطان بالخدمة والبيئة المعتمدة؛ لا استخدام لحسابات الخدمة بلا إذن.
-56. المادة 56: Watch Ads يعرض إعلانات فعلية وفق قواعد البيئة؛ لا مكافأة للمعاينة ولا اتصال إنتاجي غير مأذون.
-57. المادة 57: مشغل الإعلان يلتزم بحدود المسرح ولا يستنتج إثبات المشاهدة من معرف التطبيق.
-58. المادة 58: ملفات الوسائط تفحص وتعزل وتخزن في Bucket موثق فقط؛ وحالة Bucket الحالية NOT VERIFIED / NOT PROVIDED.
-59. المادة 59: مركز العقود وصلاحياته لا تتغير بمعرفات Firebase أو حسابات الخدمة.
-60. المادة 60: Digital Technology & Software Services تعمل بعقود معتمدة ولا تنشئ موارد مدفوعة دون إذن.
-61. المادة 61: تُحمى البيانات والخصوصية؛ معرفات الحسابات العامة ليست أسراراً لكنها لا تبرر كشف بيانات أو أسرار.
-62. المادة 62: اطلاع Super Owner يخضع للسياسة والتدقيق ولا يتجاوز القانون أو حدود الوصول.
-63. المادة 63: استعادة الحساب وكلمات المرور لا تعتمد على كشف أسرار أو استخدام حساب خدمة.
-64. المادة 64: العقوبات لا تُبنى على IP وحده، ولا على Project/App ID بوصفه إثبات هوية.
-65. المادة 65: الملفات والوسائط والوظائف الحقيقية fail-closed عند غياب Bucket أو معرف موثق أو إثبات بيئة.
-66. المادة 66: حدود الإنفاق والتنبيهات لا تتغير بهذه المعرفات؛ لا إذن بالفوترة.
-67. المادة 67: Firebase Production وGoogle Cloud Production وIAM وBilling/Blaze والنشر والموارد المدفوعة تتطلب موافقة مستقلة محددة مسبقة.
-68. المادة 68: التنفيذ الهندسي ومراجعة Workflows يتمان على المستودع الأساسي والبيئات الآمنة، مع ربط كل نتيجة بـCommit SHA.
-68 مكرر. المادة 68 مكرر: تُشغّل وتراجع الفحوص الملائمة وفق التفويض، ولا تُحوّل NOT RUN أو PENDING أو FAIL إلى PASS.
-69. المادة 69: المستودع الأساسي `productionhome2022-hash/x-mood-platform` وفرعه `main` هما نطاق الهندسة؛ ولا يتغير ذلك بسبب معرفات Firebase.
-70. المادة 70: الاختبارات محلية وCI وEmulators وNon-production فقط؛ يحظر الاتصال بـProduction حتى للقراءة أثناء التطوير، ويحظر تشغيل محاكاة 5,000 شخصية.
-71. المادة 71: لا انتقال إلى أجهزة فعلية أو نشر أو إنتاج أو خدمات مدفوعة دون قرار مستقل من Super Owner.
-72. المادة 72: ملف الدستور وREADME والنسخ المطلوبة تحمل النص الكامل نفسه وفق آلية المزامنة.
-73. المادة 73: تُراجع الوثائق السابقة وتصنف النشطة والتاريخية؛ لا تُعاد كتابة الأختام التاريخية.
-74. المادة 74: الختم يذكر توقيت دمشق والبصمات وCommit SHA وحالة CI المثبتة فقط.
-75. المادة 75: لا يُعلن اكتمال أو اعتماد تقني نهائي دون الأدلة التي يوجبها الدستور.
-76. المادة 76: يبقى التطوير والإصلاح في المستودع الأساسي وحده؛ ويظل المختبر مجمداً بعد تنفيذ الاستثناء الوثائقي الواحد المحدد في أمر Super Owner.
-77. المادة 77: تفصل بيئات الإنتاج عن التطوير والمحاكاة، ولا تستخدم معرفات Production داخل إعدادات Non-production.
-78. المادة 78: أي تعديل لاحق لهذه المادة أو لأي معرف يتطلب اعتماد Super Owner وإدماجه في متن الدستور والترويسة والوثائق.
-79. المادة 79: يزامن النص الدستوري الكامل مع README في المستودعات المصرح بها، ويثبت التطابق عبر Git Blob SHA وCommit SHA؛ ويُوثق CI دون ادعاء نجاح غير مثبت.
-80. المادة 80: المادة 82 جزء من وحدة الدستور؛ يحظر فصلها أو اختصارها أو تحويلها إلى ملحق أو مكمل.
-81. المادة 81: تظل الهوية والشعار والأصول السينمائية والمسرح والواجهات ثابتة؛ المعرفات التقنية لا تمنح حق استبدال أي أصل أو تعديل هويته.
+### سابعاً — التطبيق على المواد ذات الصلة
 
-### سابعاً — قاعدة المطابقة التنفيذية
-1. يجب أن تطابق جميع الإعدادات التنفيذية الحالية ذات الصلة — Flutter Firebase options، إعدادات العملاء، تعريفات التطبيقات، إعدادات الخادم والوظائف، قوائم السماح والمنع، validators، اختبارات التكوين، CI، وسجلات الحالة الحالية — المعرفات الدقيقة الواردة في هذه المادة، مع الفصل الصريح بين Production وNon-production.
-2. تُصنف كل قيمة غير متاحة أو غير مثبتة كما ورد أعلاه. لا تُستنتج قيمة Bucket أو Cloudflare ID أو Auth domain أو بصمة توقيع أو مفتاح أو Token.
-3. تبقى ملفات إعداد Android وiOS الملتزمة على Non-production؛ ولا تستبدل بمعرفات Production.
-4. تُحفظ الأختام والتقارير التاريخية كما كانت وقت إنشائها، ويُمنع نسخ قيمها القديمة إلى إعدادات أو وثائق حالة حالية.
-5. لا يجيز هذا السجل الاتصال ببيئة Production حتى للقراءة أثناء التطوير، ولا استخدام حسابات الخدمة، ولا تعديل IAM أو Billing/Blaze أو APIs أو الموارد، ولا النشر أو التوقيع أو اختبار الأجهزة الفعلية.
-6. يظل المستودع المختبري مجمداً بالكامل بعد إتمام المزامنة الوثائقية الاستثنائية الواحدة التي أمر بها Super Owner في 13 ديسمبر 2026؛ ولا يشمل الاستثناء أي هندسة أو اختبار أو CI أو قراءة إضافية أو عمل مستمر فيه.
-7. عند أي اختلاف أو غياب دليل، تكون الحالة BLOCKED أو NOT VERIFIED بحسب الدليل، ويوقف الإجراء المتأثر ويُرجع إلى Super Owner.
+1. المواد 32–36: تستخدم إعدادات التطبيقات وHosting قيم Production وNon-production المحددة أعلاه، مع الفصل الصارم بين البيئتين وعدم تبديل ملفات إعداد Non-production بمعرفات Production.
+2. المادة 39: تُستخدم معرفات اختبار المكالمات والوسائط المحددة في القسم السادس أعلاه حصراً ضمن الاختبار والمحاكيات، ولا تُعامل كدليل على نشر SFU أو TURN حي.
+3. المواد 55–58: تُستخدم معرفات اختبار مزود الإعلانات المحددة في القسم السادس أعلاه حصراً ضمن الاختبار والمحاكيات، ولا تُعامل كدليل على نشر مزود إعلانات إنتاجي.
+4. لا تمنح حالة المشروع أو حالة Disabled لأي حساب خدمة إذناً بالاتصال أو الاستخدام أو impersonation أو تعديل IAM.
+5. لا يجيز هذا السجل الاتصال بموارد Production أثناء التطوير، ولا تغيير IAM أو Billing أو APIs أو موارد Google Cloud أو Firebase، ولا النشر أو التوقيع أو اختبار الأجهزة الفعلية.
+6. تبقى إعدادات Cloudflare وCloud Storage/Firebase Storage الموجودة مسبقاً في المستودع كما هي دون تعديل أو استبدال، ولا تُستنتج قيم جديدة لها من تقرير Termux.
+7. لا يُستنتج من هذا السجل وجود Desktop Firebase App ID أو Auth domain أو Storage bucket أو موارد Cloud Run أو Functions غير مثبتة بمخرجات مصدر مباشرة؛ ولا تُنشأ قيم بديلة.
+8. المرجع المصدر وتاريخ ووقت الاستخراج لهذه المعرفات هو تقرير Termux الشامل المحدد في صدر هذه المادة، ولا تُضاف إحالات إلى نسخ سابقة أو أرقام قديمة ضمن سجل المعرفات الحالي.
 
-### ثامناً — ختم إدماج المادة 82
-يُعد اعتماد Super Owner الصريح لهذا التعديل في المحادثة بتاريخ 13 ديسمبر 2026 أساس إدماج المادة 82. يثبت ختم Git النهائي في README الجذري لكل مستودع بعد إنشاء Git Blob وCommit والتحقق من التطابق الحرفي والبايتي. لا يُدرج Git SHA أو SHA-256 غير محسوب، ولا يُعلن PASS أو اكتمال قبل فحص Git objects ونتائج Actions المتاحة.
+### ثامناً — الإلزام بالمطابقة في جميع المواضع
 
-**النص الدستوري ينتهي بهذه المادة 82؛ ولا توجد ملاحق أو مكملات دستورية خارج متن الدستور.**
+تُراجع جميع المواد والترويسات والوثائق والإعدادات الفعالة التي تذكر معرفات Google Cloud أو Firebase أو IAM أو التطبيقات أو مزودي الإعلانات والمكالمات. يجب أن تستخدم كل مواضع Production وNon-production القيم الصحيحة المحددة في هذه المادة، وأن تستخدم المواد 39 و55–58 معرفات الاختبار نفسها حرفياً. تزال القيم القديمة أو الخاطئة من المواضع الحالية الفعالة، ولا تُنسخ إلى إعدادات حالية أو ترويسات أو README. لا يجوز تغيير أي معرف تقني آخر خارج هذا النطاق، ولا سيما إعدادات Cloudflare وCloud Storage/Firebase Storage المحفوظة، دون أمر مستقل من Super Owner.
+
+**مصدر الاعتماد:** تقرير Termux الشامل الموحد — مستخرج في 13 ديسمبر 2026، الساعة 18:50:12.599572 بتوقيت دمشق (Asia/Damascus، UTC+03:00).
