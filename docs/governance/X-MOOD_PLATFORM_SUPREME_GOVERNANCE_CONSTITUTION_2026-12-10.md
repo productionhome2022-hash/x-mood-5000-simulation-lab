@@ -4,14 +4,14 @@
 
 **التاريخ الدستوري:** 10 ديسمبر 2026 — بتوقيت دمشق الفعلي `Asia/Damascus`.
 **الحالة:** دستور معتمد ونافذ وحي؛ المرجعية العليا الحاكمة.
-**آخر ختم مزامنة وتنفيذ توثيقي:** 13 ديسمبر 2026 11:37:39 — بتوقيت دمشق الفعلي `Asia/Damascus`. لا يغير هذا الختم الأحكام الموضوعية أو الصلاحيات.
+**آخر ختم مزامنة وتنفيذ توثيقي:** 13 ديسمبر 2026 13:32:00 — بتوقيت دمشق الفعلي `Asia/Damascus`. لا يغير هذا الختم الأحكام الموضوعية أو الصلاحيات.
 **صاحب السلطة السيادية والقرار النهائي:** Super Owner.
-**معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`.
+**معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
 **نطاق السريان:** جميع المنصة وتطبيقاتها وأنظمتها وبرمجياتها ومستودعاتها وخدماتها وبياناتها وواجهاتها وسياساتها وقراراتها وأعمالها التقنية والتشغيلية والاقتصادية، في الحاضر والمستقبل.
 
 ## مبدأ وحدة الجسم الدستوري وعدم الانتقاص
 
-دستور X-MOOD PLATFORM جسم دستوري واحد كامل ومتكامل ومترابط، يبدأ من أول حرف في ترويسته وينتهي بآخر حرف في آخر مادة فيه. جميع الترويسات والأبواب والمواد والأحكام التمهيدية والفقرات والبنود والعبارات والكلمات والحروف، بما فيها المواد 1–81 والمادة 68 مكرر وجميع القرارات والسياسات المعتمدة والمدمجة، أجزاء أصيلة ونافذة من المرجعية الدستورية ذاتها. يُحظر حذف أي جزء أو إسقاطه أو تجاهله أو اختصاره أو تجزئته أو الانتقاص من قوته أو التعامل معه باعتباره اختيارياً أو منفصلاً. يجب قراءة الدستور وتطبيقه وصيانته كوحدة واحدة، وتظل أدوات التحقق والوثائق والنسخ المشتقة خاضعة لنصه الكامل لا العكس. ويحافظ كل تحديث على كامل النص، ويحقق التطابق الحرفي والبايتي بين ملف الدستور وREADME في المستودعين وفق المادتين 79 و80.
+دستور X-MOOD PLATFORM جسم دستوري واحد كامل ومتكامل ومترابط، يبدأ من أول حرف في ترويسته وينتهي بآخر حرف في آخر مادة فيه. جميع الترويسات والأبواب والمواد والأحكام التمهيدية والفقرات والبنود والعبارات والكلمات والحروف، بما فيها المواد 1–82 والمادة 68 مكرر وجميع القرارات والسياسات المعتمدة والمدمجة، أجزاء أصيلة ونافذة من المرجعية الدستورية ذاتها. يُحظر حذف أي جزء أو إسقاطه أو تجاهله أو اختصاره أو تجزئته أو الانتقاص من قوته أو التعامل معه باعتباره اختيارياً أو منفصلاً. يجب قراءة الدستور وتطبيقه وصيانته كوحدة واحدة، وتظل أدوات التحقق والوثائق والنسخ المشتقة خاضعة لنصه الكامل لا العكس. ويحافظ كل تحديث على كامل النص، ويحقق التطابق الحرفي والبايتي بين ملف الدستور وREADME في المستودعين وفق المادتين 79 و80.
 
 # الترويسة الدستورية الجامعة — خلاصة الأحكام الحاكمة والتنفيذ والمزامنة
 
@@ -96,7 +96,7 @@
 
 تُقرأ هذه الترويسة مع جميع مواد الدستور وأحكامه بوصفها خلاصة جامعة لا بديلاً عنها. عند اختلاف صياغة عامة قديمة مع حكم خاص لاحق، يُطبق الحكم الخاص وفق قواعد الأولوية في المادة 10، وبالأخص المادة 76 في توزيع العمل بين المستودعين والمادة 77 في فصل بيئات الاختبار والمادة 78 في شمول المرجعية والمادة 79 في المزامنة اللحظية. وعند أي تعارض أو غموض لا يحسمه نص نافذ بوضوح، يُوقف الجزء المتأثر ويُرجع إلى Super Owner.
 
-**المرجع الكامل:** المواد 1–81، والمادة 68 مكرر، وجميع الأحكام التمهيدية والترويسات والسجلات المعتمدة. هذه الخلاصة لا تُغني مطلقاً عن القراءة الحرفية الكاملة للدستور قبل العمل وبعده.
+**المرجع الكامل:** المواد 1–82، والمادة 68 مكرر، وجميع الأحكام التمهيدية والترويسات والسجلات المعتمدة. هذه الخلاصة لا تُغني مطلقاً عن القراءة الحرفية الكاملة للدستور قبل العمل وبعده.
 
 # الباب الأول: المواد السيادية الحاكمة والتوقيت والدستور الحي والمرجعية العليا
 
@@ -407,32 +407,35 @@ Legal supervisors may not edit, amend, delete, approve commercial terms or count
 
 | البيئة | المنصة | Firebase Project | Firebase App ID |
 |---|---|---|---|
-| Production | Android | `mawda-app-2026` | `1:697303675139:android:0aa01a52d2276f273ed376` |
-| Production | iOS | `mawda-app-2026` | `1:697303675139:ios:7be58cfe1ac9c4c23ed376` |
-| Production | Web | `mawda-app-2026` | `1:697303675139:web:8869603bda6f1a3c3e0376` |
+| Production | Android | `mawda-app-2026` | `1:697303475139:android:0aad1a52d2276f273ed376` |
+| Production | iOS | `mawda-app-2026` | `1:697303475139:ios:7be58cfe1ac9c4c23ed376` |
+| Production | Web | `mawda-app-2026` | `1:697303475139:web:8869603bda6f1a3c3ed376` |
 | Non-production | Android | `mawda-platform-nonprod-2026` | `1:12102454568:android:5f8907b71af845cfa2141d` |
 | Non-production | iOS | `mawda-platform-nonprod-2026` | `1:12102454568:ios:c03ae42bbcfca114a2141d` |
 | Non-production | Web | `mawda-platform-nonprod-2026` | `1:12102454568:web:e5b292ae20b9a55ca2141d` |
 
-### Owner-verified Firebase / Google Cloud identifiers — 13 December 2026
+### Super Owner-approved final Firebase / Google Cloud identifiers — 13 December 2026
 
-**Production:** Firebase Display Name `Mawda Platform`; Google Cloud Project Name `X-MOOD PLATFORM`; Project ID `mawda-app-2026`, Number `697303675139`. Android `1:697303675139:android:0aa01a52d2276f273ed376`, iOS `1:697303675139:ios:7be58cfe1ac9c4c23ed376`, Web `1:697303675139:web:8869603bda6f1a3c3e0376`; Hosting Site `mawda-app-2026`, URL `https://mawda-app-2026.web.app`.
+**Approval status:** Approved by Super Owner in this conversation. This register supersedes every earlier Production Project Number, Firebase App ID, and Firebase Admin service-account Unique ID recorded as current. Preserve older sealed artifacts as historical evidence only; do not copy their values into active configuration.
 
-**Non-production:** Project `mawda-platform-nonprod-2026`, Number `12102454568`, Display Name `Mawda Non-Production`; Android `1:12102454568:android:5f8907b71af845cfa2141d`, iOS `1:12102454568:ios:c03ae42bbcfca114a2141d`, Web `1:12102454568:web:e5b292ae20b9a55ca2141d`. No Non-production Storage bucket identifier was supplied; do not infer one or reuse Production Storage. No desktop Firebase App IDs were supplied; desktop Firebase initialization is fail-closed until verified desktop registrations are supplied. The report contains secret-reference names only, not API-key values or signing-key material. Existing redacted client-key placeholders are not verified credentials; any runtime/release path requiring actual key values remains BLOCKED until the owner supplies them through the approved secure configuration channel.
+**Google Cloud Production project:** lifecycleState `ACTIVE`; project name `X-MOOD PLATFORM`; Project ID `mawda-app-2026`; Project Number `697303475139`.
 
-**Production IAM service-account identifiers:** `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com` (Unique ID `114820384974768871442`); `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com` (Unique ID `109189557266140644928`).
+**Firebase app registrations (verbatim terminal labels and IDs):**
+- Android — display name `Mawdda Platform Android`; App ID `1:697303475139:android:0aad1a52d2276f273ed376`.
+- iOS — display name `Mawdda Platform iOS`; App ID `1:697303475139:ios:7be58cfe1ac9c4c23ed376`.
+- Web — display name `Mawda Platform`; App ID `1:697303475139:web:8869603bda6f1a3c3ed376`.
 
-**Observed status only:** Cloud Storage listing returned zero items; Cloud Run Admin API `run.googleapis.com` was `SERVICE_DISABLED`; Firebase Functions listing failed. Cloudflare API inspection was skipped because the token was not exported; Storj had no configured access. These observations do not prove resource absence and do not authorize activation.
+**Firebase Hosting:** Site ID `mawda-app-2026`; default URL `https://mawda-app-2026.web.app`; Hosting App ID equals the Web App ID above.
 
-**Secret references and configuration names only:** `MAWDDA_IDENTITY_KEY_B64`, `MAWDDA_KEY_ALIAS`, `MAWDDA_KEY_PASSWORD`, `MAWDDA_PRODUCTION_GOOGLE_SERVICES_JSON_B64`, `MAWDDA_STORE_PASSWORD`; `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `GCS_TEST`, `XMOOD_FEATURED_AD_PROVIDER_HMAC_SECRET`, `x_mood_ANDROID_DOWNLOAD_ALLOWED_HOSTS`, `x_mood_ANDROID_DOWNLOAD_URL`, `x_mood_APP_CHECK_WEB_SITE_KEY`, `x_mood_AUDIT_ARCHIVE_BUCKET`, `x_mood_AUDIT_ARCHIVE_BUCKET_REQUIRED`, `x_mood_AUDIT_ARCHIVE_ENABLED`, `x_mood_CALL_MEDIA_EVENT_SECRET`, `x_mood_CALL_MEDIA_PROVIDER`, `x_mood_FCM_VAPID_KEY`, `x_mood_FIREBASE_ENV`, `x_mood_LEGAL_HOLD_EXPIRY_ENABLED`, `x_mood_LEGAL_PORTAL_APP_IDS`, `x_mood_MEDIA_BUCKET_NAME`, `x_mood_MEDIA_PLANE_CLOCK_INVALID`, `x_mood_MEDIA_PLANE_CONFIG_INVALID`, `x_mood_MEDIA_SCANNER_API_TOKEN`, `x_mood_MEDIA_SCANNER_CALLBACK_URL`, `x_mood_MEDIA_SCANNER_HMAC_SECRET`, `x_mood_MEDIA_SCANNER_PROVIDER`, `x_mood_MEDIA_SCANNER_URL`, `x_mood_RETENTION_JOBS_ENABLED`, `x_mood_RETENTION_PRODUCTION_PROJECT_ID`, `x_mood_TURN_SHARED_SECRET`, `x_mood_TURN_URLS`, `x_mood_TURN_URLS_INVALID`, `x_mood_WEB_APP_URL`, `x_mood_admin`, `x_mood_app_downloads`, `x_mood_call_screen`, `x_mood_featured_ad_emulator_2026`, `x_mood_language`, `x_mood_media`, `x_mood_media_plane`, `x_mood_messages`, `x_mood_platform_featured_ad_v1`, `x_mood_platform_sfu_v1`, `x_mood_room_media`, `x_mood_sfu_emulator_2026`, `x_mood_sticker_widgets`, `x_mood_theme_mode`. Values of secrets are never recorded.
+**Production IAM service accounts (identifiers only):**
+- `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com` — Disabled: `False`; Unique ID `114820384974768871442`.
+- `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com` — Disabled: `False`; Unique ID `109189557266140644928`.
 
-The owner account's project inventory also listed unrelated projects `al-ghaith-487f3` / `425276776029` and `syriacash-app` / `339855889165`. They are explicitly excluded from X-MOOD Platform configuration and must never be used as a platform Firebase/GCP target. Source report path supplied by the owner: `~/xmood_identifiers_bundle/xmood_mawda_app_2026_identifiers_report.txt`.
+**Non-production remains separate and unchanged:** Project `mawda-platform-nonprod-2026`, Number `12102454568`; Android `1:12102454568:android:5f8907b71af845cfa2141d`; iOS `1:12102454568:ios:c03ae42bbcfca114a2141d`; Web `1:12102454568:web:e5b292ae20b9a55ca2141d`.
 
-The report-declared SHA `b8ce65ba99e250246320w1f4bfo1939147380da5e` is malformed. GitHub independently verified the inspected `main` HEAD as `b8ce65ba99e25d24632d1f4bfd1939147380da5e`; this valid SHA is the evidence anchor. Identifier reconciliation does not authorize Production execution, deployment, billing, IAM mutation, resource creation or key rotation.
+**Storage:** No Production or Non-production Storage bucket identifier is authorized by the supplied evidence. Do not infer, configure, or reuse a bucket name. **Desktop:** no desktop Firebase App IDs were supplied; desktop initialization remains fail-closed.
 
-
-تظل API keys وProject IDs وApp IDs وSender IDs وStorage buckets وإعدادات التوقيع منفصلة بحسب البيئة. يُحظر استبدال إعدادات بيئة بأخرى. وأي اختلاف بين ملفات إعدادات البيئة يُعالج بالمطابقة مع سجل Firebase الخاص بالبيئة المعنية، دون تغيير معرف الحزمة الموحد أو تبديل معرفات Firebase.
-
+**Evidence boundary:** These identifiers are transcribed from the Super Owner-supplied terminal output. This approval does not authorize live Production access, IAM changes, credential use, billing, service activation, resource creation, deployment, or release operations. Secret values remain excluded; record names only.
 ### التصحيح الإلزامي ومنع عودة انحراف المعرفات
 
 أي ظهور للمعرف القديم غير المعتمد `com.X-MOOD PLATFORM.platform.app` في إعدادات البناء الفعالة أو ملفات Firebase الفعالة أو سكربتات إنشاء المنصات أو اختبارات العقود أو وثائق الإطلاق الحالية يعد انحرافاً يجب تصحيحه إلى `com.mawdda.platform.app`. لا تُعدّل السجلات التاريخية المؤرشفة لمجرد احتفاظها بوصف ما حدث في الماضي؛ تحفظ كسجلات تاريخية ولا تستخدم كإعدادات بناء أو مرجع تنفيذي حالي.
@@ -1773,7 +1776,7 @@ The constitution controls over this guide and all templates. This guide does not
 
 ## المادة 80 — وحدة الجسم الدستوري وحظر الانتقاص أو التجزئة أو الإسقاط
 
-**أولاً — وحدة الدستور وكماله:** دستور X-MOOD PLATFORM جسم دستوري واحد كامل ومتكامل ومترابط، يبدأ من أول حرف في ترويسته وينتهي بآخر حرف في آخر مادة فيه. وتشمل وحدته جميع الترويسات والأبواب والمواد والأحكام التمهيدية والفقرات والبنود والعبارات والكلمات والحروف، والمواد 1–81، والمادة 68 مكرر، وجميع القرارات والسياسات المعتمدة والمدمجة في مواضعها. ولا ينشأ لأي جزء منها وصف أو وضع يفصله عن الجسم الدستوري الواحد.
+**أولاً — وحدة الدستور وكماله:** دستور X-MOOD PLATFORM جسم دستوري واحد كامل ومتكامل ومترابط، يبدأ من أول حرف في ترويسته وينتهي بآخر حرف في آخر مادة فيه. وتشمل وحدته جميع الترويسات والأبواب والمواد والأحكام التمهيدية والفقرات والبنود والعبارات والكلمات والحروف، والمواد 1–82، والمادة 68 مكرر، وجميع القرارات والسياسات المعتمدة والمدمجة في مواضعها. ولا ينشأ لأي جزء منها وصف أو وضع يفصله عن الجسم الدستوري الواحد.
 
 **ثانياً — حظر الانتقاص والإسقاط والحذف:** يُحظر حذف أي مادة أو حكم أو فقرة أو بند أو عبارة أو كلمة أو حرف، أو إسقاطه أو تجاهله أو تعطيله أو استبعاده أو اختصاره أو تجزئته أو إعادة ترتيبه أو إعادة صياغته بما ينتقص من مضمونه أو قوته أو نطاق نفاذه، إلا بتعديل دستوري صريح يعتمدُه Super Owner ويُدمج وفق أحكام هذا الدستور.
 
@@ -1910,10 +1913,10 @@ The constitution controls over this guide and all templates. This guide does not
 ### سجل الاعتماد وتثبيت النشر
 
 - **صاحب الاعتماد النهائي:** المالك — Super Owner.
-- **حالة الوثيقة:** معتمدة ونافذة — الدستور الحي والمرجعية العليا الحاكمة (المواد 1–81 والمادة 68 مكرر، بكامل ترويساتها وأحكامها).
+- **حالة الوثيقة:** معتمدة ونافذة — الدستور الحي والمرجعية العليا الحاكمة (المواد 1–82 والمادة 68 مكرر، بكامل ترويساتها وأحكامها).
 - **معرف الإصدار:** `XMOOD-SUPREME-GOVERNANCE-20261210-81ARTICLES-FINAL`
 - **تاريخ الاعتماد والتثبيت (بتوقيت دمشق حصراً):** 10 ديسمبر 2026، 04:27:07 (`Asia/Damascus`).
-- **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-13 11:53:03 Asia/Damascus (+03:00) — اعتماد قاعدة النص الصريح أولاً، والرجوع إلى آخر تحديث معتمد في وثائق بناء الميزة عند غياب النص الصريح؛ تعميم الأسعار التجريبية على جميع المنتجات والخدمات والمتاجر، مع إبقاء المدد الحاكمة الصريحة كما هي وتقييد ضبط المدد بما لا يتعارض معها.
+- **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-13 12:22:46 Asia/Damascus (+03:00) — اعتماد قاعدة النص الصريح أولاً، والرجوع إلى آخر تحديث معتمد في وثائق بناء الميزة عند غياب النص الصريح؛ تعميم الأسعار التجريبية على جميع المنتجات والخدمات والمتاجر، مع إبقاء المدد الحاكمة الصريحة كما هي وتقييد ضبط المدد بما لا يتعارض معها.
 - **آخر تحديث دستوري موثق (بتوقيت دمشق حصراً):** 2026-12-12 21:24:58 Asia/Damascus (+03:00) — اعتماد قاعدة النص الصريح أولاً، والرجوع إلى آخر تحديث معتمد في وثائق بناء الميزة عند غياب النص الصريح؛ تعميم الأسعار التجريبية على جميع المنتجات والخدمات والمتاجر، مع إبقاء المدد الحاكمة الصريحة كما هي وتقييد ضبط المدد بما لا يتعارض معها.
 - **Commit SHA للتوضيح التنفيذي للمادة 68 — المستودع الأساسي:** `190798bae14bbdaaa5280a117f8d5d6358f74e5e` (التغيير الموضوعي؛ يتبعه Commit ختم ومزامنة).
 - **Commit SHA للمزامنة الوثائقية — المستودع المختبري:** `278184eb94922a86e89c5d65c33e8f900fb6e523`.
@@ -1928,24 +1931,151 @@ The constitution controls over this guide and all templates. This guide does not
 - **مستودع المختبر والفرع:** `productionhome2022-hash/x-mood-5000-simulation-lab` — `main`.
 - **نتيجة مطابقة نسختي الدستور لهذا التحديث:** PASS — تم التحقق من تطابق ملف الدستور وREADME الجذري في المستودعين الأساسي والمختبري، كما تم التحقق من تطابق سياسة التنفيذ والمزامنة؛ بوابة الحوكمة نجحت على الرأسين السابقين. لا يعني ذلك إغلاق مراجعة جميع الوثائق أو العقود.
 
-**المرجعية العليا الحاكمة الوحيدة: X-MOOD PLATFORM — دستور 10 ديسمبر 2026 (المواد 1–81 والمادة 68 مكرر، بتوقيت دمشق).**
+**المرجعية العليا الحاكمة الوحيدة: X-MOOD PLATFORM — دستور 10 ديسمبر 2026 (المواد 1–82 والمادة 68 مكرر، بتوقيت دمشق).**
 
 <!-- XMOOD_SEALED_PUSH_REPORT_START -->
-# X-Mood Platform — Sealed Sync & GitHub Push Record (mawda-app-2026)
 
-- **Repository & Branch:** `x-mood-platform` (`main`)
-- **Project ID / Number:** `mawda-app-2026` / `697303675139`
-- **Android App ID:** `1:697303675139:android:0aa01a52d2276f273ed376` (`com.mawdda.platform.app`)
-- **iOS App ID:** `1:697303675139:ios:7be58cfe1ac9c4c23ed376`
-- **Web App ID:** `1:697303675139:web:8869603bda6f1a3c3e0376`
-- **Storage bucket:** NOT VERIFIED — the supplied check listed zero buckets and confirmed no bucket identifier. **Auth domain:** `mawda-app-2026.firebaseapp.com` (existing client configuration; not independently verified).
-- **Scope Covered:** Termux & Ubuntu checks, Firebase/GCP/IAM/Storage/Cloudflare checks, repo & test/emulator sync, sealed report, and `main` push
-- **HEAD Commit:** `74da50752516465e06b903cf47c67bec04cde421` | **origin/main:** `74da50752516465e06b903cf47c67bec04cde421`
-- **Constitution Files Located:** 51
-- **Secrets Policy:** Raw API keys, private signing keys, and sensitive tokens are excluded and masked.
-- **Governance:** Primary repo `main` focus; lab repo frozen; no 5,000-persona simulation; production/device/release actions require explicit prior Super Owner approval.
+## المادة 82 — المرجع الدستوري الملزم لمعرفات المنصة والبيئات والتطبيقات والخدمات والمطابقة
 
-## Seal
-- **SEAL_STATUS:** SEALED_SYNC_AND_PUSH_RECORDED
-- **SEAL_SHA256:** `9caa1c6e806a55a83dd0e07ade5ed7ee40fda2c0a9db4619155cfa7585bbd094`
-<!-- XMOOD_SEALED_PUSH_REPORT_END -->
+**تاريخ الإدماج والاعتماد:** 13 ديسمبر 2026 — 2026-12-13T13:47:43 Asia/Damascus (+03:00).
+**معرف الإصدار الدستوري بعد الإدماج:** `XMOOD-SUPREME-GOVERNANCE-20261210-82ARTICLES-FINAL`.
+**صاحب الاعتماد والقرار النهائي:** Super Owner.
+**الصفة:** هذه المادة أصل دستوري نافذ داخل متن الدستور، وليست ملحقاً أو مرفقاً أو وثيقة مكملة أو سجلاً خارجياً. وهي جزء من الوحدة الدستورية نفسها، وتُقرأ مع الترويسة والمواد 1–81 والمادة 68 مكرر وجميع القرارات والأحكام والسياسات المدمجة.
+
+### أولاً — الترويسة والإحالة الدستورية العليا
+1. تُعد الترويسة الدستورية معدلة ومقروءة على أن هذا الدستور يتكون من المواد 1–82 والمادة 68 مكرر، وأن المادة 82 هي المرجع الدستوري الوحيد والملزم للمعرفات التقنية غير السرية الواردة أدناه.
+2. تُحظر الإحالة إلى أي ملحق أو مكمل أو تقرير منفصل باعتباره مصدراً موازياً للمعرفات. إذا وردت قيمة تقنية في موضع آخر، فيجب مطابقتها مع المادة 82؛ وعند التعارض تكون قيمة المادة 82 هي المعتمدة، مع بقاء السجلات التاريخية المختومة محفوظة بوصفها تاريخية لا إعدادات نافذة.
+3. لا تنشئ هذه المادة صلاحية وصول أو تفويضاً تقنياً، ولا تغيّر صلاحيات Super Owner أو حدود الموافقات المستقلة أو فصل البيئات أو المحظورات المنصوص عليها في المواد الأخرى.
+
+### ثانياً — سجل المعرفات المعتمد لبيئة Production
+1. Google Cloud / Firebase Project Name: `X-MOOD PLATFORM`.
+2. Firebase Project ID: `mawda-app-2026`.
+3. Firebase Project Number / Messaging Sender ID: `697303475139`.
+4. الحالة المبلغ عنها في تقرير Super Owner: `ACTIVE`؛ ولا تعني هذه الحالة إذناً بالاتصال أو الاستخدام.
+5. Android Firebase App Display Name: `Mawdda Platform Android`؛ App ID: `1:697303475139:android:0aad1a52d2276f273ed376`.
+6. iOS Firebase App Display Name: `Mawdda Platform iOS`؛ App ID: `1:697303475139:ios:7be58cfe1ac9c4c23ed376`.
+7. Web Firebase App Display Name: `Mawda Platform`؛ App ID: `1:697303475139:web:8869603bda6f1a3c3ed376`.
+8. Firebase Hosting Site ID: `mawda-app-2026`.
+9. Firebase Hosting default URL: `https://mawda-app-2026.web.app`.
+10. Hosting App ID هو Web App ID نفسه: `1:697303475139:web:8869603bda6f1a3c3ed376`.
+11. Firebase Admin service account email: `firebase-adminsdk-fbsvc@mawda-app-2026.iam.gserviceaccount.com`؛ الحالة المبلغ عنها `Disabled=False`؛ Unique ID: `114820384974768871442`.
+12. GitHub Actions service account email: `github-actions-deployer@mawda-app-2026.iam.gserviceaccount.com`؛ الحالة المبلغ عنها `Disabled=False`؛ Unique ID: `109189557268140644928`.
+13. حالة Disabled لا تثبت الأذونات الفعلية ولا تمنح حق استخدام حساب الخدمة أو impersonation أو تعديل IAM.
+
+### ثالثاً — سجل المعرفات المعتمد لبيئة Non-production
+1. Firebase Project ID: `mawda-platform-nonprod-2026`.
+2. Firebase Project Number: `12102454568`.
+3. Android Firebase App ID: `1:12102454568:android:5f8907b71af845cfa2141d`.
+4. iOS Firebase App ID: `1:12102454568:ios:c03ae42bbcfca114a2141d`.
+5. Web Firebase App ID: `1:12102454568:web:e5b292ae20b9a55ca2141d`.
+6. تبقى ملفات Android `google-services.json` وiOS `GoogleService-Info.plist` الملتزمة في المستودع مخصصة لبيئة Non-production، ولا يجوز استبدالها بمعرفات Production.
+7. لا يجوز خلط Project ID أو Project Number أو App ID بين البيئتين؛ ويجب أن تفشل اختبارات التحقق مغلقة عند أي عدم تطابق.
+
+### رابعاً — معرفات الحزم والقيود التقنية غير الممنوحة
+1. Android applicationId: `com.mawdda.platform.app`.
+2. iOS Bundle ID: `com.mawdda.platform.app`.
+3. iOS RunnerTests Bundle ID: `com.mawdda.platform.app.RunnerTests`.
+4. معرفات الحزم السابقة ليست Firebase App IDs ولا يجوز الخلط بينها.
+5. Storage Bucket لكلتا البيئتين: `NOT VERIFIED / NOT PROVIDED`. يُحظر استنتاج اسم Bucket من Project ID أو نطاق Firebase أو إنشاء Bucket أو إعادة استخدام Bucket إنتاجي في Non-production.
+6. Auth domain `mawda-app-2026.firebaseapp.com` ورد في إعداد عميل سابق، لكنه غير مثبت بصورة مستقلة في تقرير الاعتماد؛ لذلك حالته `REPORTED / NOT INDEPENDENTLY VERIFIED` ولا يُعامل كتأكيد مستقل.
+7. Cloudflare Account ID وZone ID وأي معرفات حساب أو منطقة أو Tunnel: `NOT VERIFIED / NOT PROVIDED`. لا تُستنتج من أسماء الملفات أو البيئة.
+8. لا يتضمن التقرير بصمات شهادات التوقيع أو قيم API Keys أو Tokens أو الأسرار أو مفاتيح التوقيع. تظل `NOT PROVIDED / PROTECTED`؛ لا تُخترع ولا تُستنتج ولا تُطبع ولا تُودع في المستودع. توثق أسماء متغيرات الإعداد فقط.
+
+### خامساً — الإحالات الملزمة إلى المواد الدستورية 1–81 والمادة 68 مكرر
+تُقرأ كل مادة من المواد التالية مع سجل المعرفات في هذه المادة، وتُطابق التهيئات والوثائق والاختبارات ذات الصلة معه؛ ولا يُنشأ معرف غير وارد أو صلاحية غير ممنوحة:
+1. المادة 1: سلطة Super Owner وحدها تعتمد تغيير سجل المعرفات أو استبداله.
+2. المادة 2: عند اختلاف أي معرف أو غموضه أو فشل مطابقته، يوقف الإجراء المتأثر ويُرفع إلى Super Owner.
+3. المادة 3: تلزم الأدوات والمطورين بقراءة المادة 82 كاملة والتحقق من المعرفات قبل التنفيذ وبعده.
+4. المادة 4: أختام هذه المادة والوثائق بتوقيت Asia/Damascus؛ ودورات الخادم وحدها تستخدم UTC وفق أحكامها.
+5. المادة 5: كل تحديث لاحق للمعرفات يجب أن يدمج داخل متن الدستور ويحدّث الترويسة والنسخ المطابقة، ولا يُنشئ ملحقاً.
+6. المادة 6: كل عمل يعتمد معرفاً تقنياً يوثق مصدره وSHA وCommit والدليل، دون أسرار.
+7. المادة 7: تُواءم الوثائق والسياسات السابقة مع هذه المادة دون محو السجلات التاريخية المختومة.
+8. المادة 8: تسري المعرفات على جميع تطبيقات المنصة وأنظمتها وخدماتها ومستودعاتها ضمن حدود التفويض.
+9. المادة 9: المعرفات التقنية لا تغيّر الاسم الرسمي X-MOOD PLATFORM ولا تجيز تعريبه أو اختصاره.
+10. المادة 10: المادة 82 هي المرجع الحالي للمعرفات؛ السجلات الأقدم تاريخية عند التعارض.
+11. المادة 11: لا يملك تغيير المعرفات أو صلاحيات حسابات الخدمة إلا Super Owner وفق موافقة محددة.
+12. المادة 12: لا استخدام لحسابات الخدمة ولا اتصال إنتاجي ولا تغيير IAM أو Billing أو مفاتيح دون موافقة مستقلة مسبقة.
+13. المادة 13: معرفات المشاريع والحسابات لا تمنح Admin أو Media Admin أو أي دور صلاحيات خادمية.
+14. المادة 14: مرجع 4 ديسمبر تاريخي ويُقرأ في نطاقه، ولا يستبدل المعرفات الحالية في المادة 82.
+15. المادة 15: وثائق 6 و7 ديسمبر تاريخية؛ لا تُستخدم قيمها المتعارضة كتهيئة حالية.
+16. المادة 16: لا يغيّر أي Project ID أو App ID وحدة الاسم والشعار.
+17. المادة 17: لا تمس المعرفات التقنية تكوين Infinity الأصلي داخل MOOD.
+18. المادة 18: تُطبق الهوية نفسها على تطبيقات Android وiOS والويب دون إنشاء هوية مختلفة لكل App ID.
+19. المادة 19: لا تمس المعرفات المشهد السينمائي أو أصوله المحمية.
+20. المادة 20: يحدد App ID بيئة التطبيق تقنياً ولا يغير قواعد Light/Dark/System.
+21. المادة 21: لا تعد المعرفات بديلاً عن سجل الأصول أو بصماتها.
+22. المادة 22: لا تؤثر المعرفات في الخطوط والألوان والمؤثرات المعتمدة.
+23. المادة 23: تهيئة شاشة الدخول تستخدم معرف التطبيق الموافق للبيئة ولا تتصل تلقائياً بـProduction.
+24. المادة 24: التحقق من البريد ومكافآته يظل خادمياً؛ ولا يجيز Firebase App ID تجاوز قواعد التحقق.
+25. المادة 25: الانتقال بعد الدخول لا يغير فصل بيئات التطبيق أو معرفاتها.
+26. المادة 26: Top Bar لا يحمل أو يعرض أسراراً أو معرفات داخلية غير لازمة.
+27. المادة 27: Bottom Bar لا يمنح رابط Hosting أو APK صلاحية نشر غير معتمدة.
+28. المادة 28: Side Navigation تخضع لصلاحيات الخادم ولا تستمد الدور من معرف المشروع.
+29. المادة 29: المسرح المركزي يستهلك خدمات البيئة المهيأة فقط وبحدود التفويض.
+30. المادة 30: AR/EN/FR/ES وتوجيه RTL/LTR لا يغير أي معرف تقني.
+31. المادة 31: كل منصة جهاز تستخدم App ID الصحيح المسجل لها؛ ولا يُخترع Desktop App ID.
+32. المادة 32: Hosting Site ID والرابط المعتمدان هما `mawda-app-2026` و`https://mawda-app-2026.web.app`؛ ولا يثبتان وحدهما نجاح النشر أو ملكية نطاق مخصص.
+33. المادة 33: Android Firebase App ID هو `1:697303475139:android:0aad1a52d2276f273ed376` في Production؛ وapplicationId يبقى `com.mawdda.platform.app`، بينما ملفات البناء الملتزمة تبقى Non-production.
+34. المادة 34: Web Firebase App ID هو `1:697303475139:web:8869603bda6f1a3c3ed376` في Production؛ وHosting Site ID والرابط كما في القسم الثاني؛ ولا تُعلن PWA منشورة دون دليل.
+35. المادة 35: iOS Firebase App ID هو `1:697303475139:ios:7be58cfe1ac9c4c23ed376` في Production؛ وBundle ID يبقى `com.mawdda.platform.app` وRunnerTests يبقى `com.mawdda.platform.app.RunnerTests`.
+36. المادة 36: أي اختبار توزيع أو تثبيت يتحقق من App ID والبيئة والرابط والتوقيع دون نشر أو اختبار جهاز فعلي غير مأذون.
+37. المادة 37: Guest Login محدود خادمياً ولا تمنحه معرفات Production صلاحية إضافية.
+38. المادة 38: المحادثات والغرف ترتبط بالخدمات الصحيحة مع الفصل بين Non-production وProduction.
+39. المادة 39: المكالمات الصوتية والمرئية تخضع لمزودها وسياساتها وصلاحياتها؛ ولا تنشئ معرفات Firebase تفويض نشر أو تشغيل SFU/TURN إنتاجي.
+40. المادة 40: قنوات الدعم والإدارة لا تكشف معرفات أو أسراراً خارج الحاجة والصلاحية.
+41. المادة 41: BetaCoins هي العملة الداخلية الوحيدة؛ لا يغير Project Number أو App ID سجل العملة.
+42. المادة 42: العملات المحلية للدفع الخارجي ولا تختلط بمعرفات المشاريع.
+43. المادة 43: جدول الدول والعملات مركزي ولا يستمد من Firebase IDs.
+44. المادة 44: الأسعار والمدد التجريبية مركزية؛ لا تمنح المعرفات صلاحية تعديلها.
+45. المادة 45: المحفظة وسجلها خادميان ذريّان؛ لا وصول إلى أرصدة إنتاجية أثناء التطوير.
+46. المادة 46: مبادئ المكافآت والأهلية ومنع التكرار لا تتغير بالمعرفات.
+47. المادة 47: الحضور ودوراته UTC خادمية ولا تعتمد ساعة الجهاز أو معرف العميل.
+48. المادة 48: مطالبات الإعلانات العادية تسجل خادمياً ضمن المشروع والبيئة الصحيحين.
+49. المادة 49: مكافآت Featured Ads لا تصرف دون إثبات خادمي موثوق؛ لا تمنح المعرفات دليلاً على المشاهدة.
+50. المادة 50: تحقق البريد وتجديده خادميان، ولا يكفي App ID لإثبات البريد.
+51. المادة 51: التوثيق البيومتري اختياري وخاضع لمراجعة Super Owner؛ ولا تحفظ أدلته في بيئة غير مخولة.
+52. المادة 52: المنح والهدايا والمكافآت تخضع لسجل خادمي ومنع التكرار.
+53. المادة 53: المتاجر والأسعار مركزية ولا تُنشأ منتجات إنتاجية بهذه المعرفات دون موافقة.
+54. المادة 54: الهدايا لا تُمنح للزوار وتخضع لأهلية الخادم.
+55. المادة 55: Media Workspace ومزود الإعلانات يربطان بالخدمة والبيئة المعتمدة؛ لا استخدام لحسابات الخدمة بلا إذن.
+56. المادة 56: Watch Ads يعرض إعلانات فعلية وفق قواعد البيئة؛ لا مكافأة للمعاينة ولا اتصال إنتاجي غير مأذون.
+57. المادة 57: مشغل الإعلان يلتزم بحدود المسرح ولا يستنتج إثبات المشاهدة من معرف التطبيق.
+58. المادة 58: ملفات الوسائط تفحص وتعزل وتخزن في Bucket موثق فقط؛ وحالة Bucket الحالية NOT VERIFIED / NOT PROVIDED.
+59. المادة 59: مركز العقود وصلاحياته لا تتغير بمعرفات Firebase أو حسابات الخدمة.
+60. المادة 60: Digital Technology & Software Services تعمل بعقود معتمدة ولا تنشئ موارد مدفوعة دون إذن.
+61. المادة 61: تُحمى البيانات والخصوصية؛ معرفات الحسابات العامة ليست أسراراً لكنها لا تبرر كشف بيانات أو أسرار.
+62. المادة 62: اطلاع Super Owner يخضع للسياسة والتدقيق ولا يتجاوز القانون أو حدود الوصول.
+63. المادة 63: استعادة الحساب وكلمات المرور لا تعتمد على كشف أسرار أو استخدام حساب خدمة.
+64. المادة 64: العقوبات لا تُبنى على IP وحده، ولا على Project/App ID بوصفه إثبات هوية.
+65. المادة 65: الملفات والوسائط والوظائف الحقيقية fail-closed عند غياب Bucket أو معرف موثق أو إثبات بيئة.
+66. المادة 66: حدود الإنفاق والتنبيهات لا تتغير بهذه المعرفات؛ لا إذن بالفوترة.
+67. المادة 67: Firebase Production وGoogle Cloud Production وIAM وBilling/Blaze والنشر والموارد المدفوعة تتطلب موافقة مستقلة محددة مسبقة.
+68. المادة 68: التنفيذ الهندسي ومراجعة Workflows يتمان على المستودع الأساسي والبيئات الآمنة، مع ربط كل نتيجة بـCommit SHA.
+68 مكرر. المادة 68 مكرر: تُشغّل وتراجع الفحوص الملائمة وفق التفويض، ولا تُحوّل NOT RUN أو PENDING أو FAIL إلى PASS.
+69. المادة 69: المستودع الأساسي `productionhome2022-hash/x-mood-platform` وفرعه `main` هما نطاق الهندسة؛ ولا يتغير ذلك بسبب معرفات Firebase.
+70. المادة 70: الاختبارات محلية وCI وEmulators وNon-production فقط؛ يحظر الاتصال بـProduction حتى للقراءة أثناء التطوير، ويحظر تشغيل محاكاة 5,000 شخصية.
+71. المادة 71: لا انتقال إلى أجهزة فعلية أو نشر أو إنتاج أو خدمات مدفوعة دون قرار مستقل من Super Owner.
+72. المادة 72: ملف الدستور وREADME والنسخ المطلوبة تحمل النص الكامل نفسه وفق آلية المزامنة.
+73. المادة 73: تُراجع الوثائق السابقة وتصنف النشطة والتاريخية؛ لا تُعاد كتابة الأختام التاريخية.
+74. المادة 74: الختم يذكر توقيت دمشق والبصمات وCommit SHA وحالة CI المثبتة فقط.
+75. المادة 75: لا يُعلن اكتمال أو اعتماد تقني نهائي دون الأدلة التي يوجبها الدستور.
+76. المادة 76: يبقى التطوير والإصلاح في المستودع الأساسي وحده؛ ويظل المختبر مجمداً بعد تنفيذ الاستثناء الوثائقي الواحد المحدد في أمر Super Owner.
+77. المادة 77: تفصل بيئات الإنتاج عن التطوير والمحاكاة، ولا تستخدم معرفات Production داخل إعدادات Non-production.
+78. المادة 78: أي تعديل لاحق لهذه المادة أو لأي معرف يتطلب اعتماد Super Owner وإدماجه في متن الدستور والترويسة والوثائق.
+79. المادة 79: يزامن النص الدستوري الكامل مع README في المستودعات المصرح بها، ويثبت التطابق عبر Git Blob SHA وCommit SHA؛ ويُوثق CI دون ادعاء نجاح غير مثبت.
+80. المادة 80: المادة 82 جزء من وحدة الدستور؛ يحظر فصلها أو اختصارها أو تحويلها إلى ملحق أو مكمل.
+81. المادة 81: تظل الهوية والشعار والأصول السينمائية والمسرح والواجهات ثابتة؛ المعرفات التقنية لا تمنح حق استبدال أي أصل أو تعديل هويته.
+
+### سادساً — قاعدة المطابقة التنفيذية
+1. يجب أن تطابق جميع الإعدادات التنفيذية الحالية ذات الصلة — Flutter Firebase options، إعدادات العملاء، تعريفات التطبيقات، إعدادات الخادم والوظائف، قوائم السماح والمنع، validators، اختبارات التكوين، CI، وسجلات الحالة الحالية — المعرفات الدقيقة الواردة في هذه المادة، مع الفصل الصريح بين Production وNon-production.
+2. تُصنف كل قيمة غير متاحة أو غير مثبتة كما ورد أعلاه. لا تُستنتج قيمة Bucket أو Cloudflare ID أو Auth domain أو بصمة توقيع أو مفتاح أو Token.
+3. تبقى ملفات إعداد Android وiOS الملتزمة على Non-production؛ ولا تستبدل بمعرفات Production.
+4. تُحفظ الأختام والتقارير التاريخية كما كانت وقت إنشائها، ويُمنع نسخ قيمها القديمة إلى إعدادات أو وثائق حالة حالية.
+5. لا يجيز هذا السجل الاتصال ببيئة Production حتى للقراءة أثناء التطوير، ولا استخدام حسابات الخدمة، ولا تعديل IAM أو Billing/Blaze أو APIs أو الموارد، ولا النشر أو التوقيع أو اختبار الأجهزة الفعلية.
+6. يظل المستودع المختبري مجمداً بالكامل بعد إتمام المزامنة الوثائقية الاستثنائية الواحدة التي أمر بها Super Owner في 13 ديسمبر 2026؛ ولا يشمل الاستثناء أي هندسة أو اختبار أو CI أو قراءة إضافية أو عمل مستمر فيه.
+7. عند أي اختلاف أو غياب دليل، تكون الحالة BLOCKED أو NOT VERIFIED بحسب الدليل، ويوقف الإجراء المتأثر ويُرجع إلى Super Owner.
+
+### سابعاً — ختم إدماج المادة 82
+يُعد اعتماد Super Owner الصريح لهذا التعديل في المحادثة بتاريخ 13 ديسمبر 2026 أساس إدماج المادة 82. يثبت ختم Git النهائي في README الجذري لكل مستودع بعد إنشاء Git Blob وCommit والتحقق من التطابق الحرفي والبايتي. لا يُدرج Git SHA أو SHA-256 غير محسوب، ولا يُعلن PASS أو اكتمال قبل فحص Git objects ونتائج Actions المتاحة.
+
+**النص الدستوري ينتهي بهذه المادة 82؛ ولا توجد ملاحق أو مكملات دستورية خارج متن الدستور.**
